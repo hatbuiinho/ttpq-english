@@ -1,0 +1,724 @@
+/* Luyện Phiên Âm – PWA học 1000 từ */
+(() => {
+  "use strict";
+  const DATA = window.APP_DATA;
+  const W = DATA.words;
+  const BY_ID = new Map(W.map(w => [w.id, w]));
+  const LESSON_SIZE = 50;
+  const LESSONS = Math.ceil(W.length / LESSON_SIZE);
+  const DAY = 86400000;
+  const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // ngày, theo hộp Leitner
+  const AUDIO_CACHE = "audio-v1";
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pad = n => String(n).padStart(4, "0");
+  const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+    ear: '<svg viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 1 1 12 0c0 4-3 5-3 8a3 3 0 0 1-6 .5"/><path d="M9 9a3 3 0 0 1 6 0"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5.5 5c1 4 3.5 6.5 6.5 7.5M10.5 5c-.8 3.5-3 6.5-6.5 8"/><path d="M12 21l4.5-10 4.5 10M13.8 17h5.4"/></svg>',
+    chat: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  };
+
+  /* ---------- lưu trữ ---------- */
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+  };
+  let progress = store.get("tp.progress", {});
+  const settings = Object.assign({ theme: "auto", autoplay: true, rate: 1 }, store.get("tp.settings", {}));
+  const saveProgress = () => store.set("tp.progress", progress);
+  const saveSettings = () => store.set("tp.settings", settings);
+
+  function grade(id, ok) {
+    const p = progress[id] || { b: 0, d: 0, s: 0 };
+    p.s++;
+    p.b = ok ? Math.min(p.b + 1, INTERVALS.length - 1) : 0;
+    p.d = Date.now() + INTERVALS[p.b] * DAY;
+    progress[id] = p; saveProgress();
+  }
+  const isSeen = id => !!progress[id];
+  const isKnown = id => (progress[id]?.b || 0) >= 3;
+  const isDue = id => progress[id] && progress[id].d <= Date.now();
+  const lessonIds = n => W.slice((n - 1) * LESSON_SIZE, n * LESSON_SIZE).map(w => w.id);
+  const dueIds = () => W.filter(w => isDue(w.id)).sort((a, b) => progress[a.id].d - progress[b.id].d).map(w => w.id);
+
+  /* ---------- giao diện chung ---------- */
+  function applyTheme() {
+    const dark = settings.theme === "dark" || (settings.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    $('meta[name="theme-color"]').content = dark ? "#0F1613" : "#1F4E3D";
+  }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
+  applyTheme();
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2200);
+  }
+
+  /* ---------- âm thanh ---------- */
+  const player = new Audio();
+  player.preload = "auto";
+  let playingEl = null;
+  function play(file, el) {
+    if (!file) return;
+    if (playingEl) playingEl.classList.remove("playing");
+    player.pause();
+    player.src = "audio/" + file;
+    player.playbackRate = settings.rate;
+    player.preservesPitch = true;
+    playingEl = el || null;
+    if (el) el.classList.add("playing");
+    player.play().catch(() => { if (el) el.classList.remove("playing"); });
+  }
+  player.addEventListener("ended", () => playingEl && playingEl.classList.remove("playing"));
+  player.addEventListener("error", () => { playingEl && playingEl.classList.remove("playing"); if (!navigator.onLine) toast("Âm thanh này chưa được tải để dùng offline."); });
+  const wordAudio = id => "w" + pad(id) + ".mp3";
+  const sentAudio = id => "s" + pad(id) + ".mp3";
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-play]");
+    if (b) { e.stopPropagation(); play(b.dataset.play, b); }
+  }, true);
+
+  const exHTML = w => w.exs.map(([t, b]) => b ? `<b>${esc(t)}</b>` : esc(t)).join("");
+
+  /* ---------- điều hướng ---------- */
+  const view = $("#view");
+  const TABS = { learn: "Luyện Phiên Âm", quiz: "Luyện tập", chart: "Bảng phiên âm", search: "Tra cứu" };
+  function route() {
+    const h = location.hash.replace(/^#/, "") || "learn";
+    const [name, arg] = h.split("/");
+    const tab = ["lesson", "review"].includes(name) ? "learn" : name.startsWith("quiz") ? "quiz" : name;
+    document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    $("#backBtn").hidden = !(name === "lesson" || name === "review" || (name === "quiz" && arg));
+    player.pause();
+    view.onkeydown = null;
+    ({ learn: renderHome, lesson: () => renderCards("lesson", +arg), review: () => renderCards("review"),
+       quiz: () => (arg ? renderQuiz(arg) : renderQuizHome()), chart: renderChart, search: renderSearch }[name] || renderHome)();
+    view.scrollTop = 0;
+  }
+  window.addEventListener("hashchange", route);
+  $("#tabbar").addEventListener("click", e => {
+    const b = e.target.closest("button[data-tab]"); if (!b) return;
+    location.hash = b.dataset.tab;
+  });
+  $("#backBtn").addEventListener("click", () => {
+    const h = location.hash;
+    location.hash = h.startsWith("#quiz") ? "quiz" : "learn";
+  });
+  const setTitle = t => ($("#title").textContent = t);
+
+  /* ---------- Học: trang chủ ---------- */
+  function renderHome() {
+    setTitle(TABS.learn);
+    const seen = W.filter(w => isSeen(w.id)).length;
+    const known = W.filter(w => isKnown(w.id)).length;
+    const due = dueIds().length;
+    let html = `<div class="wrap">
+      <div class="hero">
+        <div class="stat"><b>${seen}</b><span>đã học</span></div>
+        <div class="stat"><b>${known}</b><span>đã thuộc</span></div>
+        <div class="stat"><b>${due}</b><span>cần ôn</span></div>
+      </div>
+      <button class="btn block review-cta" id="reviewBtn" ${due ? "" : "disabled"}>${due ? `Ôn tập ngay (${Math.min(due, 50)} từ)` : "Chưa có từ cần ôn"}</button>
+      ${!isStandalone() && Date.now() - store.get("tp.installHide", 0) > 14 * DAY ? `
+      <div class="card install-card" id="installCard">
+        <img src="icons/icon-192.png" alt="" width="44" height="44">
+        <div class="grow"><b>Cài app lên ${IS_MOBILE ? "điện thoại" : "máy tính"}</b><div class="small muted">Mở nhanh, học cả khi không có mạng.</div></div>
+        <button class="btn" id="installCardBtn">Cài đặt</button>
+        <button class="icon-btn" id="installCardHide" aria-label="Ẩn gợi ý">${CLOSE_ICON}</button>
+      </div>` : ""}
+      <div class="section-title">${LESSONS} bài · mỗi bài ${LESSON_SIZE} từ</div>
+      <div class="lessons">`;
+    for (let n = 1; n <= LESSONS; n++) {
+      const ids = lessonIds(n);
+      const s = ids.filter(isSeen).length, k = ids.filter(isKnown).length;
+      html += `<button class="lesson ${k === ids.length ? "done" : ""}" data-lesson="${n}">
+        <div class="t">Bài ${n}</div>
+        <div class="r">Từ ${ids[0]}–${ids[ids.length - 1]} · ${esc(BY_ID.get(ids[0]).w)}…</div>
+        <div class="bar"><i style="width:${(s / ids.length) * 100}%"></i></div>
+        <div class="r" style="margin:6px 0 0">${s}/${ids.length} đã học</div>
+      </button>`;
+    }
+    html += `</div>
+      <div class="section-title">Bắt đầu nhanh</div>
+      <div class="card small muted">Chạm vào thẻ để lật xem nghĩa và câu mẫu. Chữ <b style="color:var(--accent)">màu cam</b> trong câu mẫu là âm tiết được nhấn. Bấm <b>Đã thuộc</b> hoặc <b>Chưa thuộc</b> để app tự nhắc ôn đúng lúc.</div>
+    </div>`;
+    view.innerHTML = html;
+    $("#reviewBtn").onclick = () => (location.hash = "review");
+    if ($("#installCard")) {
+      $("#installCardBtn").onclick = installApp;
+      $("#installCardHide").onclick = () => { store.set("tp.installHide", Date.now()); $("#installCard").remove(); toast("Bạn vẫn cài được app trong Cài đặt."); };
+    }
+    view.querySelectorAll("[data-lesson]").forEach(b => (b.onclick = () => (location.hash = "lesson/" + b.dataset.lesson)));
+  }
+
+  /* ---------- Thẻ học ---------- */
+  let session = null;
+  function renderCards(kind, n) {
+    const key = kind + (n || "");
+    if (!session || session.key !== key) {
+      let ids = kind === "lesson" ? lessonIds(n) : dueIds().slice(0, 50);
+      if (kind === "lesson") {
+        const firstNew = ids.findIndex(id => !isSeen(id));
+        session = { key, ids, idx: firstNew > 0 ? firstNew : 0, requeued: new Set(), good: 0, bad: 0 };
+      } else session = { key, ids, idx: 0, requeued: new Set(), good: 0, bad: 0 };
+    }
+    setTitle(kind === "lesson" ? `Bài ${n}` : "Ôn tập");
+    drawCard();
+  }
+
+  function drawCard() {
+    const s = session;
+    if (!s.ids.length) {
+      view.innerHTML = `<div class="wrap done-box"><div class="big">🎉</div><h2>Không có từ nào cần ôn</h2><p class="muted">Hãy học bài mới, app sẽ nhắc ôn đúng lúc.</p><button class="btn" onclick="location.hash='learn'">Về trang Học</button></div>`;
+      return;
+    }
+    if (s.idx >= s.ids.length) {
+      view.innerHTML = `<div class="wrap done-box"><div class="big">✅</div><h2>Hoàn thành!</h2>
+        <p class="muted">Đã thuộc: <b>${s.good}</b> · Chưa thuộc: <b>${s.bad}</b></p>
+        <div class="row" style="justify-content:center;flex-wrap:wrap">
+          <button class="btn secondary" id="again">Học lại từ đầu</button>
+          <button class="btn" onclick="location.hash='learn'">Về trang Học</button>
+        </div></div>`;
+      $("#again").onclick = () => { s.idx = 0; s.good = s.bad = 0; s.requeued.clear(); drawCard(); };
+      return;
+    }
+    const w = BY_ID.get(s.ids[s.idx]);
+    const p = progress[w.id];
+    const status = !p ? "Từ mới" : p.b >= 3 ? "Đã thuộc" : "Đang học";
+    view.innerHTML = `<div class="wrap">
+      <div class="fc-top"><span>${s.idx + 1} / ${s.ids.length}</span><span>${status}</span></div>
+      <div class="bar" style="margin-bottom:14px"><i style="width:${(s.idx / s.ids.length) * 100}%"></i></div>
+      <div class="flash" id="flash" role="button" aria-label="Lật thẻ">
+        <div class="flash-inner">
+          <div class="face front">
+            <span class="num">#${String(w.id).padStart(3, "0")}</span>
+            <div class="word">${esc(w.w)}</div>
+            <div class="wipa ipa">${esc(w.ipa)}</div>
+            <div class="pos">${esc(w.pos)}</div>
+            <button class="play" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button>
+            <div class="hint-flip">Chạm để lật thẻ</div>
+          </div>
+          <div class="face back">
+            <div class="row"><div class="grow"><div class="word" style="font-size:26px">${esc(w.w)}</div><div class="ipa muted">${esc(w.ipa)}</div></div>
+              <button class="play sm" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button></div>
+            <div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>
+            <div class="lbl">Câu mẫu</div>
+            <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div>
+              <button class="play sm" data-play="${sentAudio(w.id)}" aria-label="Nghe câu">${ICON.play}</button></div>
+            <div class="exipa ipa">${esc(w.exipa)}</div>
+            <div class="tr">${esc(w.tr)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-actions">
+        <button class="btn bad" id="no">Chưa thuộc</button>
+        <button class="btn good" id="yes">Đã thuộc</button>
+      </div>
+      <div class="fc-nav">
+        <button class="btn ghost" id="prev" ${s.idx === 0 ? "disabled" : ""}>‹ Trước</button>
+        <button class="btn ghost" id="next">Bỏ qua ›</button>
+      </div>
+    </div>`;
+    const flash = $("#flash");
+    const flip = () => {
+      flash.classList.toggle("flipped");
+      if (flash.classList.contains("flipped") && settings.autoplay) play(sentAudio(w.id), flash.querySelector(".back [data-play^='s']"));
+    };
+    flash.onclick = flip;
+    const answer = ok => {
+      grade(w.id, ok);
+      if (ok) s.good++; else { s.bad++; if (!s.requeued.has(w.id)) { s.requeued.add(w.id); s.ids.push(w.id); } }
+      s.idx++; drawCard();
+    };
+    $("#yes").onclick = () => answer(true);
+    $("#no").onclick = () => answer(false);
+    $("#prev").onclick = () => { s.idx = Math.max(0, s.idx - 1); drawCard(); };
+    $("#next").onclick = () => { s.idx++; drawCard(); };
+    // vuốt trái/phải
+    let x0 = null, y0 = null;
+    flash.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    flash.addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        e.preventDefault();
+        if (dx < 0) { s.idx++; drawCard(); } else if (s.idx > 0) { s.idx--; drawCard(); }
+      }
+    });
+    view.onkeydown = e => {
+      if (e.key === " ") { e.preventDefault(); flip(); }
+      else if (e.key === "ArrowRight") { s.idx++; drawCard(); }
+      else if (e.key === "ArrowLeft" && s.idx > 0) { s.idx--; drawCard(); }
+    };
+    view.focus({ preventScroll: true });
+    if (settings.autoplay) play(wordAudio(w.id), flash.querySelector(".front .play"));
+  }
+
+  /* ---------- Luyện tập ---------- */
+  const MODES = {
+    listen: { name: "Nghe từ, chọn từ đúng", desc: "Luyện nhận diện âm", icon: ICON.ear },
+    meaning: { name: "Xem nghĩa, chọn từ tiếng Anh", desc: "Luyện nhớ từ vựng", icon: ICON.book },
+    sentence: { name: "Nghe câu, chọn bản dịch", desc: "Luyện nghe câu mẫu", icon: ICON.chat },
+  };
+  let quizScope = null;
+  function scopeIds(sc) {
+    if (sc === "seen") return W.filter(w => isSeen(w.id)).map(w => w.id);
+    if (sc === "all") return W.map(w => w.id);
+    return lessonIds(+sc);
+  }
+  function renderQuizHome() {
+    setTitle(TABS.quiz);
+    const seenN = W.filter(w => isSeen(w.id)).length;
+    if (!quizScope) quizScope = seenN >= 10 ? "seen" : "1";
+    let chips = `<button class="chip ${quizScope === "seen" ? "on" : ""}" data-sc="seen" ${seenN < 4 ? "disabled style='opacity:.4'" : ""}>Từ đã học (${seenN})</button>`;
+    for (let n = 1; n <= LESSONS; n++) chips += `<button class="chip ${quizScope === String(n) ? "on" : ""}" data-sc="${n}">Bài ${n}</button>`;
+    chips += `<button class="chip ${quizScope === "all" ? "on" : ""}" data-sc="all">Tất cả 1000 từ</button>`;
+    view.innerHTML = `<div class="wrap">
+      <div class="section-title">Phạm vi</div><div class="chips" id="chips">${chips}</div>
+      <div class="section-title">Chọn dạng bài · 10 câu</div>
+      ${Object.entries(MODES).map(([k, m]) => `<button class="card mode" data-mode="${k}"><span class="ic">${m.icon}</span><span class="grow"><b>${m.name}</b><span class="small muted">${m.desc}</span></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`).join("")}
+      <p class="small muted">Câu trả lời sai sẽ được đưa vào danh sách cần ôn ở tab Học.</p>
+    </div>`;
+    $("#chips").onclick = e => { const c = e.target.closest("[data-sc]"); if (!c || c.disabled) return; quizScope = c.dataset.sc; renderQuizHome(); };
+    const on = $("#chips .on"); on && on.scrollIntoView({ inline: "center", block: "nearest" });
+    view.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => (location.hash = "quiz/" + b.dataset.mode)));
+  }
+
+  let quiz = null;
+  function renderQuiz(mode) {
+    if (!MODES[mode]) { location.hash = "quiz"; return; }
+    setTitle(MODES[mode].name);
+    const pool = scopeIds(quizScope || "1");
+    const qs = shuffle(pool).slice(0, 10).map(id => {
+      const w = BY_ID.get(id);
+      const sameLesson = lessonIds(Math.ceil(id / LESSON_SIZE));
+      const field = mode === "sentence" ? "tr" : "w";
+      const seen = new Set([w[field].toLowerCase()]);
+      const means = new Set([fold(w.mean)]);
+      const distract = [];
+      for (const cand of shuffle(pool.length >= 8 ? pool : sameLesson).concat(shuffle(W.map(x => x.id)))) {
+        const c = BY_ID.get(cand); const key = c[field].toLowerCase();
+        if (seen.has(key) || means.has(fold(c.mean))) continue;
+        seen.add(key); means.add(fold(c.mean)); distract.push(cand);
+        if (distract.length === 3) break;
+      }
+      return { id, opts: shuffle([id, ...distract]) };
+    });
+    quiz = { mode, qs, i: 0, score: 0, wrong: [] };
+    drawQuestion();
+  }
+  function drawQuestion() {
+    const q = quiz.qs[quiz.i];
+    if (!q) return drawQuizEnd();
+    const w = BY_ID.get(q.id);
+    let prompt;
+    if (quiz.mode === "listen") prompt = `<div class="card q-prompt"><div class="muted small">Nghe và chọn từ đúng</div><button class="play" data-play="${wordAudio(w.id)}" id="qplay" aria-label="Nghe">${ICON.play}</button></div>`;
+    else if (quiz.mode === "meaning") prompt = `<div class="card q-prompt"><div class="muted small">Từ tiếng Anh nào có nghĩa là</div><div class="mean" style="margin-top:6px">${esc(w.mean)}</div><div class="small muted" style="margin-top:6px">${esc(w.pos)}</div></div>`;
+    else prompt = `<div class="card q-prompt"><div class="muted small">Nghe câu và chọn bản dịch đúng</div><button class="play" data-play="${sentAudio(w.id)}" id="qplay" aria-label="Nghe câu">${ICON.play}</button></div>`;
+    const optHTML = q.opts.map(id => {
+      const o = BY_ID.get(id);
+      const label = quiz.mode === "sentence" ? esc(o.tr) : `${esc(o.w)}${quiz.mode === "listen" ? "" : ""}`;
+      return `<button class="opt" data-id="${id}">${label}</button>`;
+    }).join("");
+    view.innerHTML = `<div class="wrap">
+      <div class="q-progress"><div class="fc-top"><span>Câu ${quiz.i + 1} / ${quiz.qs.length}</span><span>Đúng: ${quiz.score}</span></div>
+      <div class="bar"><i style="width:${(quiz.i / quiz.qs.length) * 100}%"></i></div></div>
+      ${prompt}
+      <div class="options" id="opts">${optHTML}</div>
+      <div class="q-feedback" id="fb"></div>
+    </div>`;
+    const qp = $("#qplay"); if (qp) setTimeout(() => play(qp.dataset.play, qp), 150);
+    $("#opts").onclick = e => {
+      const b = e.target.closest(".opt"); if (!b || quiz.answered) return;
+      quiz.answered = true;
+      const ok = +b.dataset.id === q.id;
+      view.querySelectorAll(".opt").forEach(o => { if (+o.dataset.id === q.id) o.classList.add("correct"); });
+      if (ok) quiz.score++; else { b.classList.add("wrong"); quiz.wrong.push(q.id); grade(q.id, false); }
+      if (ok && isDue(q.id)) grade(q.id, true);
+      $("#fb").innerHTML = `<div class="card">
+        <div class="row"><div class="grow"><b style="color:var(--brand);font-size:20px">${esc(w.w)}</b> <span class="ipa muted">${esc(w.ipa)}</span><div>${esc(w.mean)}</div></div>
+          <button class="play sm" data-play="${wordAudio(w.id)}">${ICON.play}</button></div>
+        <div class="ex" style="font-size:16px;margin-top:8px">${exHTML(w)}</div><div class="tr small">${esc(w.tr)}</div>
+      </div><button class="btn block" id="nextQ" style="margin-top:12px">${quiz.i + 1 < quiz.qs.length ? "Câu tiếp theo" : "Xem kết quả"}</button>`;
+      $("#nextQ").onclick = () => { quiz.answered = false; quiz.i++; drawQuestion(); };
+      $("#nextQ").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+  }
+  function drawQuizEnd() {
+    const { score, qs, wrong, mode } = quiz;
+    view.innerHTML = `<div class="wrap done-box"><div class="big">${score >= qs.length * 0.8 ? "🏆" : score >= qs.length * 0.5 ? "👍" : "💪"}</div>
+      <h2>${score} / ${qs.length} câu đúng</h2>
+      ${wrong.length ? `<p class="muted">Các từ sai đã được thêm vào danh sách cần ôn:</p><div class="list" style="text-align:left">${wrong.map(id => itemHTML(BY_ID.get(id))).join("")}</div>` : `<p class="muted">Xuất sắc, không sai câu nào!</p>`}
+      <div class="row" style="justify-content:center;margin-top:18px;flex-wrap:wrap">
+        <button class="btn secondary" onclick="location.hash='quiz'">Chọn bài khác</button>
+        <button class="btn" id="retry">Làm lượt mới</button>
+      </div></div>`;
+    $("#retry").onclick = () => renderQuiz(mode);
+    bindItems();
+  }
+
+  /* ---------- Bảng phiên âm ---------- */
+  function renderChart() {
+    setTitle(TABS.chart);
+    const cols = g => (g.cells.length === 8 ? 4 : view.clientWidth > 520 ? 6 : 4);
+    view.innerHTML = `<div class="wrap">
+      <p class="small muted" style="margin-top:0">Chạm vào từng ô để nghe từ ví dụ.</p>
+      ${DATA.chart.map(g => `<div class="chart-group"><div class="chart-head">${esc(g.head)}</div>
+        <div class="chart-grid" style="grid-template-columns:repeat(${cols(g)},1fr)">
+        ${g.cells.map(c => `<button class="cell" data-play="${c.audio}"><span class="sym ipa">${esc(c.sym)}</span><span class="hint">${esc(c.hint)}</span><span class="exw">${esc(c.ex)}</span></button>`).join("")}
+        </div></div>`).join("")}
+      ${DATA.notes.map(n => `<div class="chart-note">${esc(n)}</div>`).join("")}
+    </div>`;
+  }
+
+  /* ---------- Tra cứu ---------- */
+  const POS_FILTERS = [
+    ["all", "Tất cả", () => true],
+    ["v", "Động từ", p => p.startsWith("động từ") || p.startsWith("cụm động từ")],
+    ["adj", "Tính từ", p => p.startsWith("tính từ")],
+    ["n", "Danh từ", p => p.startsWith("danh từ")],
+    ["phr", "Cụm từ giao tiếp", p => p.startsWith("cụm từ giao tiếp")],
+    ["other", "Khác", p => !/^(động từ|cụm động từ|tính từ|danh từ|cụm từ giao tiếp)/.test(p)],
+    ["due", "Cần ôn", (p, w) => isDue(w.id)],
+    ["new", "Chưa học", (p, w) => !isSeen(w.id)],
+  ];
+  const SEARCH_INDEX = W.map(w => fold([w.w, w.mean, w.ipa, w.ex, w.tr].join(" ")));
+  let searchState = { q: "", f: "all", limit: 60 };
+  const itemHTML = w => `<button class="item" data-word="${w.id}">
+      <span class="n">${String(w.id).padStart(3, "0")}</span>
+      <span class="grow"><span class="w">${esc(w.w)}</span> <span class="i ipa">${esc(w.ipa)}</span><div class="m">${esc(w.mean)}</div></span>
+      <span class="dot b${progress[w.id]?.b ?? ""}${progress[w.id] ? "" : "x"}"></span>
+    </button>`;
+  function bindItems(root = view) {
+    root.querySelectorAll("[data-word]").forEach(b => (b.onclick = () => openWord(+b.dataset.word)));
+  }
+  function renderSearch() {
+    setTitle(TABS.search);
+    view.innerHTML = `<div class="wrap">
+      <div class="search-box"><input class="search-input" id="q" type="search" placeholder="Tìm từ tiếng Anh hoặc tiếng Việt…" autocomplete="off" value="${esc(searchState.q)}"></div>
+      <div class="chips" id="pf">${POS_FILTERS.map(([k, l]) => `<button class="chip ${searchState.f === k ? "on" : ""}" data-f="${k}">${l}</button>`).join("")}</div>
+      <div class="small muted" id="count" style="margin:4px 4px 8px"></div>
+      <div class="list" id="list"></div>
+    </div>`;
+    const q = $("#q");
+    q.oninput = () => { searchState.q = q.value; searchState.limit = 60; drawList(); };
+    $("#pf").onclick = e => {
+      const c = e.target.closest("[data-f]"); if (!c) return;
+      searchState.f = c.dataset.f; searchState.limit = 60;
+      view.querySelectorAll("#pf .chip").forEach(x => x.classList.toggle("on", x === c)); drawList();
+    };
+    drawList();
+  }
+  function drawList() {
+    const fq = fold(searchState.q.trim());
+    const pf = POS_FILTERS.find(f => f[0] === searchState.f)[2];
+    const res = W.filter((w, i) => pf(w.pos, w) && (!fq || SEARCH_INDEX[i].includes(fq)));
+    if (fq) res.sort((a, b) => (fold(b.w).startsWith(fq) || fold(b.mean).startsWith(fq)) - (fold(a.w).startsWith(fq) || fold(a.mean).startsWith(fq)));
+    $("#count").textContent = `${res.length} từ`;
+    const list = $("#list");
+    list.innerHTML = res.slice(0, searchState.limit).map(itemHTML).join("") +
+      (res.length > searchState.limit ? `<button class="btn secondary block" id="more">Xem thêm (${res.length - searchState.limit})</button>` : "");
+    bindItems(list);
+    const more = $("#more"); if (more) more.onclick = () => { searchState.limit += 100; drawList(); };
+  }
+
+  /* ---------- Sheet: chi tiết từ, cài đặt ---------- */
+  /* Bottom sheet kiểu native: vuốt xuống để đóng, nút Back của Android, phím Esc;
+     màn hình rộng (máy tính) thì hiện thành hộp thoại giữa màn hình. */
+  const sheetEl = $("#sheet"), backdrop = $("#sheetBackdrop");
+  const isWide = () => matchMedia("(min-width: 720px)").matches;
+  let sheetOpen = false, sheetInHistory = false, lastFocus = null, hideTimer = null;
+  const CLOSE_ICON = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function openSheet(html) {
+    clearTimeout(hideTimer);
+    sheetEl.innerHTML = `<div class="sheet-handle" data-drag><div class="grabber"></div>
+        <button class="icon-btn sheet-close" aria-label="Đóng">${CLOSE_ICON}</button></div>
+      <div class="sheet-body">${html}</div>`;
+    $(".sheet-close", sheetEl).onclick = () => closeSheet();
+    sheetEl.scrollTop = 0;
+    if (sheetOpen) return sheetEl; // đang mở: chỉ thay nội dung
+    sheetOpen = true;
+    lastFocus = document.activeElement;
+    sheetEl.classList.toggle("dialog", isWide());
+    sheetEl.style.transform = ""; backdrop.style.opacity = "";
+    sheetEl.hidden = false; backdrop.hidden = false;
+    void sheetEl.offsetHeight; // để hiệu ứng trượt lên chạy
+    sheetEl.classList.add("open"); backdrop.classList.add("open");
+    history.pushState({ sheet: true }, "", location.href); sheetInHistory = true;
+    sheetEl.focus({ preventScroll: true });
+    return sheetEl;
+  }
+  function closeSheet(fromHistory = false) {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    sheetEl.classList.remove("open", "dragging"); backdrop.classList.remove("open");
+    sheetEl.style.transform = ""; backdrop.style.opacity = "";
+    hideTimer = setTimeout(() => { sheetEl.hidden = true; backdrop.hidden = true; sheetEl.innerHTML = ""; }, 320);
+    if (sheetInHistory) { sheetInHistory = false; if (!fromHistory) history.back(); }
+    lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+  }
+  backdrop.onclick = () => closeSheet();
+  window.addEventListener("popstate", () => { if (sheetOpen) closeSheet(true); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
+
+  // vuốt xuống để đóng (chỉ khi là bottom sheet)
+  let drag = null;
+  sheetEl.addEventListener("touchstart", e => {
+    if (!sheetOpen || sheetEl.classList.contains("dialog") || e.touches.length > 1) return;
+    const t = e.touches[0];
+    drag = { x0: t.clientX, y0: t.clientY, onHandle: !!e.target.closest("[data-drag]"), active: false, dy: 0, lastY: t.clientY, lastT: performance.now(), v: 0 };
+  }, { passive: true });
+  sheetEl.addEventListener("touchmove", e => {
+    if (!drag) return;
+    const t = e.touches[0], dx = t.clientX - drag.x0, dy = t.clientY - drag.y0;
+    if (!drag.active) {
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) { drag = null; return; }
+      if (dy > 6 && (drag.onHandle || sheetEl.scrollTop <= 0)) { drag.active = true; drag.y0 = t.clientY; sheetEl.classList.add("dragging"); }
+      else if (dy < -6 && !drag.onHandle) { drag = null; return; }
+      else return;
+    }
+    e.preventDefault();
+    const now = performance.now(), raw = t.clientY - drag.y0;
+    drag.v = (t.clientY - drag.lastY) / Math.max(1, now - drag.lastT);
+    drag.lastY = t.clientY; drag.lastT = now;
+    drag.dy = raw > 0 ? raw : raw / 4; // kéo lên thì có lực cản
+    sheetEl.style.transform = `translateY(${drag.dy}px)`;
+    backdrop.style.opacity = String(Math.max(0, 1 - drag.dy / sheetEl.offsetHeight));
+  }, { passive: false });
+  const endDrag = () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.active) return;
+    sheetEl.classList.remove("dragging");
+    if (d.dy > sheetEl.offsetHeight * 0.28 || (d.v > 0.5 && d.dy > 20)) closeSheet();
+    else { sheetEl.style.transform = ""; backdrop.style.opacity = ""; }
+  };
+  sheetEl.addEventListener("touchend", endDrag);
+  sheetEl.addEventListener("touchcancel", endDrag);
+  matchMedia("(min-width: 720px)").addEventListener?.("change", () => { if (sheetOpen) sheetEl.classList.toggle("dialog", isWide()); });
+
+  function openWord(id) {
+    const w = BY_ID.get(id);
+    const p = progress[id];
+    const sh = openSheet(`<div class="card" style="box-shadow:none;background:var(--card)">
+      <div class="row"><div class="grow"><div class="small muted">#${String(id).padStart(3, "0")} · Bài ${Math.ceil(id / LESSON_SIZE)} · ${esc(w.pos)}</div>
+        <div class="word" style="font-size:30px">${esc(w.w)}</div><div class="ipa" style="font-size:18px">${esc(w.ipa)}</div></div>
+        <button class="play sm" data-play="${wordAudio(id)}">${ICON.play}</button></div>
+      <div class="back" style="margin-top:6px"><div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>
+      <div class="lbl">Câu mẫu</div>
+      <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div><button class="play sm" data-play="${sentAudio(id)}">${ICON.play}</button></div>
+      <div class="exipa ipa">${esc(w.exipa)}</div><div class="tr">${esc(w.tr)}</div></div>
+    </div>
+    <div class="fc-actions"><button class="btn bad" id="sNo">Chưa thuộc</button><button class="btn good" id="sYes">Đã thuộc</button></div>
+    <p class="small muted" style="text-align:center">${!p ? "Từ mới" : p.b >= 3 ? "Đã thuộc" : "Đang học"}</p>`);
+    $("#sYes", sh).onclick = () => { grade(id, true); closeSheet(); toast("Đã đánh dấu thuộc"); if (location.hash === "#search") drawList(); };
+    $("#sNo", sh).onclick = () => { grade(id, false); closeSheet(); toast("Đã thêm vào danh sách cần ôn"); if (location.hash === "#search") drawList(); };
+    play(wordAudio(id), $("[data-play]", sh));
+  }
+
+  /* ----- cài đặt + tải offline ----- */
+  const ALL_AUDIO = [...new Set(W.flatMap(w => [wordAudio(w.id), sentAudio(w.id)]).concat(DATA.chart.flatMap(g => g.cells.map(c => c.audio))))];
+  let downloading = false;
+  async function cachedCount() {
+    if (!("caches" in window)) return 0;
+    const c = await caches.open(AUDIO_CACHE);
+    return (await c.keys()).length;
+  }
+  async function downloadAll(onProgress) {
+    const c = await caches.open(AUDIO_CACHE);
+    const have = new Set((await c.keys()).map(r => decodeURIComponent(new URL(r.url).pathname.split("/").pop())));
+    const todo = ALL_AUDIO.filter(f => !have.has(f));
+    let done = ALL_AUDIO.length - todo.length, failed = 0;
+    onProgress(done, ALL_AUDIO.length);
+    let k = 0;
+    const worker = async () => {
+      while (k < todo.length) {
+        const f = todo[k++];
+        try { const r = await fetch("audio/" + f); if (!r.ok) throw 0; await c.put("audio/" + f, r); done++; } catch { failed++; }
+        onProgress(done, ALL_AUDIO.length);
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    return failed;
+  }
+  /* ----- cài app: Android, iOS/iPadOS, máy tính ----- */
+  const UA = navigator.userAgent;
+  const PLATFORM = /android/i.test(UA) ? "android"
+    : /iphone|ipod/i.test(UA) ? "ios"
+    : /ipad/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ipados"
+    : "desktop";
+  const BROWSER = /edg(e|a|ios)?\//i.test(UA) ? "edge" : /samsungbrowser/i.test(UA) ? "samsung"
+    : /firefox|fxios/i.test(UA) ? "firefox" : /crios/i.test(UA) ? "chrome-ios" : /opr\/|opera/i.test(UA) ? "opera"
+    : /chrome|chromium/i.test(UA) ? "chrome" : /safari/i.test(UA) ? "safari" : "other";
+  const IS_MOBILE = PLATFORM !== "desktop";
+  let deferredInstall = null;
+  let installedNow = false;
+  const isStandalone = () => installedNow || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; refreshInstallUI(); });
+  window.addEventListener("appinstalled", () => { deferredInstall = null; installedNow = true; toast("Đã cài app thành công!"); refreshInstallUI(); });
+  const installLabel = () => isStandalone() ? "Đã cài trên máy này" : IS_MOBILE ? "Cài app lên màn hình chính" : "Cài app lên máy tính";
+
+  // Chrome có thể phát sự kiện cài đặt chậm vài giây sau khi trang mở: chờ tối đa 2 giây trước khi chuyển sang hướng dẫn
+  const waitForInstallEvent = (ms = 2000) => new Promise(resolve => {
+    if (deferredInstall) return resolve(true);
+    const done = ok => { clearTimeout(t); window.removeEventListener("beforeinstallprompt", on); resolve(ok); };
+    const on = () => setTimeout(() => done(true), 0);
+    const t = setTimeout(() => done(!!deferredInstall), ms);
+    window.addEventListener("beforeinstallprompt", on);
+  });
+  const CAN_PROMPT = "onbeforeinstallprompt" in window; // chỉ trình duyệt nhân Chromium mới có sự kiện này
+  let installBusy = false;
+
+  async function installApp(e) {
+    if (isStandalone() || installBusy) return;
+    if (!deferredInstall && CAN_PROMPT) {
+      installBusy = true;
+      const btn = e && e.currentTarget, old = btn && btn.innerHTML;
+      if (btn) { btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> Đang chuẩn bị…`; }
+      await waitForInstallEvent(2000);
+      if (btn && btn.isConnected) { btn.disabled = false; btn.innerHTML = old; }
+      installBusy = false;
+    }
+    if (deferredInstall) {
+      const ev = deferredInstall; deferredInstall = null;
+      ev.prompt();
+      const { outcome } = await ev.userChoice.catch(() => ({ outcome: "dismissed" }));
+      if (outcome !== "accepted") toast("Bạn có thể cài lại bất cứ lúc nào trong Cài đặt.");
+      refreshInstallUI();
+      return;
+    }
+    openInstallGuide();
+  }
+
+  const GI = { // biểu tượng minh hoạ trong hướng dẫn
+    share: '<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+    dots: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>',
+    hdots: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>',
+    menu: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+    install: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 7v6M9 10l3 3 3-3"/></svg>',
+    phone: '<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+    ok: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',
+    link: '<svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  };
+  function guideSteps() {
+    const iosShareWhere = PLATFORM === "ios" ? "ở thanh công cụ phía dưới màn hình" : "ở góc trên bên phải";
+    if (PLATFORM === "ios" || PLATFORM === "ipados") {
+      if (BROWSER === "safari") return { title: PLATFORM === "ios" ? "Cài app trên iPhone" : "Cài app trên iPad", arrow: PLATFORM === "ios", steps: [
+        [GI.share, `Bấm nút <b>Chia sẻ</b> ${iosShareWhere}.`],
+        [GI.plus, `Kéo danh sách xuống, chọn <b>Thêm vào MH chính</b>.`],
+        [GI.ok, `Bấm <b>Thêm</b>. Biểu tượng <b>Phiên Âm</b> sẽ xuất hiện trên màn hình chính.`]] };
+      return { title: "Cài app trên " + (PLATFORM === "ios" ? "iPhone" : "iPad"), steps: [
+        [GI.share, `Bấm nút <b>Chia sẻ</b> ${BROWSER === "chrome-ios" ? "cạnh thanh địa chỉ" : "của trình duyệt"}.`],
+        [GI.plus, `Chọn <b>Thêm vào MH chính</b>.`],
+        [GI.link, `Nếu không thấy mục này, hãy mở trang bằng <b>Safari</b> rồi làm lại.`]], copy: true };
+    }
+    if (PLATFORM === "android") {
+      if (BROWSER === "samsung") return { title: "Cài app trên Android", steps: [
+        [GI.menu, `Bấm nút <b>menu ≡</b> ở thanh dưới cùng.`],
+        [GI.plus, `Chọn <b>Thêm trang vào</b> → <b>Màn hình chờ</b>.`],
+        [GI.ok, `Bấm <b>Thêm</b> để hoàn tất.`]] };
+      if (BROWSER === "firefox") return { title: "Cài app trên Android", steps: [
+        [GI.dots, `Bấm nút <b>menu ⋮</b>.`],
+        [GI.install, `Chọn <b>Cài đặt</b> hoặc <b>Thêm vào màn hình chính</b>.`],
+        [GI.ok, `Bấm <b>Thêm</b> để hoàn tất.`]] };
+      return { title: "Cài app trên Android", steps: [
+        [GI.dots, `Bấm nút <b>menu ⋮</b> ở góc trên bên phải của Chrome.`],
+        [GI.install, `Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b> → <b>Cài đặt</b>).`],
+        [GI.ok, `Biểu tượng <b>Phiên Âm</b> sẽ xuất hiện trên màn hình chính.`]] };
+    }
+    if (BROWSER === "safari") return { title: "Cài app trên máy Mac", steps: [
+      [GI.menu, `Trên thanh menu, chọn <b>Tệp</b> (File).`],
+      [GI.plus, `Chọn <b>Thêm vào Dock…</b> (cần macOS Sonoma trở lên).`],
+      [GI.ok, `Bấm <b>Thêm</b>. App mở được từ Dock và Launchpad.`]] };
+    if (BROWSER === "firefox") return { title: "Cài app trên máy tính", steps: [
+      [GI.link, `Firefox trên máy tính chưa hỗ trợ cài app web.`],
+      [GI.install, `Hãy mở trang này bằng <b>Chrome</b> hoặc <b>Edge</b>, rồi bấm nút cài đặt.`]], copy: true };
+    if (BROWSER === "edge") return { title: "Cài app trên máy tính", steps: [
+      [GI.install, `Bấm biểu tượng <b>Cài đặt ứng dụng</b> ở cuối thanh địa chỉ.`],
+      [GI.hdots, `Hoặc bấm menu <b>…</b> → <b>Ứng dụng</b> → <b>Cài đặt trang web này dưới dạng ứng dụng</b>.`],
+      [GI.ok, `App sẽ có biểu tượng riêng trên máy tính.`]] };
+    return { title: "Cài app trên máy tính", steps: [
+      [GI.install, `Bấm biểu tượng <b>Cài đặt</b> (màn hình có mũi tên) ở cuối thanh địa chỉ.`],
+      [GI.dots, `Hoặc bấm menu <b>⋮</b> → <b>Truyền, lưu và chia sẻ</b> → <b>Cài đặt trang dưới dạng ứng dụng</b>.`],
+      [GI.ok, `App sẽ có biểu tượng riêng trên máy tính.`]] };
+  }
+  function openInstallGuide() {
+    const g = guideSteps();
+    const sh = openSheet(`
+      <div class="guide-head"><img src="icons/icon-192.png" alt="" width="56" height="56"><div><h2>${g.title}</h2>
+        <div class="small muted">Mở nhanh như app thật, học được cả khi không có mạng.</div></div></div>
+      <ol class="guide">${g.steps.map(([ic, t], i) => `<li><span class="gnum">${i + 1}</span><span class="gic">${ic}</span><span class="grow">${t}</span></li>`).join("")}</ol>
+      ${g.copy ? `<button class="btn secondary block" id="copyLink">${GI.link} Sao chép đường link</button>` : ""}
+      <button class="btn block" id="gotIt" style="margin-top:10px">Đã hiểu</button>
+      ${g.arrow ? `<div class="share-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>` : ""}`);
+    $("#gotIt", sh).onclick = () => closeSheet();
+    const c = $("#copyLink", sh);
+    if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname); toast("Đã sao chép đường link"); } catch { toast(location.origin + location.pathname); } };
+  }
+  function installButtonHTML(id, cls = "btn block") {
+    const done = isStandalone();
+    return `<button class="${cls}" id="${id}" ${done ? "disabled" : ""}>${done ? GI.ok : IS_MOBILE ? GI.phone : GI.install} ${installLabel()}</button>`;
+  }
+  function refreshInstallUI() {
+    const b = document.getElementById("installBtn");
+    if (b) { b.outerHTML = installButtonHTML("installBtn", "btn block"); const nb = document.getElementById("installBtn"); nb.onclick = installApp; }
+    const card = document.getElementById("installCard");
+    if (card && isStandalone()) card.remove();
+  }
+
+  function openSettings() {
+    const sh = openSheet(`
+      <h2 style="margin:0 4px 6px;font-size:20px">Cài đặt</h2>
+      <div class="setting"><div class="grow">Giao diện</div>
+        <div class="seg" id="theme">${[["auto", "Tự động"], ["light", "Sáng"], ["dark", "Tối"]].map(([k, l]) => `<button data-v="${k}" class="${settings.theme === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="setting"><div class="grow">Tự phát âm khi mở thẻ</div><button class="switch ${settings.autoplay ? "on" : ""}" id="auto" aria-label="Tự phát âm"></button></div>
+      <div class="setting"><div class="grow">Tốc độ đọc</div>
+        <div class="seg" id="rate">${[[0.75, "Chậm"], [1, "Thường"]].map(([k, l]) => `<button data-v="${k}" class="${settings.rate === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="setting" style="display:block"><div class="row"><div class="grow">Âm thanh offline<div class="small muted" id="offInfo">Đang kiểm tra…</div></div></div>
+        <div class="bar" style="margin:10px 0" id="offBarWrap" hidden><i id="offBar" style="width:0"></i></div>
+        <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~36 MB)</button></div>
+      <div class="setting" style="display:block"><div>Ứng dụng</div>
+        <div class="small muted" style="margin:2px 0 10px">${isStandalone() ? "Bạn đang dùng bản app đã cài." : "Cài để mở nhanh từ " + (IS_MOBILE ? "màn hình chính" : "máy tính") + " và dùng offline."}</div>
+        ${installButtonHTML("installBtn", "btn block")}</div>
+      <div class="setting" style="display:block"><button class="btn ghost block" id="reset" style="color:var(--bad)">Xoá toàn bộ tiến độ học</button></div>
+      <p class="small muted" style="text-align:center">Phần 7 · Luyện tập phiên âm quốc tế · 1000 từ</p>`);
+    $("#theme", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.theme = b.dataset.v; saveSettings(); applyTheme(); sh.querySelectorAll("#theme button").forEach(x => x.classList.toggle("on", x === b)); };
+    $("#rate", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.rate = +b.dataset.v; saveSettings(); sh.querySelectorAll("#rate button").forEach(x => x.classList.toggle("on", x === b)); };
+    $("#auto", sh).onclick = e => { settings.autoplay = !settings.autoplay; saveSettings(); e.currentTarget.classList.toggle("on", settings.autoplay); };
+    $("#reset", sh).onclick = () => { if (confirm("Xoá toàn bộ tiến độ học? Thao tác này không hoàn tác được.")) { progress = {}; saveProgress(); session = null; closeSheet(); route(); toast("Đã xoá tiến độ"); } };
+    const info = $("#offInfo", sh), btn = $("#offBtn", sh);
+    const refresh = async () => {
+      const n = await cachedCount();
+      info.textContent = n >= ALL_AUDIO.length ? `Đã tải đủ ${ALL_AUDIO.length} file, học được khi không có mạng.` : `Đã lưu ${n}/${ALL_AUDIO.length} file. Âm thanh đã nghe sẽ tự được lưu.`;
+      btn.hidden = n >= ALL_AUDIO.length;
+    };
+    if (!("caches" in window) || !navigator.serviceWorker) { info.textContent = "Trình duyệt này không hỗ trợ chế độ offline."; btn.hidden = true; }
+    else refresh();
+    btn.onclick = async () => {
+      if (downloading) return; downloading = true; btn.disabled = true;
+      $("#offBarWrap", sh).hidden = false;
+      const failed = await downloadAll((d, t) => { $("#offBar", sh).style.width = (d / t) * 100 + "%"; info.textContent = `Đang tải ${d}/${t}…`; btn.textContent = `Đang tải… ${Math.round((d / t) * 100)}%`; });
+      downloading = false; btn.disabled = false; btn.textContent = "Tải toàn bộ âm thanh (~36 MB)";
+      toast(failed ? `Còn ${failed} file chưa tải được, hãy thử lại khi mạng ổn định.` : "Đã tải xong, app dùng được offline!");
+      refresh();
+    };
+    $("#installBtn", sh).onclick = installApp;
+  }
+  $("#settingsBtn").onclick = openSettings;
+
+  /* ---------- khởi động ---------- */
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+  route();
+})();

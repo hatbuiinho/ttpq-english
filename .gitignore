@@ -1,0 +1,7 @@
+# hệ điều hành / Office
+.DS_Store
+~$*
+*.tmp
+
+# cấu hình cục bộ của Claude Code
+.claude/
