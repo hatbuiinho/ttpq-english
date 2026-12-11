@@ -194,7 +194,7 @@
     }
     html += `</div>
       <div class="section-title">Bắt đầu nhanh</div>
-      <div class="card small muted">Chạm vào thẻ để lật xem nghĩa và câu mẫu. Chữ <b style="color:var(--accent)">màu cam</b> trong câu mẫu là âm tiết được nhấn. Bấm <b>Đã thuộc</b> hoặc <b>Chưa thuộc</b> để app tự nhắc ôn đúng lúc.</div>
+      <div class="card small muted">Chạm vào thẻ để lật xem câu mẫu. Chữ <b style="color:var(--accent)">màu cam</b> trong câu mẫu là âm tiết được nhấn. Bấm <b>Đã thuộc</b> hoặc <b>Chưa thuộc</b> để app tự nhắc ôn đúng lúc.</div>
     </div>`;
     view.innerHTML = html;
     $("#reviewBtn").onclick = () => (location.hash = "review");
@@ -250,6 +250,7 @@
             <div class="word">${esc(w.w)}</div>
             <div class="wipa ipa">${esc(w.ipa)}</div>
             <div class="pos">${esc(w.pos)}</div>
+            <div class="fmean">${esc(w.mean)}</div>
             <div class="play-wrap"><button class="play" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button>${repChipHTML()}</div>
             <div class="hint-flip">Chạm để lật thẻ</div>
           </div>
