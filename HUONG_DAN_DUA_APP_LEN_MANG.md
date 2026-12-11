@@ -3,7 +3,25 @@
 Toàn bộ app nằm trong thư mục **`app/`** (khoảng 40 MB, 2.003 file âm thanh).
 App chỉ cài được lên điện thoại khi mở qua một đường link **https**, nên cần đưa thư mục này lên một dịch vụ lưu trữ web miễn phí.
 
-## Cách 1 (khuyên dùng): Netlify, kéo thả thư mục
+## Cách 0 (khuyên dùng): Vercel, tự cập nhật từ GitHub
+
+Mã nguồn đã có trên GitHub: https://github.com/hatbuiinho/ttpq-english
+
+1. Vào https://vercel.com/signup, chọn **Continue with GitHub**.
+2. Chọn **Add New… → Project**, rồi **Import** repo `ttpq-english`.
+3. Ở màn hình cấu hình:
+   - **Root Directory:** bấm **Edit**, chọn thư mục **`app`**. Đây là bước quan trọng nhất.
+   - **Framework Preset:** chọn **Other**.
+   - **Build Command** và **Output Directory:** để trống / mặc định.
+4. Bấm **Deploy**. Vercel cấp link production dạng `https://ttpq-english.vercel.app`.
+
+Lưu ý:
+- Mỗi lần push lên nhánh `main`, Vercel tự đăng bản mới; app đã cài trên điện thoại tự nhận bản mới khi có mạng.
+- Hãy gửi cho người học **link production** (`….vercel.app` hoặc tên miền riêng), **không** gửi link preview có chuỗi ký tự ngẫu nhiên: link preview mặc định bắt đăng nhập Vercel.
+- File `app/vercel.json` đã cấu hình sẵn bộ nhớ đệm: âm thanh và icon được giữ lâu (tiết kiệm băng thông), còn mã app luôn được kiểm tra bản mới.
+- Gói miễn phí (Hobby) có khoảng 100 GB băng thông mỗi tháng (mỗi lượt "Tải toàn bộ âm thanh" tốn ~36 MB) và chỉ dành cho mục đích phi thương mại.
+
+## Cách 1: Netlify, kéo thả thư mục
 
 1. Vào https://app.netlify.com/signup và tạo tài khoản miễn phí (có thể đăng nhập bằng Google hoặc GitHub).
 2. Vào https://app.netlify.com/drop
