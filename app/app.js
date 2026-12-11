@@ -107,9 +107,11 @@
   });
   player.addEventListener("error", () => { stopAudio(); if (!navigator.onLine) toast("Âm thanh này chưa được tải để dùng offline."); });
   // từ 1..AUDIO_V2_MAX đã được đọc lại bằng Kokoro theo đúng IPA (file .v2.mp3), các từ sau dùng âm thanh cũ
-  const V2 = id => id <= (window.AUDIO_V2_MAX || 0) ? ".v2.mp3" : ".mp3";
-  const wordAudio = id => "w" + pad(id) + V2(id);
-  const sentAudio = id => "s" + pad(id) + V2(id);
+  // v3: các file đã sửa tiếng "a" thừa ở đầu (danh sách trong audio-v2.js)
+  const V3 = new Set((window.AUDIO_V3 || "").split(" ").filter(Boolean));
+  const ver = (k, id) => V3.has(k + pad(id)) ? ".v3.mp3" : id <= (window.AUDIO_V2_MAX || 0) ? ".v2.mp3" : ".mp3";
+  const wordAudio = id => "w" + pad(id) + ver("w", id);
+  const sentAudio = id => "s" + pad(id) + ver("s", id);
   // nút chọn số lần lặp: bấm để đổi 1× → 2× → 3× → 5× → ∞
   const repChipHTML = () => `<button class="rep-chip" data-rep-toggle aria-label="Số lần lặp: ${repLabel(settings.repeat)}">${ICON.repeat}<span>${repLabel(settings.repeat)}</span></button>`;
   function setRepeat(n) {
@@ -834,7 +836,7 @@
         <div class="seg" id="gapSeg">${[0.5, 0.8, 1.5, 2].map(k => `<button data-v="${k}" class="${settings.gap === k ? "on" : ""}">${String(k).replace(".", ",")}s</button>`).join("")}</div></div>
       <div class="setting" style="display:block"><div class="row"><div class="grow">Âm thanh offline<div class="small muted" id="offInfo">Đang kiểm tra…</div></div></div>
         <div class="bar" style="margin:10px 0" id="offBarWrap" hidden><i id="offBar" style="width:0"></i></div>
-        <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~27 MB)</button></div>
+        <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~36 MB)</button></div>
       <div class="setting" style="display:block"><div>Ứng dụng</div>
         <div class="small muted" style="margin:2px 0 10px">${isStandalone() ? "Bạn đang dùng bản app đã cài." : "Cài để mở nhanh từ " + (IS_MOBILE ? "màn hình chính" : "máy tính") + " và dùng offline."}</div>
         ${installButtonHTML("installBtn", "btn block")}</div>
@@ -858,7 +860,7 @@
       if (downloading) return; downloading = true; btn.disabled = true;
       $("#offBarWrap", sh).hidden = false;
       const failed = await downloadAll((d, t) => { $("#offBar", sh).style.width = (d / t) * 100 + "%"; info.textContent = `Đang tải ${d}/${t}…`; btn.textContent = `Đang tải… ${Math.round((d / t) * 100)}%`; });
-      downloading = false; btn.disabled = false; btn.textContent = "Tải toàn bộ âm thanh (~27 MB)";
+      downloading = false; btn.disabled = false; btn.textContent = "Tải toàn bộ âm thanh (~36 MB)";
       toast(failed ? `Còn ${failed} file chưa tải được, hãy thử lại khi mạng ổn định.` : "Đã tải xong, app dùng được offline!");
       refresh();
     };
@@ -868,7 +870,11 @@
 
   /* ---------- khởi động ---------- */
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // có bản mới: service worker mới tự tải lại trang (xem sw.js, sự kiện activate)
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(reg => {
+      // mở lại app (từ nền) thì kiểm tra bản mới
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    }).catch(() => {}));
   }
   route();
 })();

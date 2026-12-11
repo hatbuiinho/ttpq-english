@@ -1,5 +1,5 @@
 /* Service worker: chạy offline */
-const SHELL = "shell-v7";
+const SHELL = "shell-v8"; // đổi số này mỗi lần cập nhật app để máy người học tự lấy bản mới
 const AUDIO = "audio-v1";
 const SHELL_FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "audio-v2.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
@@ -26,11 +26,20 @@ async function rangeResponse(res, range) {
 }
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  // cache: "reload" để lấy bản mới từ máy chủ, không lấy lại bản cũ trong bộ nhớ đệm của trình duyệt
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES.map(u => new Request(u, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== AUDIO).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    const old = keys.filter(k => k !== SHELL && k !== AUDIO);
+    const upgraded = old.some(k => k.startsWith("shell-")); // máy đang chạy bản app cũ
+    await Promise.all(old.map(k => caches.delete(k)));
+    await self.clients.claim();
+    // tải lại các trang đang mở để dùng ngay bản mới (kể cả trang đang chạy app.js cũ)
+    if (upgraded) for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url).catch(() => {});
+  })());
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
