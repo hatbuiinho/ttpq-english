@@ -834,7 +834,7 @@
         <div class="seg" id="gapSeg">${[0.5, 0.8, 1.5, 2].map(k => `<button data-v="${k}" class="${settings.gap === k ? "on" : ""}">${String(k).replace(".", ",")}s</button>`).join("")}</div></div>
       <div class="setting" style="display:block"><div class="row"><div class="grow">Âm thanh offline<div class="small muted" id="offInfo">Đang kiểm tra…</div></div></div>
         <div class="bar" style="margin:10px 0" id="offBarWrap" hidden><i id="offBar" style="width:0"></i></div>
-        <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~36 MB)</button></div>
+        <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~27 MB)</button></div>
       <div class="setting" style="display:block"><div>Ứng dụng</div>
         <div class="small muted" style="margin:2px 0 10px">${isStandalone() ? "Bạn đang dùng bản app đã cài." : "Cài để mở nhanh từ " + (IS_MOBILE ? "màn hình chính" : "máy tính") + " và dùng offline."}</div>
         ${installButtonHTML("installBtn", "btn block")}</div>
@@ -858,7 +858,7 @@
       if (downloading) return; downloading = true; btn.disabled = true;
       $("#offBarWrap", sh).hidden = false;
       const failed = await downloadAll((d, t) => { $("#offBar", sh).style.width = (d / t) * 100 + "%"; info.textContent = `Đang tải ${d}/${t}…`; btn.textContent = `Đang tải… ${Math.round((d / t) * 100)}%`; });
-      downloading = false; btn.disabled = false; btn.textContent = "Tải toàn bộ âm thanh (~36 MB)";
+      downloading = false; btn.disabled = false; btn.textContent = "Tải toàn bộ âm thanh (~27 MB)";
       toast(failed ? `Còn ${failed} file chưa tải được, hãy thử lại khi mạng ổn định.` : "Đã tải xong, app dùng được offline!");
       refresh();
     };
