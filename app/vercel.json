@@ -61,7 +61,7 @@
       ]
     },
     {
-      "source": "/(index\\.html|app\\.js|styles\\.css|data\\.js)",
+      "source": "/(index\\.html|app\\.js|styles\\.css|data\\.js|audio-v2\\.js)",
       "headers": [
         {
           "key": "Cache-Control",

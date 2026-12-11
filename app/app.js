@@ -106,8 +106,10 @@
     } else stopAudio();
   });
   player.addEventListener("error", () => { stopAudio(); if (!navigator.onLine) toast("Âm thanh này chưa được tải để dùng offline."); });
-  const wordAudio = id => "w" + pad(id) + ".mp3";
-  const sentAudio = id => "s" + pad(id) + ".mp3";
+  // từ 1..AUDIO_V2_MAX đã được đọc lại bằng Kokoro theo đúng IPA (file .v2.mp3), các từ sau dùng âm thanh cũ
+  const V2 = id => id <= (window.AUDIO_V2_MAX || 0) ? ".v2.mp3" : ".mp3";
+  const wordAudio = id => "w" + pad(id) + V2(id);
+  const sentAudio = id => "s" + pad(id) + V2(id);
   // nút chọn số lần lặp: bấm để đổi 1× → 2× → 3× → 5× → ∞
   const repChipHTML = () => `<button class="rep-chip" data-rep-toggle aria-label="Số lần lặp: ${repLabel(settings.repeat)}">${ICON.repeat}<span>${repLabel(settings.repeat)}</span></button>`;
   function setRepeat(n) {

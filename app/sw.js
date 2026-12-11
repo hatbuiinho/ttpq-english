@@ -1,7 +1,7 @@
 /* Service worker: chạy offline */
-const SHELL = "shell-v6";
+const SHELL = "shell-v7";
 const AUDIO = "audio-v1";
-const SHELL_FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest",
+const SHELL_FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "audio-v2.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 // Trả về một đoạn của file (HTTP 206) theo header Range, như máy chủ thật
