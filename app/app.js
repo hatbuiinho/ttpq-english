@@ -20,6 +20,8 @@
     play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
     ear: '<svg viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 1 1 12 0c0 4-3 5-3 8a3 3 0 0 1-6 .5"/><path d="M9 9a3 3 0 0 1 6 0"/></svg>',
     book: '<svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5.5 5c1 4 3.5 6.5 6.5 7.5M10.5 5c-.8 3.5-3 6.5-6.5 8"/><path d="M12 21l4.5-10 4.5 10M13.8 17h5.4"/></svg>',
+    repeat: '<svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
+    film: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
     chat: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   };
 
@@ -29,7 +31,7 @@
     set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
   };
   let progress = store.get("tp.progress", {});
-  const settings = Object.assign({ theme: "auto", autoplay: true, rate: 1 }, store.get("tp.settings", {}));
+  const settings = Object.assign({ theme: "auto", autoplay: true, rate: 1, repeat: 1, gap: 0.8 }, store.get("tp.settings", {}));
   const saveProgress = () => store.set("tp.progress", progress);
   const saveSettings = () => store.set("tp.settings", settings);
 
@@ -64,25 +66,70 @@
   /* ---------- âm thanh ---------- */
   const player = new Audio();
   player.preload = "auto";
-  let playingEl = null;
-  function play(file, el) {
-    if (!file) return;
-    if (playingEl) playingEl.classList.remove("playing");
-    player.pause();
-    player.src = "audio/" + file;
-    player.playbackRate = settings.rate;
-    player.preservesPitch = true;
-    playingEl = el || null;
-    if (el) el.classList.add("playing");
-    player.play().catch(() => { if (el) el.classList.remove("playing"); });
+  const REPEATS = [1, 2, 3, 5, 0]; // 0 = lặp mãi
+  const repLabel = n => (n === 0 ? "∞" : n + "×");
+  // một lượt phát: phát `total` lần (0 = mãi), nghỉ settings.gap giây giữa các lần
+  let cur = null; // { file, el, total, n, timer }
+  function setBadge(el, txt) {
+    if (!el) return;
+    if (txt) el.dataset.rep = txt; else delete el.dataset.rep;
   }
-  player.addEventListener("ended", () => playingEl && playingEl.classList.remove("playing"));
-  player.addEventListener("error", () => { playingEl && playingEl.classList.remove("playing"); if (!navigator.onLine) toast("Âm thanh này chưa được tải để dùng offline."); });
+  function stopAudio() {
+    if (!cur) return;
+    clearTimeout(cur.timer);
+    player.pause();
+    if (cur.el) { cur.el.classList.remove("playing"); setBadge(cur.el); }
+    cur = null;
+  }
+  function playOnce() {
+    const c = cur; if (!c) return;
+    player.currentTime = 0;
+    player.playbackRate = settings.rate;
+    if (c.total !== 1) setBadge(c.el, c.total === 0 ? `${c.n}/∞` : `${c.n}/${c.total}`);
+    player.play().catch(() => { if (cur === c) stopAudio(); });
+  }
+  function play(file, el, opts = {}) {
+    if (!file) return;
+    const total = opts.once ? 1 : settings.repeat;
+    stopAudio();
+    player.src = "audio/" + file;
+    player.preservesPitch = true;
+    cur = { file, el: el || null, total, n: 1, timer: 0 };
+    if (el) el.classList.add("playing");
+    playOnce();
+  }
+  player.addEventListener("ended", () => {
+    const c = cur; if (!c) return;
+    if (c.total === 0 || c.n < c.total) {
+      c.n++;
+      c.timer = setTimeout(() => { if (cur === c) playOnce(); }, settings.gap * 1000);
+    } else stopAudio();
+  });
+  player.addEventListener("error", () => { stopAudio(); if (!navigator.onLine) toast("Âm thanh này chưa được tải để dùng offline."); });
   const wordAudio = id => "w" + pad(id) + ".mp3";
   const sentAudio = id => "s" + pad(id) + ".mp3";
+  // nút chọn số lần lặp: bấm để đổi 1× → 2× → 3× → 5× → ∞
+  const repChipHTML = () => `<button class="rep-chip" data-rep-toggle aria-label="Số lần lặp: ${repLabel(settings.repeat)}">${ICON.repeat}<span>${repLabel(settings.repeat)}</span></button>`;
+  function setRepeat(n) {
+    settings.repeat = n; saveSettings();
+    document.querySelectorAll("[data-rep-toggle]").forEach(b => { b.querySelector("span").textContent = repLabel(n); b.setAttribute("aria-label", "Số lần lặp: " + repLabel(n)); });
+    document.querySelectorAll("#repSeg button").forEach(b => b.classList.toggle("on", +b.dataset.v === n));
+    if (cur && cur.total !== 1) cur.total = n === 1 ? Math.max(1, cur.n) : n; // áp dụng luôn cho lượt đang phát
+  }
   document.addEventListener("click", e => {
+    const r = e.target.closest("[data-rep-toggle]");
+    if (r) {
+      e.stopPropagation();
+      const n = REPEATS[(REPEATS.indexOf(settings.repeat) + 1) % REPEATS.length];
+      setRepeat(n);
+      toast(n === 1 ? "Phát 1 lần" : n === 0 ? "Lặp liên tục, bấm loa để dừng" : `Lặp ${n} lần`);
+      return;
+    }
     const b = e.target.closest("[data-play]");
-    if (b) { e.stopPropagation(); play(b.dataset.play, b); }
+    if (!b) return;
+    e.stopPropagation();
+    if (cur && cur.el === b && cur.total !== 1) { stopAudio(); return; } // đang lặp: bấm lại để dừng
+    play(b.dataset.play, b, { once: b.hasAttribute("data-once") });
   }, true);
 
   const exHTML = w => w.exs.map(([t, b]) => b ? `<b>${esc(t)}</b>` : esc(t)).join("");
@@ -96,7 +143,7 @@
     const tab = ["lesson", "review"].includes(name) ? "learn" : name.startsWith("quiz") ? "quiz" : name;
     document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
     $("#backBtn").hidden = !(name === "lesson" || name === "review" || (name === "quiz" && arg));
-    player.pause();
+    stopAudio();
     view.onkeydown = null;
     ({ learn: renderHome, lesson: () => renderCards("lesson", +arg), review: () => renderCards("review"),
        quiz: () => (arg ? renderQuiz(arg) : renderQuizHome()), chart: renderChart, search: renderSearch }[name] || renderHome)();
@@ -175,6 +222,7 @@
 
   function drawCard() {
     const s = session;
+    stopAudio();
     if (!s.ids.length) {
       view.innerHTML = `<div class="wrap done-box"><div class="big">🎉</div><h2>Không có từ nào cần ôn</h2><p class="muted">Hãy học bài mới, app sẽ nhắc ôn đúng lúc.</p><button class="btn" onclick="location.hash='learn'">Về trang Học</button></div>`;
       return;
@@ -202,7 +250,7 @@
             <div class="word">${esc(w.w)}</div>
             <div class="wipa ipa">${esc(w.ipa)}</div>
             <div class="pos">${esc(w.pos)}</div>
-            <button class="play" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button>
+            <div class="play-wrap"><button class="play" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button>${repChipHTML()}</div>
             <div class="hint-flip">Chạm để lật thẻ</div>
           </div>
           <div class="face back">
@@ -214,6 +262,7 @@
               <button class="play sm" data-play="${sentAudio(w.id)}" aria-label="Nghe câu">${ICON.play}</button></div>
             <div class="exipa ipa">${esc(w.exipa)}</div>
             <div class="tr">${esc(w.tr)}</div>
+            <div class="back-tools">${repChipHTML()}${ygBtnHTML(w.id)}</div>
           </div>
         </div>
       </div>
@@ -320,9 +369,9 @@
     if (!q) return drawQuizEnd();
     const w = BY_ID.get(q.id);
     let prompt;
-    if (quiz.mode === "listen") prompt = `<div class="card q-prompt"><div class="muted small">Nghe và chọn từ đúng</div><button class="play" data-play="${wordAudio(w.id)}" id="qplay" aria-label="Nghe">${ICON.play}</button></div>`;
+    if (quiz.mode === "listen") prompt = `<div class="card q-prompt"><div class="muted small">Nghe và chọn từ đúng</div><button class="play" data-play="${wordAudio(w.id)}" data-once id="qplay" aria-label="Nghe">${ICON.play}</button></div>`;
     else if (quiz.mode === "meaning") prompt = `<div class="card q-prompt"><div class="muted small">Từ tiếng Anh nào có nghĩa là</div><div class="mean" style="margin-top:6px">${esc(w.mean)}</div><div class="small muted" style="margin-top:6px">${esc(w.pos)}</div></div>`;
-    else prompt = `<div class="card q-prompt"><div class="muted small">Nghe câu và chọn bản dịch đúng</div><button class="play" data-play="${sentAudio(w.id)}" id="qplay" aria-label="Nghe câu">${ICON.play}</button></div>`;
+    else prompt = `<div class="card q-prompt"><div class="muted small">Nghe câu và chọn bản dịch đúng</div><button class="play" data-play="${sentAudio(w.id)}" data-once id="qplay" aria-label="Nghe câu">${ICON.play}</button></div>`;
     const optHTML = q.opts.map(id => {
       const o = BY_ID.get(id);
       const label = quiz.mode === "sentence" ? esc(o.tr) : `${esc(o.w)}${quiz.mode === "listen" ? "" : ""}`;
@@ -335,7 +384,7 @@
       <div class="options" id="opts">${optHTML}</div>
       <div class="q-feedback" id="fb"></div>
     </div>`;
-    const qp = $("#qplay"); if (qp) setTimeout(() => play(qp.dataset.play, qp), 150);
+    const qp = $("#qplay"); if (qp) setTimeout(() => play(qp.dataset.play, qp, { once: true }), 150);
     $("#opts").onclick = e => {
       const b = e.target.closest(".opt"); if (!b || quiz.answered) return;
       quiz.answered = true;
@@ -345,7 +394,7 @@
       if (ok && isDue(q.id)) grade(q.id, true);
       $("#fb").innerHTML = `<div class="card">
         <div class="row"><div class="grow"><b style="color:var(--brand);font-size:20px">${esc(w.w)}</b> <span class="ipa muted">${esc(w.ipa)}</span><div>${esc(w.mean)}</div></div>
-          <button class="play sm" data-play="${wordAudio(w.id)}">${ICON.play}</button></div>
+          <button class="play sm" data-play="${wordAudio(w.id)}" data-once>${ICON.play}</button></div>
         <div class="ex" style="font-size:16px;margin-top:8px">${exHTML(w)}</div><div class="tr small">${esc(w.tr)}</div>
       </div><button class="btn block" id="nextQ" style="margin-top:12px">${quiz.i + 1 < quiz.qs.length ? "Câu tiếp theo" : "Xem kết quả"}</button>`;
       $("#nextQ").onclick = () => { quiz.answered = false; quiz.i++; drawQuestion(); };
@@ -460,6 +509,7 @@
   function closeSheet(fromHistory = false) {
     if (!sheetOpen) return;
     sheetOpen = false;
+    if (cur && cur.el && sheetEl.contains(cur.el)) stopAudio();
     sheetEl.classList.remove("open", "dragging"); backdrop.classList.remove("open");
     sheetEl.style.transform = ""; backdrop.style.opacity = "";
     hideTimer = setTimeout(() => { sheetEl.hidden = true; backdrop.hidden = true; sheetEl.innerHTML = ""; }, 320);
@@ -516,7 +566,8 @@
       <div class="back" style="margin-top:6px"><div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>
       <div class="lbl">Câu mẫu</div>
       <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div><button class="play sm" data-play="${sentAudio(id)}">${ICON.play}</button></div>
-      <div class="exipa ipa">${esc(w.exipa)}</div><div class="tr">${esc(w.tr)}</div></div>
+      <div class="exipa ipa">${esc(w.exipa)}</div><div class="tr">${esc(w.tr)}</div>
+      <div class="back-tools">${repChipHTML()}${ygBtnHTML(id)}</div></div>
     </div>
     <div class="fc-actions"><button class="btn bad" id="sNo">Chưa thuộc</button><button class="btn good" id="sYes">Đã thuộc</button></div>
     <p class="small muted" style="text-align:center">${!p ? "Từ mới" : p.b >= 3 ? "Đã thuộc" : "Đang học"}</p>`);
@@ -524,6 +575,96 @@
     $("#sNo", sh).onclick = () => { grade(id, false); closeSheet(); toast("Đã thêm vào danh sách cần ôn"); if (location.hash === "#search") drawList(); };
     play(wordAudio(id), $("[data-play]", sh));
   }
+
+  /* ----- YouGlish: video người bản ngữ đọc từ ----- */
+  const YG_ACCENTS = [["us", "Mỹ"], ["uk", "Anh"], ["aus", "Úc"], ["all", "Tất cả"]];
+  const ygQuery = t => t.replace(/[^A-Za-z' -]/g, " ").replace(/\s+/g, " ").trim();
+  const ygURL = (q, acc) => `https://youglish.com/pronounce/${encodeURIComponent(q)}/english${acc && acc !== "all" ? "/" + acc : ""}`;
+  function ygBtnHTML(id) {
+    return `<button class="btn secondary yg-btn" data-yg="${id}">${ICON.film}<span>Người bản ngữ đọc</span></button>`;
+  }
+  let ygLoading = null, ygSeq = 0;
+  function loadYG() {
+    if (window.YG && window.YG.Widget) return Promise.resolve();
+    if (ygLoading) return ygLoading;
+    ygLoading = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = "https://youglish.com/public/emb/widget.js"; sc.async = true;
+      sc.onload = () => (window.YG && window.YG.Widget ? resolve() : reject());
+      sc.onerror = () => { sc.remove(); reject(); };
+      document.head.appendChild(sc);
+    }).catch(e => { ygLoading = null; throw e; });
+    return ygLoading;
+  }
+  function openYouglish(id) {
+    const w = BY_ID.get(id), q = ygQuery(w.w);
+    if (!navigator.onLine) { toast("Cần kết nối mạng để xem video."); return; }
+    stopAudio();
+    const acc = settings.ygAccent || "us";
+    const sh = openSheet(`<div class="yg-head"><div class="grow"><div class="small muted">Người bản ngữ đọc</div>
+        <div class="word" style="font-size:24px">${esc(w.w)}</div></div>
+        <div class="seg" id="ygAcc">${YG_ACCENTS.map(([k, l]) => `<button data-v="${k}" class="${acc === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="yg-box" id="ygBox"><div class="yg-msg" id="ygMsg"><div class="spinner"></div><span>Đang tìm video…</span></div></div>
+      <div class="yg-ctrl">
+        <button class="btn ghost" id="ygPrev" disabled>‹ Trước</button>
+        <span class="small muted" id="ygCount"></span>
+        <button class="btn ghost" id="ygNext" disabled>Sau ›</button>
+      </div>
+      <button class="btn secondary block" id="ygReplay" disabled>Phát lại đoạn này</button>
+      <p class="small muted" style="text-align:center;margin:12px 0 4px">Video từ YouTube, tìm bằng YouGlish.
+        <a id="ygLink" href="${ygURL(q, acc)}" target="_blank" rel="noopener">Mở trên YouGlish ↗</a></p>`);
+    const box = $("#ygBox", sh), msg = $("#ygMsg", sh), count = $("#ygCount", sh);
+    const btns = ["#ygPrev", "#ygNext", "#ygReplay"].map(s => $(s, sh));
+    let widget = null, total = 0;
+    const seq = ++ygSeq; // bỏ qua sự kiện của lượt mở cũ
+    const alive = () => seq === ygSeq && sheetOpen && sh.contains(box);
+    const showMsg = (html, spin) => { msg.hidden = false; msg.innerHTML = (spin ? '<div class="spinner"></div>' : "") + `<span>${html}</span>`; };
+    const notFound = () => { showMsg("Không tìm thấy video cho từ này" + ((settings.ygAccent || "us") !== "all" ? ". Thử chọn giọng khác." : ".")); btns.forEach(b => (b.disabled = true)); count.textContent = ""; };
+    function fetchFor(a) {
+      $("#ygLink", sh).href = ygURL(q, a);
+      showMsg("Đang tìm video…", true); count.textContent = "";
+      btns.forEach(b => (b.disabled = true));
+      widget.fetch(q, "english", a === "all" ? undefined : a);
+    }
+    loadYG().then(() => {
+      if (!alive()) return;
+      const holder = document.createElement("div"); holder.id = "ygWidget" + seq; box.appendChild(holder);
+      widget = new window.YG.Widget(holder.id, {
+        width: Math.round(box.clientWidth), components: 8, autoStart: 1, restrictionMode: 1,
+        events: {
+          onFetchDone: e => {
+            if (!alive()) return;
+            total = +(e.totalResult ?? e.total ?? 0);
+            if (!total) return notFound();
+            msg.hidden = true; btns.forEach(b => (b.disabled = false));
+            count.textContent = `1 / ${total.toLocaleString("vi-VN")}`;
+          },
+          onVideoChange: e => {
+            if (!alive()) return;
+            const n = +(e.trackNumber ?? e.track ?? 0);
+            if (n && total) count.textContent = `${n.toLocaleString("vi-VN")} / ${total.toLocaleString("vi-VN")}`;
+          },
+          onError: () => { if (alive()) showMsg("YouGlish đang bận hoặc đã hết lượt xem hôm nay. Bạn thử lại sau, hoặc mở trên YouGlish."); },
+        },
+      });
+      $("#ygPrev", sh).onclick = () => widget.previous();
+      $("#ygNext", sh).onclick = () => widget.next();
+      $("#ygReplay", sh).onclick = () => widget.replay();
+      fetchFor(acc);
+    }).catch(() => { if (alive()) showMsg("Không tải được YouGlish. Kiểm tra kết nối mạng rồi thử lại."); });
+    $("#ygAcc", sh).onclick = e => {
+      const b = e.target.closest("[data-v]"); if (!b || b.classList.contains("on")) return;
+      settings.ygAccent = b.dataset.v; saveSettings();
+      sh.querySelectorAll("#ygAcc button").forEach(x => x.classList.toggle("on", x === b));
+      if (widget) fetchFor(b.dataset.v);
+    };
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-yg]");
+    if (b) { e.stopPropagation(); openYouglish(+b.dataset.yg); }
+  }, true);
+  const syncOnline = () => document.body.classList.toggle("offline", !navigator.onLine);
+  addEventListener("online", syncOnline); addEventListener("offline", syncOnline); syncOnline();
 
   /* ----- cài đặt + tải offline ----- */
   const ALL_AUDIO = [...new Set(W.flatMap(w => [wordAudio(w.id), sentAudio(w.id)]).concat(DATA.chart.flatMap(g => g.cells.map(c => c.audio))))];
@@ -684,6 +825,10 @@
       <div class="setting"><div class="grow">Tự phát âm khi mở thẻ</div><button class="switch ${settings.autoplay ? "on" : ""}" id="auto" aria-label="Tự phát âm"></button></div>
       <div class="setting"><div class="grow">Tốc độ đọc</div>
         <div class="seg" id="rate">${[[0.75, "Chậm"], [1, "Thường"]].map(([k, l]) => `<button data-v="${k}" class="${settings.rate === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="setting"><div class="grow">Lặp âm thanh</div>
+        <div class="seg" id="repSeg">${REPEATS.map(k => `<button data-v="${k}" class="${settings.repeat === k ? "on" : ""}">${repLabel(k)}</button>`).join("")}</div></div>
+      <div class="setting"><div class="grow">Khoảng nghỉ</div>
+        <div class="seg" id="gapSeg">${[0.5, 0.8, 1.5, 2].map(k => `<button data-v="${k}" class="${settings.gap === k ? "on" : ""}">${String(k).replace(".", ",")}s</button>`).join("")}</div></div>
       <div class="setting" style="display:block"><div class="row"><div class="grow">Âm thanh offline<div class="small muted" id="offInfo">Đang kiểm tra…</div></div></div>
         <div class="bar" style="margin:10px 0" id="offBarWrap" hidden><i id="offBar" style="width:0"></i></div>
         <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~36 MB)</button></div>
@@ -694,6 +839,8 @@
       <p class="small muted" style="text-align:center">Phần 7 · Luyện tập phiên âm quốc tế · 1000 từ</p>`);
     $("#theme", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.theme = b.dataset.v; saveSettings(); applyTheme(); sh.querySelectorAll("#theme button").forEach(x => x.classList.toggle("on", x === b)); };
     $("#rate", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.rate = +b.dataset.v; saveSettings(); sh.querySelectorAll("#rate button").forEach(x => x.classList.toggle("on", x === b)); };
+    $("#repSeg", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (b) setRepeat(+b.dataset.v); };
+    $("#gapSeg", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.gap = +b.dataset.v; saveSettings(); sh.querySelectorAll("#gapSeg button").forEach(x => x.classList.toggle("on", x === b)); };
     $("#auto", sh).onclick = e => { settings.autoplay = !settings.autoplay; saveSettings(); e.currentTarget.classList.toggle("on", settings.autoplay); };
     $("#reset", sh).onclick = () => { if (confirm("Xoá toàn bộ tiến độ học? Thao tác này không hoàn tác được.")) { progress = {}; saveProgress(); session = null; closeSheet(); route(); toast("Đã xoá tiến độ"); } };
     const info = $("#offInfo", sh), btn = $("#offBtn", sh);

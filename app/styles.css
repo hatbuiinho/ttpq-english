@@ -285,3 +285,38 @@ main {
 }
 .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* lặp âm thanh */
+.play { position: relative; }
+.play[data-rep]::after {
+  content: attr(data-rep); position: absolute; top: -6px; right: -10px; min-width: 22px; padding: 1px 6px;
+  border-radius: 999px; background: var(--accent, #E0A23B); color: #1b1b1b; font: 700 11px/16px system-ui, sans-serif;
+}
+.play-wrap { position: relative; display: inline-block; margin-top: 20px; }
+.play-wrap .play { margin-top: 0; }
+.play-wrap .rep-chip { position: absolute; left: calc(100% + 12px); bottom: 0; white-space: nowrap; }
+.rep-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 999px;
+  background: var(--tint-2); color: var(--muted); font-size: 13px; font-weight: 700; border: 1px solid var(--tint);
+}
+.rep-chip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.back-tools { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.back-tools .rep-chip { height: 40px; padding: 0 12px; }
+
+/* YouGlish */
+.yg-btn { display: inline-flex; align-items: center; gap: 8px; flex: 1; justify-content: center; min-height: 40px; padding: 8px 14px; }
+.yg-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+body.offline .yg-btn { opacity: .45; }
+.yg-head { margin: 0 4px 12px; }
+.yg-head > .grow { padding-right: 44px; }
+.yg-head .seg { display: flex; width: 100%; margin-top: 10px; }
+.yg-head .seg button { flex: 1; }
+
+.yg-box { position: relative; min-height: 220px; border-radius: 14px; overflow: hidden; background: var(--tint-2); }
+.yg-box iframe { display: block; max-width: 100%; border: 0; }
+.yg-msg {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 20px; text-align: center; color: var(--muted); background: var(--tint-2); z-index: 1;
+}
+.yg-msg[hidden] { display: none !important; }
+.yg-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; }
