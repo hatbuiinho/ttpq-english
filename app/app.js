@@ -22,6 +22,7 @@
     book: '<svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5.5 5c1 4 3.5 6.5 6.5 7.5M10.5 5c-.8 3.5-3 6.5-6.5 8"/><path d="M12 21l4.5-10 4.5 10M13.8 17h5.4"/></svg>',
     repeat: '<svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
     film: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
+    slow: '<svg viewBox="0 0 24 24"><path d="M3 15.5c0-4.2 3.4-7.5 7.5-7.5s7.5 3.3 7.5 7.5z"/><path d="M7.2 11.3l3.3 4.2 3.3-4.2"/><path d="M18 14h1.6a1.9 1.9 0 0 0 0-3.8c-.9 0-1.6.6-1.8 1.4"/><path d="M6 15.5v2.5M15 15.5v2.5M3 15.5l-1.5 1.3"/></svg>',
     chat: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   };
 
@@ -132,7 +133,7 @@
   function playOnce() {
     const c = cur; if (!c) return;
     player.currentTime = 0;
-    player.playbackRate = settings.rate;
+    player.playbackRate = c.rate || settings.rate;
     if (c.total !== 1) setBadge(c.el, c.total === 0 ? `${c.n}/∞` : `${c.n}/${c.total}`);
     player.play().catch(() => { if (cur === c) stopAudio(); });
   }
@@ -142,7 +143,7 @@
     stopAudio();
     player.src = "audio/" + file;
     player.preservesPitch = true;
-    cur = { file, el: el || null, total, n: 1, timer: 0 };
+    cur = { file, el: el || null, total, n: 1, timer: 0, rate: opts.rate || 0 };
     if (el) el.classList.add("playing");
     playOnce();
   }
@@ -188,9 +189,12 @@
     if (!b) return;
     e.stopPropagation();
     if (cur && cur.el === b && cur.total !== 1) { stopAudio(); return; } // đang lặp: bấm lại để dừng
-    play(b.dataset.play, b, { once: b.hasAttribute("data-once") });
+    play(b.dataset.play, b, { once: b.hasAttribute("data-once"), rate: b.hasAttribute("data-slow") ? SLOW_RATE : 0 });
   }, true);
 
+  // nút đọc chậm (con rùa) đặt cạnh nút phát
+  const SLOW_RATE = 0.6;
+  const slowBtn = (file, cls = "sm", extra = "") => `<button class="play slow ${cls}" data-play="${file}" data-slow ${extra} aria-label="Đọc chậm" title="Đọc chậm">${ICON.slow}</button>`;
   const exHTML = w => w.exs.map(([t, b]) => b ? `<b>${esc(t)}</b>` : esc(t)).join("");
 
   /* ---------- điều hướng ---------- */
@@ -324,15 +328,15 @@
             <div class="wipa ipa">${esc(w.ipa)}</div>
             <div class="pos">${esc(w.pos)}</div>
             <div class="fmean">${esc(w.mean)}</div>
-            <div class="play-wrap"><button class="play" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button>${repChipHTML()}</div>
+            <div class="play-wrap">${slowBtn(wordAudio(w.id), "side")}<button class="play" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button>${repChipHTML()}</div>
           </div>
           <div class="face back">
             <div class="row"><div class="grow"><div class="word" style="font-size:26px">${esc(w.w)}</div><div class="ipa muted">${esc(w.ipa)}</div></div>
-              <button class="play sm" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button></div>
+              ${slowBtn(wordAudio(w.id))}<button class="play sm" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button></div>
             <div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>
             <div class="lbl">Câu mẫu</div>
             <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div>
-              <button class="play sm" data-play="${sentAudio(w.id)}" aria-label="Nghe câu">${ICON.play}</button></div>
+              <div class="play-col"><button class="play sm" data-play="${sentAudio(w.id)}" aria-label="Nghe câu">${ICON.play}</button>${slowBtn(sentAudio(w.id))}</div></div>
             <div class="exipa ipa">${esc(w.exipa)}</div>
             <div class="tr">${esc(w.tr)}</div>
             <div class="back-tools">${repChipHTML()}${ygBtnHTML(w.id)}</div>
@@ -448,9 +452,9 @@
     if (!q) return drawQuizEnd();
     const w = BY_ID.get(q.id);
     let prompt;
-    if (quiz.mode === "listen") prompt = `<div class="card q-prompt"><div class="muted small">Nghe và chọn từ đúng</div><button class="play" data-play="${wordAudio(w.id)}" data-once id="qplay" aria-label="Nghe">${ICON.play}</button></div>`;
+    if (quiz.mode === "listen") prompt = `<div class="card q-prompt"><div class="muted small">Nghe và chọn từ đúng</div><button class="play" data-play="${wordAudio(w.id)}" data-once id="qplay" aria-label="Nghe">${ICON.play}</button>${slowBtn(wordAudio(w.id), "q", "data-once")}</div>`;
     else if (quiz.mode === "meaning") prompt = `<div class="card q-prompt"><div class="muted small">Từ tiếng Anh nào có nghĩa là</div><div class="mean" style="margin-top:6px">${esc(w.mean)}</div><div class="small muted" style="margin-top:6px">${esc(w.pos)}</div></div>`;
-    else prompt = `<div class="card q-prompt"><div class="muted small">Nghe câu và chọn bản dịch đúng</div><button class="play" data-play="${sentAudio(w.id)}" data-once id="qplay" aria-label="Nghe câu">${ICON.play}</button></div>`;
+    else prompt = `<div class="card q-prompt"><div class="muted small">Nghe câu và chọn bản dịch đúng</div><button class="play" data-play="${sentAudio(w.id)}" data-once id="qplay" aria-label="Nghe câu">${ICON.play}</button>${slowBtn(sentAudio(w.id), "q", "data-once")}</div>`;
     const optHTML = q.opts.map(id => {
       const o = BY_ID.get(id);
       const label = quiz.mode === "sentence" ? esc(o.tr) : `${esc(o.w)}${quiz.mode === "listen" ? "" : ""}`;
@@ -642,10 +646,10 @@
     const sh = openSheet(`<div class="card" style="box-shadow:none;background:var(--card)">
       <div class="row"><div class="grow"><div class="small muted">#${String(id).padStart(3, "0")} · Bài ${Math.ceil(id / LESSON_SIZE)} · ${esc(w.pos)}</div>
         <div class="word" style="font-size:30px">${esc(w.w)}</div><div class="ipa" style="font-size:18px">${esc(w.ipa)}</div></div>
-        <button class="play sm" data-play="${wordAudio(id)}">${ICON.play}</button></div>
+        ${slowBtn(wordAudio(id))}<button class="play sm" data-play="${wordAudio(id)}">${ICON.play}</button></div>
       <div class="back" style="margin-top:6px"><div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>
       <div class="lbl">Câu mẫu</div>
-      <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div><button class="play sm" data-play="${sentAudio(id)}">${ICON.play}</button></div>
+      <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div><div class="play-col"><button class="play sm" data-play="${sentAudio(id)}">${ICON.play}</button>${slowBtn(sentAudio(id))}</div></div>
       <div class="exipa ipa">${esc(w.exipa)}</div><div class="tr">${esc(w.tr)}</div>
       <div class="back-tools">${repChipHTML()}${ygBtnHTML(id)}</div></div>
     </div>
