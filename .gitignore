@@ -6,3 +6,9 @@
 # cấu hình cục bộ của Claude Code
 .claude/
 Mau_nghe_thu/
+.env
+
+# bản nghe thử tạo bằng tools/am_thanh (tạo lại được)
+app/kokoro-moi/
+app/phien-am-moi/
+__pycache__/

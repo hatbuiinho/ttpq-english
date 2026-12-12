@@ -1,0 +1,8 @@
+# Phiên bản đã chạy được trên máy Mac (Python 3.12). Trên GPU server: cài torch bản CUDA trước, rồi cài phần còn lại.
+kokoro==0.9.4
+misaki==0.9.4
+torch==2.15.0
+soundfile==0.14.0
+numpy==2.5.5
+huggingface-hub==2.7.0
+spacy==3.8.21

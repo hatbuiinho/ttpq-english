@@ -14,6 +14,7 @@ Máy tự dò (nhận dạng âm wav2vec2, so với phiên âm trên thẻ và v
 | w0013 | lệch phiên âm | dɹæŋk | dɹiŋk |
 | w0015 | lệch phiên âm | tɛɡ | tAk |
 | w0017 | lệch phiên âm | æsi | si |
+| w0018 | lệch phiên âm: đọc thành /kæp/ (cap), đo formant F2 ~2600 Hz như /æ/; bạn phát hiện khi nghe thử | kæp | kəp |
 | w0023 | lệch phiên âm | æspik | spik |
 | w0029 | lệch phiên âm | ɡɑloz | ɡOz |
 | w0030 | lệch phiên âm | ətuz | ʧuz |
@@ -192,3 +193,44 @@ Máy tự dò (nhận dạng âm wav2vec2, so với phiên âm trên thẻ và v
 | w0971 | lệch phiên âm | mOɑɹɹəɹlɛs | mɑɹɑɹlɛs |
 | w0983 | lệch phiên âm | tAkpɑɹdən | tAkpɑɹtin |
 | w0984 | lệch phiên âm | diwið | dilwið |
+
+## Đợt 2: sửa âm thừa ở đầu hoặc cuối (file .v4.mp3)
+
+| File | Trước (máy nghe) | Sau (máy nghe) | Bản dùng |
+|---|---|---|---|
+| s0133 | lukætəmæpbifɑɹjulivz | lukætðəmæpbifɑɹjuliv | kokoro af_heart 0.92 'lˌʊk ət ðə mˌæp bɪfɔɹ ju lˈiv!' |
+| s0269 | jupAdðəbilɑnlInd | jupAdðəbilɑnlIn | kokoro af_heart 0.92 'ju pˈAd ðə bˌɪl ˌɔnlˌIn!' |
+| s0328 | hiɑfənklinzðəkiʧənæftəɹlənʧʃ | hiɑfənklinzðəkiʧənæftəɹlənʧ | kokoro-cũ |
+| s0943 | itukmiəwiktəɡɛtjuztəðənuskɛʤuəll | itukmiəwiktəɡɛtjustəðənuskɛʤəl | kokoro af_heart 0.92 'ɪt tˌʊk mi ə wˌik tə ɡˌɛt jˌust tə ðə nˌu skˈɛʤul' |
+| w0010 | mit | it | kokoro af_heart 0.95 'ˈit!' |
+| w0018 | kæbi | kæp | kokoro af_sarah 0.9 kˈʌp. (F2 ~1530 Hz) |
+| w0077 | əlɑɹʤəɹ | lɑɹʤəɹ | kokoro af_heart 0.95 'lˈɑɹʤəɹ.' |
+| w0085 | sɑu | sɑ | kokoro af_sarah 0.85 'sˈɔ.' |
+| w0099 | əlivz | liv | kokoro af_sarah 0.95 'lˈiv.' |
+| w0105 | ðəlIbɹɛɹi | lIbɹɛɹi | kokoro af_heart 0.95 'lˈIbɹɛɹˌi.' |
+| w0117 | ədɹiŋkiŋ | dɹiŋkiŋ | kokoro af_heart 0.95 'dɹˈɪŋkɪŋ.' |
+| w0119 | əlɑŋɡəɹ | lɑŋɡəɹ | kokoro af_heart 0.95 'lˈɔŋɡəɹ.' |
+| w0126 | kipæ | kib | kokoro-cũ |
+| w0181 | əlæfæt | læfæt | kokoro af_heart 0.95 'lˈæf æt.' |
+| w0190 | kipsə | kips | kokoro af_heart 0.85 'kˈips' |
+| w0236 | piɡæbə | pɛɡæb | kokoro-cũ |
+| w0263 | siɛtsə | sɛt | kokoro af_heart 0.85 'sˈɪts' |
+| w0307 | infɹænəvz | infɹəntəv | kokoro af_heart 0.95 'ˈɪn fɹʌnt ʌv.' |
+| w0366 | stɑɹO | sɛɹæ | kokoro-cũ |
+| w0374 | pɛki | pɛk | kokoro af_heart 0.95 'pˈɪk' |
+| w0383 | kɑksɛ | kOkt | kokoro af_sarah 0.95 'kˈʊkt.' |
+| w0385 | tuθæ | tuð | kokoro-cũ |
+| w0426 | zɛksvæ | sɛksæ | kokoro af_heart 0.85 'sˈɪksθ!' |
+| w0434 | pɛksə | piks | kokoro af_sarah 0.85 'pˈɪks' |
+| w0443 | ʧæksə | ʧɛks | kokoro af_heart 0.85 'ʧˈɛks.' |
+| w0466 | thi | ki | kokoro af_heart 0.85 'kˈi.' |
+| w0491 | inlukWp | lukæp | kokoro af_heart 0.95 'lˈʊk ʌp.' |
+| w0502 | tiθə | tis | kokoro-cũ |
+| w0536 | ɕɑu | ʃO | kokoro af_sarah 0.95 'ʃˈO.' |
+| w0557 | dɹɑɹ | dɹɑ | kokoro af_heart 0.95 'dɹˈɔ.' |
+| w0687 | fəɹɡivz | fəɹɡiv | kokoro af_heart 0.85 'fəɹɡˈɪv' |
+| w0693 | pɹuvz | pɹuv | kokoro af_heart 0.95 'pɹˈuv!' |
+| w0706 | ʃɹiŋksə | tɹiŋks | kokoro-cũ |
+| w0731 | lɛi | lA | kokoro af_heart 0.95 'lˈA!' |
+| w0819 | ɹIthiɹɹ | ɹIthiɹ | kokoro af_heart 0.95 'ɹˈIt hɪɹ.' |
+| w0973 | əbɛtævz | æbɛɹWð | kokoro-cũ |
