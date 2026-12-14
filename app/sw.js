@@ -1,5 +1,5 @@
 /* Service worker: chạy offline */
-const SHELL = "shell-v24"; // đổi số này mỗi lần cập nhật app để máy người học tự lấy bản mới
+const SHELL = "shell-v25"; // đổi số này mỗi lần cập nhật app để máy người học tự lấy bản mới
 const AUDIO = "audio-v1";
 const SHELL_FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "audio-v2.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];

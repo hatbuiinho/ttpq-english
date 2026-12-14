@@ -249,7 +249,7 @@ svg.plant { fill: initial; stroke: none; flex: none; overflow: visible; }
 .cell .exw { font-size: 14px; font-style: italic; margin-top: auto; }
 .cell.playing { background: var(--tint); }
 .chart-note { font-size: 13px; font-style: italic; color: var(--muted); padding: 4px; }
-.chart-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.chart-top { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 12px; }
 .chart-top p { margin: 0; }
 .more-tg { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .more-tg .switch { width: 42px; height: 26px; }

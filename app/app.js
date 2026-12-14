@@ -501,12 +501,15 @@
   function renderChart() {
     setTitle(TABS.chart);
     const cols = g => (g.cells.length === 8 ? 4 : view.clientWidth > 520 ? 6 : 4);
+    const uk = !!settings.chartUK;
     view.innerHTML = `<div class="wrap ${settings.chartMore ? "chart-more" : ""}" id="chartWrap">
-      <div class="chart-top"><p class="small muted grow">Chạm ô để nghe từ ví dụ.</p>
+      <p class="small muted" style="margin:0 0 8px">Chạm ô để nghe từ ví dụ · đang xem giọng ${uk ? "Anh–Anh" : "Anh–Mỹ"}</p>
+      <div class="chart-top">
+        <label class="more-tg"><span>Anh–Anh</span><button class="switch ${uk ? "on" : ""}" id="ukTg" role="switch" aria-checked="${uk}" aria-label="Phiên âm Anh–Anh"></button></label>
         <label class="more-tg"><span>Ghi chú chi tiết</span><button class="switch ${settings.chartMore ? "on" : ""}" id="moreTg" role="switch" aria-checked="${!!settings.chartMore}" aria-label="Ghi chú chi tiết"></button></label></div>
       ${DATA.chart.map(g => `<div class="chart-group"><div class="chart-head">${esc(g.head)}</div>
         <div class="chart-grid" style="grid-template-columns:repeat(${cols(g)},1fr)">
-        ${g.cells.map(c => `<button class="cell" data-play="${c.audio}"><span class="sym ipa">${esc(c.sym)}</span><span class="hint">${esc(c.hint)}</span>${c.more ? `<span class="more">${esc(c.more)}</span>` : ""}<span class="exw">${esc(c.ex)}</span></button>`).join("")}
+        ${g.cells.map(c => `<button class="cell" data-play="${uk ? c.gb || c.audio : c.audio}"><span class="sym ipa">${esc(uk ? c.sym : c.us || c.sym)}</span><span class="hint">${esc(c.hint)}</span>${c.more ? `<span class="more">${esc(c.more)}</span>` : ""}<span class="exw">${esc(c.ex)}</span></button>`).join("")}
         </div></div>`).join("")}
       ${DATA.notes.map(n => `<div class="chart-note">${esc(n)}</div>`).join("")}
       ${(DATA.notesMore || []).map(n => `<div class="chart-note more">${esc(n)}</div>`).join("")}
@@ -516,6 +519,10 @@
       e.currentTarget.classList.toggle("on", settings.chartMore);
       e.currentTarget.setAttribute("aria-checked", settings.chartMore);
       $("#chartWrap").classList.toggle("chart-more", settings.chartMore);
+    };
+    $("#ukTg").onclick = () => {
+      settings.chartUK = !uk; saveSettings();
+      const y = view.scrollTop; renderChart(); view.scrollTop = y;
     };
   }
 
