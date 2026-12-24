@@ -49,6 +49,6 @@ Sau khi cài, vào **Cài đặt** (bánh răng góc phải) và bấm **Tải t
 
 ## Ghi chú
 
-- Tiến độ học lưu ngay trên từng điện thoại. Nếu xoá app hoặc xoá dữ liệu trình duyệt thì tiến độ sẽ mất.
+- Tiến độ học lưu ngay trên từng điện thoại. Nếu xoá app hoặc xoá dữ liệu trình duyệt thì tiến độ sẽ mất. Vào **Cài đặt → Sao lưu dữ liệu → Lưu ra file** để giữ lại, và **Khôi phục** để nạp lại hoặc chuyển sang máy khác.
 - Trên iPhone, app mở từ màn hình chính và app mở trong Safari lưu tiến độ riêng. Nên học bằng app đã cài.
 - Chạy thử trên máy tính: mở Terminal tại thư mục `TTPQEnglish` và chạy `python3 -m http.server 8765 -d app`, rồi vào http://localhost:8765

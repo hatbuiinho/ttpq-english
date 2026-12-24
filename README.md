@@ -17,6 +17,7 @@ Tài liệu và ứng dụng học **bảng phiên âm quốc tế (44 âm)** v�
 ## Ứng dụng (thư mục `app/`)
 
 - **Học:** 20 bài × 50 từ, thẻ lật có phiên âm, âm thanh, câu mẫu; nhắc ôn tự động.
+- **Cá nhân hoá:** đánh dấu ⭐ Cần học (gom vào "Từ của tôi") hoặc ✓ Đã biết (app bỏ qua), mục tiêu 5/10/20 từ mới mỗi ngày, sao lưu và khôi phục bằng file.
 - **Luyện tập:** nghe chọn từ, xem nghĩa chọn từ, nghe câu chọn bản dịch.
 - **Phiên âm:** bảng 44 âm, chạm để nghe.
 - **Tra cứu:** tìm theo tiếng Anh hoặc tiếng Việt (gõ không dấu được), lọc theo loại từ.

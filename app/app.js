@@ -23,6 +23,9 @@
     repeat: '<svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
     film: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
     slow: '<svg viewBox="0 0 24 24"><path d="M3 15.5c0-4.2 3.4-7.5 7.5-7.5s7.5 3.3 7.5 7.5z"/><path d="M7.2 11.3l3.3 4.2 3.3-4.2"/><path d="M18 14h1.6a1.9 1.9 0 0 0 0-3.8c-.9 0-1.6.6-1.8 1.4"/><path d="M6 15.5v2.5M15 15.5v2.5M3 15.5l-1.5 1.3"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+    save: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     chat: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   };
 
@@ -32,7 +35,9 @@
     set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
   };
   let progress = store.get("tp.progress", {});
-  const settings = Object.assign({ theme: "auto", autoplay: true, rate: 1, repeat: 1, gap: 0.8, voice: "goc" }, store.get("tp.settings", {}));
+  const GOALS = [5, 10, 20]; // số từ mới mỗi ngày
+  const DEFAULTS = { theme: "auto", autoplay: true, rate: 1, repeat: 1, gap: 0.8, voice: "goc", goal: 10 };
+  const settings = Object.assign({}, DEFAULTS, store.get("tp.settings", {}));
   const saveProgress = () => store.set("tp.progress", progress);
   const saveSettings = () => store.set("tp.settings", settings);
 
@@ -56,8 +61,10 @@
     else { i = learning ? 4 : Math.max(i + 2, Math.round(i * e * 1.3)); e += 0.15; }
     return { i: Math.min(i, 365), e: Math.min(3, Math.max(1.3, e)) };
   }
-  function grade(id, q) {
+  function grade(id, q, fromQuiz = false) {
     const p = progress[id], n = schedule(p, q);
+    if (!p && !fromQuiz) { daily = { day: dayKey(), n: newToday() + 1 }; saveDaily(); }
+    if (isSkipped(id)) { delete marks[id]; saveMarks(); } // tự chấm lại một từ "đã biết": đưa về lịch ôn
     progress[id] = { i: n.i, e: n.e, d: Date.now() + n.i * DAY, s: (p?.s || 0) + 1, l: (p?.l || 0) + (q === 0 && p ? 1 : 0), v: 2 };
     saveProgress();
     return progress[id];
@@ -66,15 +73,48 @@
     : d < 30 ? Math.round(d) + " ngày" : d < 365 ? Math.round(d / 30) + " tháng" : "1 năm";
   const previewIv = (id, q) => fmtIv(schedule(progress[id], q).i);
   const isSeen = id => !!progress[id];
-  const isDue = id => progress[id] && progress[id].d <= Date.now();
+
+  /* ---------- từ của tôi ----------
+     marks[id] = "star" (cần học) | "known" (đã biết: không vào bài học, luyện tập, lịch ôn; tiến độ cũ vẫn giữ).
+     Khoá là id của từ, không phụ thuộc bài, nên dùng chung được cho nhiều khoá học. */
+  let marks = store.get("tp.marks", {});
+  const saveMarks = () => store.set("tp.marks", marks);
+  const isStar = id => marks[id] === "star";
+  const isSkipped = id => marks[id] === "known";
+  const starIds = () => W.filter(w => isStar(w.id)).map(w => w.id);
+  function setMark(id, m) {
+    if (m) marks[id] = m; else delete marks[id];
+    saveMarks();
+    if (!document.body.classList.contains("studying")) session = null; // danh sách học đã đổi: lập lại
+    else if (m === "known" && session) session.ids = session.ids.filter((x, i) => i <= session.idx || x !== id);
+  }
+
+  /* ---------- mục tiêu mỗi ngày: đếm từ mới học trong ngày (theo giờ máy) ---------- */
+  const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  let daily = store.get("tp.daily", {});
+  const newToday = () => (daily.day === dayKey() ? daily.n : 0);
+  const saveDaily = () => store.set("tp.daily", daily);
+
+  /* ---------- giới thiệu tính năng mới ----------
+     Bảng "Có gì mới" hiện một lần khi mở trang Học; nhãn "Mới" ở từng chỗ mất đi khi đã bấm vào hoặc sau 7 ngày.
+     Đợt sau có tính năng mới: tăng NEWS_V và sửa nội dung trong openNews(). */
+  const NEWS_V = 1;
+  let news = store.get("tp.news", {}); // { v, at, used: { goal, mine, known, backup } }
+  const newTag = k => (news.v !== NEWS_V || (!news.used?.[k] && Date.now() - news.at < 7 * DAY) ? '<span class="new-tag">Mới</span>' : "");
+  function useNew(k) {
+    if (news.v !== NEWS_V || news.used?.[k]) return;
+    news.used = { ...news.used, [k]: 1 }; store.set("tp.news", news);
+  }
+
+  const isDue = id => !!progress[id] && !isSkipped(id) && progress[id].d <= Date.now();
 
   /* ---------- cây: mức độ thuộc ---------- */
   const STAGES = ["Hạt giống", "Mầm", "Cây non", "Cây nhỏ", "Cây lớn", "Cây ra hoa"];
   const stageOf = id => { const p = progress[id]; if (!p) return 0; const i = p.i; return i < 1 ? 1 : i < 4 ? 2 : i < 14 ? 3 : i < 45 ? 4 : 5; };
-  const isKnown = id => stageOf(id) >= 3;          // từ "Cây nhỏ" (khoảng cách ôn ≥ 4 ngày) trở lên
+  const isKnown = id => !isSkipped(id) && stageOf(id) >= 3;          // từ "Cây nhỏ" (khoảng cách ôn ≥ 4 ngày) trở lên
   const isThirsty = id => isDue(id) && progress[id].i >= 1;   // quá hạn ôn: có giọt nước
   // héo: quá hạn lâu hơn cả khoảng cách ôn của từ (vd. khoảng cách 7 ngày mà bỏ thêm hơn 7 ngày). Không hạ cấp cây.
-  const isWilted = id => { const p = progress[id]; return !!p && p.i >= 1 && Date.now() - p.d > p.i * DAY; };
+  const isWilted = id => { const p = progress[id]; return !!p && !isSkipped(id) && p.i >= 1 && Date.now() - p.d > p.i * DAY; };
   const WILT_STYLE = "--leaf:var(--wilt-leaf);--leaf-2:var(--wilt-leaf-2);--leaf-hi:var(--wilt-leaf-hi);--stem:var(--wilt-stem);--petal:var(--wilt-petal);--pistil:var(--wilt-petal)";
   const PLANT = [
     // 0 hạt giống
@@ -96,6 +136,12 @@
     `<svg class="plant${wilt ? " wilted" : ""}" viewBox="0 0 32 32" style="width:${size}px;height:${size}px;${wilt ? WILT_STYLE : ""}" role="img" aria-label="${STAGES[stage]}${wilt ? ", đang héo" : id && isThirsty(id) ? ", cần ôn" : ""}">${wilt ? `<g transform="rotate(9 16 26)">${PLANT[stage]}</g>` : PLANT[stage]}${id && isThirsty(id) ? DROP : ""}</svg>`;
   const lessonIds = n => W.slice((n - 1) * LESSON_SIZE, n * LESSON_SIZE).map(w => w.id);
   const dueIds = () => W.filter(w => isDue(w.id)).sort((a, b) => progress[a.id].d - progress[b.id].d).map(w => w.id);
+  // "Học hôm nay": từ đến hạn ôn, rồi từ mới (ưu tiên từ cần học, sau đó theo thứ tự bài)
+  function todayPlan(more) {
+    const fresh = W.filter(w => !isSeen(w.id) && !isSkipped(w.id)).map(w => w.id);
+    const left = more ? settings.goal : Math.max(0, settings.goal - newToday());
+    return { due: dueIds().slice(0, 50), fresh: [...fresh.filter(isStar), ...fresh.filter(id => !isStar(id))].slice(0, left) };
+  }
 
   /* ---------- giao diện chung ---------- */
   function applyTheme() {
@@ -195,21 +241,39 @@
   // nút đọc chậm (con rùa) đặt cạnh nút phát
   const SLOW_RATE = 0.6;
   const slowBtn = (file, cls = "sm", extra = "") => `<button class="play slow ${cls}" data-play="${file}" data-slow ${extra} aria-label="Đọc chậm" title="Đọc chậm">${ICON.slow}</button>`;
+  // nút ⭐ Cần học / ✓ Đã biết: dùng ở thẻ học, chi tiết từ và danh sách tra cứu
+  const MARKS = { star: ["Cần học", ICON.star], known: ["Đã biết", ICON.check] };
+  const markBtn = (id, m, label = true) => `<button class="mark ${m} ${marks[id] === m ? "on" : ""}" data-mark="${m}" data-id="${id}" aria-pressed="${marks[id] === m}" ${label ? "" : `aria-label="${MARKS[m][0]}" title="${MARKS[m][0]}"`}>${MARKS[m][1]}${label ? `<span>${MARKS[m][0]}</span>` : ""}</button>`;
+  const marksHTML = id => `<div class="marks">${markBtn(id, "star")}${markBtn(id, "known")}</div>`;
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-mark]"); if (!b) return;
+    e.stopPropagation();
+    const id = +b.dataset.id, m = b.dataset.mark, on = marks[id] !== m;
+    const inItem = !!b.closest(".item"), inStudy = !!b.closest(".study");
+    setMark(id, on ? m : null); useNew(m === "star" ? "mine" : "known");
+    document.querySelectorAll(`.mark[data-id="${id}"]`).forEach(x => { const v = marks[id] === x.dataset.mark; x.classList.toggle("on", v); x.setAttribute("aria-pressed", v); });
+    document.querySelectorAll(`[data-stage="${id}"]`).forEach(x => (x.innerHTML = stageHTML(id)));
+    document.querySelectorAll(`.item[data-item="${id}"]`).forEach(x => { const list = x.parentElement; x.outerHTML = itemHTML(BY_ID.get(id)); bindItems(list); });
+    if (inItem) $(`.item[data-item="${id}"] [data-mark="${m}"]`)?.focus({ preventScroll: true });
+    toast(m === "star" ? (on ? "Đã thêm vào Từ của tôi" : "Đã bỏ khỏi Từ của tôi") : on ? "Đã biết: sẽ không nhắc từ này nữa" : "Đã đưa từ này trở lại bài học");
+    if (on && m === "known" && inStudy) { session.idx++; drawCard(); }
+  }, true);
   const exHTML = w => w.exs.map(([t, b]) => b ? `<b>${esc(t)}</b>` : esc(t)).join("");
 
   /* ---------- điều hướng ---------- */
   const view = $("#view");
   const TABS = { learn: "Luyện Phiên Âm", quiz: "Luyện tập", chart: "Bảng phiên âm", search: "Tra cứu" };
+  const STUDY = ["lesson", "review", "mine", "today"];
   function route() {
     const h = location.hash.replace(/^#/, "") || "learn";
     const [name, arg] = h.split("/");
-    const tab = ["lesson", "review"].includes(name) ? "learn" : name.startsWith("quiz") ? "quiz" : name;
+    const tab = STUDY.includes(name) ? "learn" : name.startsWith("quiz") ? "quiz" : name;
     document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-    $("#backBtn").hidden = !(name === "lesson" || name === "review" || (name === "quiz" && arg));
-    document.body.classList.toggle("studying", name === "lesson" || name === "review");
+    $("#backBtn").hidden = !(STUDY.includes(name) || (name === "quiz" && arg));
+    document.body.classList.toggle("studying", STUDY.includes(name));
     stopAudio();
     view.onkeydown = null;
-    ({ learn: renderHome, lesson: () => renderCards("lesson", +arg), review: () => renderCards("review"),
+    ({ learn: renderHome, lesson: () => renderCards("lesson", +arg), review: () => renderCards("review"), mine: () => renderCards("mine"), today: () => renderCards("today", arg === "more" ? arg : ""),
        quiz: () => (arg ? renderQuiz(arg) : renderQuizHome()), chart: renderChart, search: renderSearch }[name] || renderHome)();
     view.scrollTop = 0;
   }
@@ -230,9 +294,24 @@
     const seen = W.filter(w => isSeen(w.id)).length;
     const known = W.filter(w => isKnown(w.id)).length;
     const due = dueIds().length;
-    const stageCount = [0, 0, 0, 0, 0, 0]; W.forEach(w => stageCount[stageOf(w.id)]++);
+    const stageCount = [0, 0, 0, 0, 0, 0]; W.forEach(w => { if (!isSkipped(w.id)) stageCount[stageOf(w.id)]++; });
     const wilted = W.filter(w => isWilted(w.id));
+    const stars = starIds(), skipped = W.filter(w => isSkipped(w.id)).length;
+    const nNew = newToday(), reached = nNew >= settings.goal, plan = todayPlan(false);
+    const more = !plan.due.length && !plan.fresh.length, canMore = more && todayPlan(true).fresh.length > 0;
     let html = `<div class="wrap">
+      <div class="card today">
+        <div class="row"><div class="grow"><b>${reached ? "Đã đạt mục tiêu hôm nay 🎉" : "Mục tiêu hôm nay"}</b>${newTag("goal")}<div class="small muted">${nNew}/${settings.goal} từ mới${due ? ` · ${due} từ cần ôn` : ""}</div></div>
+          <div class="seg" id="goalSeg" role="group" aria-label="Số từ mới mỗi ngày">${GOALS.map(g => `<button data-v="${g}" class="${settings.goal === g ? "on" : ""}" aria-label="${g} từ mới mỗi ngày">${g}</button>`).join("")}</div></div>
+        <div class="bar"><i style="width:${Math.min(100, (nNew / settings.goal) * 100)}%"></i></div>
+        <button class="btn block" id="todayBtn" ${more && !canMore ? "disabled" : ""}>${more ? (canMore ? `Học thêm ${todayPlan(true).fresh.length} từ mới` : "Đã học hết từ mới") : `Học hôm nay (${plan.due.length + plan.fresh.length} từ)`}</button>
+      </div>
+      <div class="lessons mine-row">
+        <button class="lesson" id="mineBtn"><div class="t"><span class="ti star">${ICON.star}</span>Từ của tôi${newTag("mine")}</div>
+          <div class="r">${stars.length ? `${stars.length} từ · ${stars.filter(isKnown).length} đã thuộc` : "Bấm ⭐ ở thẻ học hoặc Tra cứu để thêm"}</div></button>
+        <button class="lesson" id="knownBtn"><div class="t"><span class="ti known">${ICON.check}</span>Đã biết${newTag("known")}</div>
+          <div class="r">${skipped ? `${skipped} từ · không nhắc ôn` : "Từ bạn biết sẵn, app sẽ bỏ qua"}</div></button>
+      </div>
       <div class="hero">
         <div class="stat"><b>${seen}</b><span>đã học</span></div>
         <div class="stat"><b>${known}</b><span>đã thuộc</span></div>
@@ -241,7 +320,7 @@
       <div class="card garden"><div class="garden-head"><b>Khu vườn của bạn</b><span class="small muted">mỗi từ là một cây</span></div>
         <div class="garden-row">${STAGES.map((l, k) => `<div class="g-st">${plantSVG(0, 36, k)}<b>${stageCount[k]}</b><span>${l}</span></div>`).join("")}</div>
         ${wilted.length ? `<button class="wilt-row" id="wiltBtn">${plantSVG(wilted[0].id, 26)}<span class="grow"><b>${wilted.length} cây đang héo</b><span class="small muted"> · lâu chưa ôn, ôn lại để cây xanh trở lại</span></span><span class="go">Ôn ›</span></button>` : ""}</div>
-      <button class="btn block review-cta" id="reviewBtn" ${due ? "" : "disabled"}>${due ? `Ôn tập ngay (${Math.min(due, 50)} từ)` : "Chưa có từ cần ôn"}</button>
+      <button class="btn secondary block review-cta" id="reviewBtn" ${due ? "" : "disabled"}>${due ? `Chỉ ôn tập (${Math.min(due, 50)} từ)` : "Chưa có từ cần ôn"}</button>
       ${!isStandalone() && Date.now() - store.get("tp.installHide", 0) > 14 * DAY ? `
       <div class="card install-card" id="installCard">
         <img src="icons/icon-192.png" alt="" width="44" height="44">
@@ -253,39 +332,47 @@
       <div class="lessons">`;
     for (let n = 1; n <= LESSONS; n++) {
       const ids = lessonIds(n);
-      const s = ids.filter(isSeen).length, k = ids.filter(isKnown).length;
-      const sc = [0, 0, 0, 0, 0, 0]; ids.forEach(id => sc[stageOf(id)]++);
-      html += `<button class="lesson ${k === ids.length ? "done" : ""}" data-lesson="${n}">
+      const x = ids.filter(isSkipped).length, s = ids.filter(id => isSeen(id) && !isSkipped(id)).length, k = ids.filter(isKnown).length;
+      const sc = [0, 0, 0, 0, 0, 0]; ids.forEach(id => { if (!isSkipped(id)) sc[stageOf(id)]++; });
+      html += `<button class="lesson ${k + x === ids.length ? "done" : ""}" data-lesson="${n}">
         <div class="t">Bài ${n}</div>
         <div class="r">Từ ${ids[0]}–${ids[ids.length - 1]} · ${esc(BY_ID.get(ids[0]).w)}…</div>
         <div class="stagebar">${sc.map((c, k) => k && c ? `<i class="st${k}" style="flex:${c}" title="${STAGES[k]}: ${c}"></i>` : "").join("")}${sc[0] ? `<i class="st0" style="flex:${sc[0]}"></i>` : ""}</div>
-        <div class="r" style="margin:6px 0 0">${s}/${ids.length} đã học · ${k} đã thuộc</div>
+        <div class="r" style="margin:6px 0 0">${s}/${ids.length - x} đã học · ${k} đã thuộc${x ? ` · ${x} đã biết` : ""}</div>
       </button>`;
     }
     html += `</div>
       <div class="section-title">Bắt đầu nhanh</div>
-      <div class="card small muted">Chạm vào thẻ để lật xem câu mẫu. Chữ <b style="color:var(--accent)">màu cam</b> trong câu mẫu là âm tiết được nhấn. Lật thẻ rồi tự chấm <b>Quên / Khó / Nhớ / Dễ</b>: app tính ngày nhắc ôn cho từng từ (dưới mỗi nút có ghi bao lâu nữa gặp lại). Từ càng nhớ lâu, cây càng lớn: hạt giống → mầm → cây non → cây nhỏ → cây lớn → cây ra hoa. Cây có giọt nước là từ đến hạn ôn; bỏ quá lâu (lâu hơn cả khoảng cách ôn) thì cây héo, ôn lại là xanh trở lại.</div>
+      <div class="card small muted">Chạm vào thẻ để lật xem câu mẫu. Chữ <b style="color:var(--accent)">màu cam</b> trong câu mẫu là âm tiết được nhấn. Lật thẻ rồi tự chấm <b>Quên / Khó / Nhớ / Dễ</b>: app tính ngày nhắc ôn cho từng từ (dưới mỗi nút có ghi bao lâu nữa gặp lại). Từ càng nhớ lâu, cây càng lớn: hạt giống → mầm → cây non → cây nhỏ → cây lớn → cây ra hoa. Cây có giọt nước là từ đến hạn ôn; bỏ quá lâu (lâu hơn cả khoảng cách ôn) thì cây héo, ôn lại là xanh trở lại.<br><br>Bấm <b>⭐ Cần học</b> để gom từ vào Từ của tôi và được học trước. Bấm <b>✓ Đã biết</b> để app bỏ qua từ đó. Nút <b>Học hôm nay</b> gồm từ đến hạn ôn và số từ mới theo mục tiêu bạn chọn.</div>
     </div>`;
     view.innerHTML = html;
     $("#reviewBtn").onclick = () => (location.hash = "review");
+    $("#todayBtn").onclick = () => { useNew("goal"); location.hash = more ? "today/more" : "today"; };
+    $("#mineBtn").onclick = () => { useNew("mine"); if (stars.length) location.hash = "mine"; else openMarked("all"); };
+    $("#knownBtn").onclick = () => { useNew("known"); openMarked(skipped ? "known" : "all"); };
+    $("#goalSeg").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; useNew("goal"); settings.goal = +b.dataset.v; saveSettings(); const y = view.scrollTop; renderHome(); view.scrollTop = y; };
     if ($("#wiltBtn")) $("#wiltBtn").onclick = () => (location.hash = "review");
     if ($("#installCard")) {
       $("#installCardBtn").onclick = installApp;
       $("#installCardHide").onclick = () => { store.set("tp.installHide", Date.now()); $("#installCard").remove(); toast("Bạn vẫn cài được app trong Cài đặt."); };
     }
     view.querySelectorAll("[data-lesson]").forEach(b => (b.onclick = () => (location.hash = "lesson/" + b.dataset.lesson)));
+    if (news.v !== NEWS_V && !sheetOpen) openNews();
   }
+
+  const openMarked = f => { searchState = { q: "", f, limit: 60 }; location.hash = "search"; };
 
   /* ---------- Thẻ học ---------- */
   let session = null;
   function renderCards(kind, n) {
-    const key = kind + (n || "");
-    if (!session || session.key !== key) {
-      let ids = kind === "lesson" ? lessonIds(n) : dueIds().slice(0, 50);
-      const firstNew = kind === "lesson" ? ids.findIndex(id => !isSeen(id)) : 0;
-      session = { key, ids, idx: firstNew > 0 ? firstNew : 0, requeued: {}, cnt: [0, 0, 0, 0], up: 0 };
+    const key = kind + (n || "") + (kind === "today" ? "|" + dayKey() + "|" + settings.goal : "");
+    if (!session || session.key !== key || session.idx >= session.ids.length) { // buổi trước đã xong thì lập buổi mới
+      const plan = kind === "today" ? todayPlan(n === "more") : null;
+      const ids = plan ? [...plan.due, ...plan.fresh] : kind === "lesson" ? lessonIds(n).filter(id => !isSkipped(id)) : kind === "mine" ? starIds() : dueIds().slice(0, 50);
+      const firstNew = kind === "lesson" || kind === "mine" ? ids.findIndex(id => !isSeen(id)) : 0;
+      session = { kind, key, ids, idx: firstNew > 0 ? firstNew : 0, requeued: {}, cnt: [0, 0, 0, 0], up: 0 };
     }
-    setTitle(kind === "lesson" ? `Bài ${n}` : "Ôn tập");
+    setTitle({ lesson: `Bài ${n}`, mine: "Từ của tôi", today: "Học hôm nay" }[kind] || "Ôn tập");
     drawCard();
   }
 
@@ -294,7 +381,10 @@
     stopAudio();
     view.onkeydown = null;
     if (!s.ids.length) {
-      view.innerHTML = `<div class="wrap done-box"><div class="big">🎉</div><h2>Không có từ nào cần ôn</h2><p class="muted">Hãy học bài mới, app sẽ nhắc ôn đúng lúc.</p><button class="btn" onclick="location.hash='learn'">Về trang Học</button></div>`;
+      const [h, t] = { lesson: ["Bạn đã biết hết từ trong bài này", "Muốn học lại từ nào, vào Tra cứu, chọn “Đã biết” và bấm ✓ để bỏ đánh dấu."],
+        mine: ["Chưa có từ nào", "Bấm ⭐ Cần học ở thẻ học hoặc trong Tra cứu để thêm từ."],
+        today: ["Đã xong phần hôm nay", "Bạn có thể học thêm từ mới ở trang Học."] }[s.kind] || ["Không có từ nào cần ôn", "Hãy học bài mới, app sẽ nhắc ôn đúng lúc."];
+      view.innerHTML = `<div class="wrap done-box"><div class="big">🎉</div><h2>${h}</h2><p class="muted">${t}</p><button class="btn" onclick="location.hash='learn'">Về trang Học</button></div>`;
       return;
     }
     if (s.idx >= s.ids.length) {
@@ -304,10 +394,10 @@
         ${s.up ? `<p class="muted">${s.up} lần cây lên cấp 🌱</p>` : ""}
         <div class="garden-mini">${uniq.slice(0, 60).map(id => plantSVG(id, 26)).join("")}</div>
         <div class="row" style="justify-content:center;flex-wrap:wrap;margin-top:16px">
-          <button class="btn secondary" id="again">Học lại từ đầu</button>
+          ${s.kind === "lesson" || s.kind === "mine" ? `<button class="btn secondary" id="again">Học lại từ đầu</button>` : ""}
           <button class="btn" onclick="location.hash='learn'">Về trang Học</button>
         </div></div>`;
-      $("#again").onclick = () => { session = null; route(); };
+      if ($("#again")) $("#again").onclick = () => { session = null; route(); };
       return;
     }
     const w = BY_ID.get(s.ids[s.idx]);
@@ -343,6 +433,7 @@
           </div>
         </div>
       </div>
+      ${marksHTML(w.id)}
       <div class="fc-actions" id="acts">
         <button class="btn block reveal" id="reveal">Xem đáp án</button>
       </div>
@@ -384,7 +475,7 @@
       if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { e.preventDefault(); if (dx < 0) go(1); else if (s.idx > 0) go(-1); }
     });
     view.onkeydown = e => {
-      if (e.target.closest && e.target.closest("input,textarea")) return;
+      if (e.target.closest && e.target.closest("input,textarea,.marks")) return;
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!flash.classList.contains("flipped")) flip(); else if (e.key === " ") flip(); else answer(2); }
       else if (flash.classList.contains("flipped") && "1234".includes(e.key) && e.key.length === 1) answer(+e.key - 1);
       else if (e.key === "ArrowRight") go(1);
@@ -402,15 +493,17 @@
   };
   let quizScope = null;
   function scopeIds(sc) {
-    if (sc === "seen") return W.filter(w => isSeen(w.id)).map(w => w.id);
-    if (sc === "all") return W.map(w => w.id);
-    return lessonIds(+sc);
+    if (sc === "star") return starIds();
+    const ids = sc === "seen" ? W.filter(w => isSeen(w.id)).map(w => w.id) : sc === "all" ? W.map(w => w.id) : lessonIds(+sc);
+    return ids.filter(id => !isSkipped(id));
   }
   function renderQuizHome() {
     setTitle(TABS.quiz);
-    const seenN = W.filter(w => isSeen(w.id)).length;
+    const seenN = scopeIds("seen").length, starN = starIds().length;
+    if (quizScope === "star" && !starN) quizScope = null;
     if (!quizScope) quizScope = seenN >= 10 ? "seen" : "1";
-    let chips = `<button class="chip ${quizScope === "seen" ? "on" : ""}" data-sc="seen" ${seenN < 4 ? "disabled style='opacity:.4'" : ""}>Từ đã học (${seenN})</button>`;
+    let chips = `<button class="chip ${quizScope === "seen" ? "on" : ""}" data-sc="seen" ${seenN < 4 ? "disabled style='opacity:.4'" : ""}>Từ đã học (${seenN})</button>
+      <button class="chip ${quizScope === "star" ? "on" : ""}" data-sc="star" ${starN ? "" : "disabled style='opacity:.4'"}>⭐ Từ của tôi (${starN})</button>`;
     for (let n = 1; n <= LESSONS; n++) chips += `<button class="chip ${quizScope === String(n) ? "on" : ""}" data-sc="${n}">Bài ${n}</button>`;
     chips += `<button class="chip ${quizScope === "all" ? "on" : ""}" data-sc="all">Tất cả 1000 từ</button>`;
     view.innerHTML = `<div class="wrap">
@@ -429,6 +522,7 @@
     if (!MODES[mode]) { location.hash = "quiz"; return; }
     setTitle(MODES[mode].name);
     const pool = scopeIds(quizScope || "1");
+    if (!pool.length) { toast("Phạm vi này không còn từ nào để luyện"); location.hash = "quiz"; return; }
     const qs = shuffle(pool).slice(0, 10).map(id => {
       const w = BY_ID.get(id);
       const sameLesson = lessonIds(Math.ceil(id / LESSON_SIZE));
@@ -473,8 +567,8 @@
       quiz.answered = true;
       const ok = +b.dataset.id === q.id;
       view.querySelectorAll(".opt").forEach(o => { if (+o.dataset.id === q.id) o.classList.add("correct"); });
-      if (ok) quiz.score++; else { b.classList.add("wrong"); quiz.wrong.push(q.id); grade(q.id, 0); }
-      if (ok && isDue(q.id)) grade(q.id, 2);
+      if (ok) quiz.score++; else { b.classList.add("wrong"); quiz.wrong.push(q.id); grade(q.id, 0, true); }
+      if (ok && isDue(q.id)) grade(q.id, 2, true);
       $("#fb").innerHTML = `<div class="card">
         <div class="row"><div class="grow"><b style="color:var(--brand);font-size:20px">${esc(w.w)}</b> <span class="ipa muted">${esc(w.ipa)}</span><div>${esc(w.mean)}</div></div>
           <button class="play sm" data-play="${wordAudio(w.id)}" data-once>${ICON.play}</button></div>
@@ -529,6 +623,8 @@
   /* ---------- Tra cứu ---------- */
   const POS_FILTERS = [
     ["all", "Tất cả", () => true],
+    ["star", "⭐ Cần học", (p, w) => isStar(w.id)],
+    ["known", "✓ Đã biết", (p, w) => isSkipped(w.id)],
     ["v", "Động từ", p => p.startsWith("động từ") || p.startsWith("cụm động từ")],
     ["adj", "Tính từ", p => p.startsWith("tính từ")],
     ["n", "Danh từ", p => p.startsWith("danh từ")],
@@ -536,15 +632,15 @@
     ["other", "Khác", p => !/^(động từ|cụm động từ|tính từ|danh từ|cụm từ giao tiếp)/.test(p)],
     ["due", "Cần ôn", (p, w) => isDue(w.id)],
     ["wilt", "Cây héo", (p, w) => isWilted(w.id)],
-    ["new", "Chưa học", (p, w) => !isSeen(w.id)],
+    ["new", "Chưa học", (p, w) => !isSeen(w.id) && !isSkipped(w.id)],
   ];
   const SEARCH_INDEX = W.map(w => fold([w.w, w.mean, w.ipa, w.ex, w.tr].join(" ")));
   let searchState = { q: "", f: "all", limit: 60 };
-  const itemHTML = w => `<button class="item" data-word="${w.id}">
+  const itemHTML = w => `<div class="item" data-item="${w.id}"><button class="item-open" data-word="${w.id}">
       <span class="n">${String(w.id).padStart(3, "0")}</span>
       <span class="grow"><span class="w">${esc(w.w)}</span> <span class="i ipa">${esc(w.ipa)}</span><div class="m">${esc(w.mean)}</div></span>
-      ${plantSVG(w.id, 26)}
-    </button>`;
+      ${isSkipped(w.id) ? "" : plantSVG(w.id, 26)}
+    </button>${markBtn(w.id, "star", false)}${markBtn(w.id, "known", false)}</div>`;
   function bindItems(root = view) {
     root.querySelectorAll("[data-word]").forEach(b => (b.onclick = () => openWord(+b.dataset.word)));
   }
@@ -583,11 +679,12 @@
      màn hình rộng (máy tính) thì hiện thành hộp thoại giữa màn hình. */
   const sheetEl = $("#sheet"), backdrop = $("#sheetBackdrop");
   const isWide = () => matchMedia("(min-width: 720px)").matches;
-  let sheetOpen = false, sheetInHistory = false, lastFocus = null, hideTimer = null;
+  let sheetOnClose = null, sheetOpen = false, sheetInHistory = false, lastFocus = null, hideTimer = null;
   const CLOSE_ICON = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
-  function openSheet(html) {
+  function openSheet(html, onClose = null) {
     clearTimeout(hideTimer);
+    sheetOnClose = onClose;
     sheetEl.innerHTML = `<div class="sheet-handle" data-drag><div class="grabber"></div>
         <button class="icon-btn sheet-close" aria-label="Đóng">${CLOSE_ICON}</button></div>
       <div class="sheet-body">${html}</div>`;
@@ -614,6 +711,7 @@
     hideTimer = setTimeout(() => { sheetEl.hidden = true; backdrop.hidden = true; sheetEl.innerHTML = ""; }, 320);
     if (sheetInHistory) { sheetInHistory = false; if (!fromHistory) history.back(); }
     lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+    const done = sheetOnClose; sheetOnClose = null; if (done) done();
   }
   backdrop.onclick = () => closeSheet();
   window.addEventListener("popstate", () => { if (sheetOpen) closeSheet(true); });
@@ -655,9 +753,13 @@
   sheetEl.addEventListener("touchcancel", endDrag);
   matchMedia("(min-width: 720px)").addEventListener?.("change", () => { if (sheetOpen) sheetEl.classList.toggle("dialog", isWide()); });
 
+  const stageHTML = id => {
+    const p = progress[id];
+    if (isSkipped(id)) return `<span><b>Đã biết</b> · không nhắc ôn</span>`;
+    return `${plantSVG(id, 30)}<span><b>${STAGES[stageOf(id)]}${isWilted(id) ? " (đang héo)" : ""}</b>${p ? ` · ${isDue(id) ? "đến hạn ôn" : "ôn lại sau " + fmtIv((p.d - Date.now()) / DAY)}` : " · chưa học"}</span>`;
+  };
   function openWord(id) {
     const w = BY_ID.get(id);
-    const p = progress[id];
     const sh = openSheet(`<div class="card" style="box-shadow:none;background:var(--card)">
       <div class="row"><div class="grow"><div class="small muted">#${String(id).padStart(3, "0")} · Bài ${Math.ceil(id / LESSON_SIZE)} · ${esc(w.pos)}</div>
         <div class="word" style="font-size:30px">${esc(w.w)}</div><div class="ipa" style="font-size:18px">${esc(w.ipa)}</div></div>
@@ -668,7 +770,8 @@
       <div class="exipa ipa">${esc(w.exipa)}</div><div class="tr">${esc(w.tr)}</div>
       <div class="back-tools">${repChipHTML()}${ygBtnHTML(id)}</div></div>
     </div>
-    <div class="sheet-stage">${plantSVG(id, 30)}<span><b>${STAGES[stageOf(id)]}${isWilted(id) ? " (đang héo)" : ""}</b>${p ? ` · ${isDue(id) ? "đến hạn ôn" : "ôn lại sau " + fmtIv((p.d - Date.now()) / DAY)}` : " · chưa học"}</span></div>
+    ${marksHTML(id)}
+    <div class="sheet-stage" data-stage="${id}">${stageHTML(id)}</div>
     <div class="grades">${GRADES.map(([k, l], q) => `<button class="btn grade ${k}" data-q="${q}"><span>${l}</span><small>${previewIv(id, q)}</small></button>`).join("")}</div>`);
     sh.querySelectorAll("[data-q]").forEach(b => (b.onclick = () => {
       const q = +b.dataset.q; grade(id, q); closeSheet();
@@ -920,6 +1023,68 @@
     if (card && isStandalone()) card.remove();
   }
 
+  /* ----- bảng "Có gì mới" ----- */
+  function openNews() {
+    const items = [
+      [`<span class="gic star">${ICON.star}</span>`, "Cần học", "Bấm ⭐ ở thẻ học hoặc Tra cứu để gom từ vào “Từ của tôi” và được học trước."],
+      [`<span class="gic known">${ICON.check}</span>`, "Đã biết", "Bấm ✓ với từ bạn biết sẵn, app sẽ bỏ qua và không nhắc ôn."],
+      [`<span class="gic">${ICON.book}</span>`, "Học hôm nay", "Chọn 5, 10 hoặc 20 từ mới mỗi ngày. App tự gom từ mới và từ cần ôn."],
+      [`<span class="gic">${ICON.save}</span>`, "Sao lưu", "Vào Cài đặt để lưu tiến độ ra file hoặc chuyển sang máy khác."],
+    ];
+    const sh = openSheet(`<h2 style="margin:0 40px 4px 4px;font-size:20px">Có gì mới</h2>
+      <p class="small muted" style="margin:0 4px 14px">Giờ bạn có thể tự chọn từ mình cần học. Tiến độ cũ vẫn giữ nguyên.</p>
+      <ul class="guide">${items.map(([ic, t, d]) => `<li>${ic}<span class="grow"><b>${t}</b><br><span class="small muted">${d}</span></span></li>`).join("")}</ul>
+      <button class="btn block" id="newsOk">Bắt đầu dùng</button>`,
+      // chỉ ghi "đã xem" khi người học đóng bảng: bản mới có thể tự tải lại trang lúc bảng đang mở
+      () => { if (news.v !== NEWS_V) { news = { v: NEWS_V, at: Date.now(), used: {} }; store.set("tp.news", news); } });
+    $("#newsOk", sh).onclick = () => closeSheet();
+  }
+
+  /* ----- sao lưu / khôi phục bằng file ----- */
+  const BACKUP_APP = "ttpq-english";
+  const isObj = o => !!o && typeof o === "object" && !Array.isArray(o);
+  async function exportBackup() {
+    const d = new Date(), z = n => String(n).padStart(2, "0");
+    const name = `ttpq-english-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.json`;
+    const text = JSON.stringify({ app: BACKUP_APP, v: 1, at: d.toISOString(), progress, marks, daily, settings });
+    const file = new File([text], name, { type: "application/json" });
+    if (IS_MOBILE && navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "Sao lưu TTPQ English" }); return; }
+      catch (err) { if (err.name === "AbortError") return; } // máy không chia sẻ được: tải file về
+    }
+    const a = document.createElement("a"), url = URL.createObjectURL(file);
+    a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast("Đã tạo file " + name);
+  }
+  // chỉ nhận dữ liệu đúng kiểu; trả về null nếu không phải file sao lưu của app
+  function parseBackup(text) {
+    let o; try { o = JSON.parse(text); } catch { return null; }
+    if (!isObj(o) || o.app !== BACKUP_APP || o.v !== 1 || !isObj(o.progress) || !isObj(o.marks)) return null;
+    const isId = id => /^[1-9]\d*$/.test(id), num = Number.isFinite;
+    const out = { at: new Date(o.at), progress: {}, marks: {}, daily: {}, settings: {} };
+    for (const [id, p] of Object.entries(o.progress))
+      if (isId(id) && isObj(p) && [p.i, p.e, p.d].every(num)) out.progress[id] = { i: p.i, e: p.e, d: p.d, s: num(p.s) ? p.s : 1, l: num(p.l) ? p.l : 0, v: 2 };
+    for (const [id, m] of Object.entries(o.marks)) if (isId(id) && Object.hasOwn(MARKS, m)) out.marks[id] = m;
+    if (isObj(o.daily) && typeof o.daily.day === "string" && num(o.daily.n)) out.daily = { day: o.daily.day, n: o.daily.n };
+    const st = isObj(o.settings) ? o.settings : {};
+    const OK = { theme: ["auto", "light", "dark"], autoplay: [true, false], rate: [0.75, 1], repeat: REPEATS, gap: [0.5, 0.8, 1.5, 2], voice: ["goc", "thay"], goal: GOALS, chartMore: [true, false], chartUK: [true, false] };
+    for (const [k, vals] of Object.entries(OK)) if (vals.includes(st[k])) out.settings[k] = st[k];
+    return out;
+  }
+  async function importBackup(file) {
+    let b = null;
+    try { b = parseBackup(await file.text()); } catch { /* không đọc được file */ }
+    if (!b) { toast("File này không phải file sao lưu của app."); return; }
+    const vals = Object.values(b.marks), at = isNaN(b.at) ? "" : ` ngày ${b.at.toLocaleDateString("vi-VN")}`;
+    if (!confirm(`File sao lưu${at}: ${Object.keys(b.progress).length} từ đã học, ${vals.filter(m => m === "star").length} từ cần học, ${vals.filter(m => m === "known").length} từ đã biết.\n\nDữ liệu đang có trên máy này sẽ bị thay thế. Tiếp tục?`)) return;
+    progress = b.progress; marks = b.marks; daily = b.daily;
+    Object.assign(settings, b.settings);
+    saveProgress(); saveMarks(); saveDaily(); saveSettings();
+    session = null; applyTheme(); closeSheet(); route();
+    toast("Đã khôi phục dữ liệu");
+  }
+
   function openSettings() {
     const sh = openSheet(`
       <h2 style="margin:0 4px 6px;font-size:20px">Cài đặt</h2>
@@ -940,7 +1105,12 @@
       <div class="setting" style="display:block"><div>Ứng dụng</div>
         <div class="small muted" style="margin:2px 0 10px">${isStandalone() ? "Bạn đang dùng bản app đã cài." : "Cài để mở nhanh từ " + (IS_MOBILE ? "màn hình chính" : "máy tính") + " và dùng offline."}</div>
         ${installButtonHTML("installBtn", "btn block")}</div>
+      <div class="setting" style="display:block"><div>Sao lưu dữ liệu${newTag("backup")}</div>
+        <div class="small muted" style="margin:2px 0 10px">Tiến độ và Từ của tôi chỉ nằm trên máy này. Lưu ra file để giữ lại hoặc chuyển sang máy khác.</div>
+        <div class="row"><button class="btn secondary grow" id="backupBtn">Lưu ra file</button><button class="btn secondary grow" id="restoreBtn">Khôi phục</button></div>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
       <div class="setting" style="display:block"><button class="btn ghost block" id="reset" style="color:var(--bad)">Xoá toàn bộ tiến độ học</button></div>
+      <button class="btn ghost block" id="newsBtn" style="margin-top:14px">Xem lại “Có gì mới”</button>
       <p class="small muted" style="text-align:center">Phần 7 · Luyện tập phiên âm quốc tế · 1000 từ</p>`);
     $("#voiceSeg", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.voice = b.dataset.v; saveSettings(); sh.querySelectorAll("#voiceSeg button").forEach(x => x.classList.toggle("on", x === b)); toast(b.dataset.v === "thay" ? "Dùng bản đã thay (Kokoro/ElevenLabs)" : "Dùng bản gốc"); };
     $("#theme", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.theme = b.dataset.v; saveSettings(); applyTheme(); sh.querySelectorAll("#theme button").forEach(x => x.classList.toggle("on", x === b)); };
@@ -948,7 +1118,11 @@
     $("#repSeg", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (b) setRepeat(+b.dataset.v); };
     $("#gapSeg", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.gap = +b.dataset.v; saveSettings(); sh.querySelectorAll("#gapSeg button").forEach(x => x.classList.toggle("on", x === b)); };
     $("#auto", sh).onclick = e => { settings.autoplay = !settings.autoplay; saveSettings(); e.currentTarget.classList.toggle("on", settings.autoplay); };
-    $("#reset", sh).onclick = () => { if (confirm("Xoá toàn bộ tiến độ học? Thao tác này không hoàn tác được.")) { progress = {}; saveProgress(); session = null; closeSheet(); route(); toast("Đã xoá tiến độ"); } };
+    $("#reset", sh).onclick = () => { if (confirm("Xoá toàn bộ tiến độ học? Thao tác này không hoàn tác được. Danh sách Cần học và Đã biết vẫn được giữ.")) { progress = {}; saveProgress(); daily = {}; saveDaily(); session = null; closeSheet(); route(); toast("Đã xoá tiến độ"); } };
+    $("#backupBtn", sh).onclick = () => { useNew("backup"); exportBackup(); };
+    $("#newsBtn", sh).onclick = openNews;
+    $("#restoreBtn", sh).onclick = () => $("#restoreFile", sh).click();
+    $("#restoreFile", sh).onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) importBackup(f); };
     const info = $("#offInfo", sh), btn = $("#offBtn", sh);
     const refresh = async () => {
       const ALL_AUDIO = allAudio();
