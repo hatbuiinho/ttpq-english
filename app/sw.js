@@ -1,7 +1,7 @@
 /* Service worker: chạy offline */
-const SHELL = "shell-v26"; // đổi số này mỗi lần cập nhật app để máy người học tự lấy bản mới
+const SHELL = "shell-v27"; // đổi số này mỗi lần cập nhật app để máy người học tự lấy bản mới
 const AUDIO = "audio-v1";
-const SHELL_FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "audio-v2.js", "manifest.webmanifest",
+const SHELL_FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "khoa-kinh.js", "audio-v2.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 // Trả về một đoạn của file (HTTP 206) theo header Range, như máy chủ thật

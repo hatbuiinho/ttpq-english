@@ -12,3 +12,7 @@ Mau_nghe_thu/
 app/kokoro-moi/
 app/phien-am-moi/
 __pycache__/
+
+# khóa Kinh: mẫu nghe thử (tạo lại được) và toàn văn bài kinh (kho công khai nên chỉ giữ trên máy)
+tools/khoa_kinh/nghe_thu/
+tools/khoa_kinh/van_ban.txt

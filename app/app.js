@@ -1,11 +1,18 @@
-/* Luyện Phiên Âm – PWA học 1000 từ */
+/* Luyện Phiên Âm – PWA học từ vựng theo khóa: 1000 từ, Kinh Chánh Tinh Tấn */
 (() => {
   "use strict";
   const DATA = window.APP_DATA;
   const W = DATA.words;
   const BY_ID = new Map(W.map(w => [w.id, w]));
-  const LESSON_SIZE = 50;
-  const LESSONS = Math.ceil(W.length / LESSON_SIZE);
+  /* ---------- khóa học ----------
+     W là mọi từ của mọi khóa; tiến độ, ⭐/✓ và lịch ôn lưu theo id từ nên dùng chung giữa các khóa.
+     Khóa "1000" là các từ trong data.js, chia bài 50 từ theo thứ tự. Khóa khác khai báo trong APP_DATA.courses (xem khoa-kinh.js):
+     { id, name, lessons: [{ name, ids }], notes: { id từ của khóa khác: nghĩa trong khóa này } }; id từ mới phải lớn hơn 1000. */
+  const LESSON_SIZE = 50, BASE = W.filter(w => w.id <= 1000).map(w => w.id);
+  const COURSES = [{ id: "1000", name: "1000 từ", notes: {},
+    lessons: Array.from({ length: Math.ceil(BASE.length / LESSON_SIZE) }, (_, k) => ({ ids: BASE.slice(k * LESSON_SIZE, (k + 1) * LESSON_SIZE) })) },
+    ...(DATA.courses || [])];
+  for (const c of COURSES) { c.ids = c.lessons.flatMap(l => l.ids); c.set = new Set(c.ids); }
   const DAY = 86400000;
   const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // ngày, theo hộp Leitner
   const AUDIO_CACHE = "audio-v1";
@@ -36,8 +43,9 @@
   };
   let progress = store.get("tp.progress", {});
   const GOALS = [5, 10, 20]; // số từ mới mỗi ngày
-  const DEFAULTS = { theme: "auto", autoplay: true, rate: 1, repeat: 1, gap: 0.8, voice: "goc", goal: 10 };
+  const DEFAULTS = { theme: "auto", autoplay: true, rate: 1, repeat: 1, gap: 0.8, voice: "goc", goal: 10, course: "1000" };
   const settings = Object.assign({}, DEFAULTS, store.get("tp.settings", {}));
+  const course = () => COURSES.find(c => c.id === settings.course) || COURSES[0]; // khóa đang chọn
   const saveProgress = () => store.set("tp.progress", progress);
   const saveSettings = () => store.set("tp.settings", settings);
 
@@ -98,9 +106,10 @@
   /* ---------- giới thiệu tính năng mới ----------
      Bảng "Có gì mới" hiện một lần khi mở trang Học; nhãn "Mới" ở từng chỗ mất đi khi đã bấm vào hoặc sau 7 ngày.
      Đợt sau có tính năng mới: tăng NEWS_V và sửa nội dung trong openNews(). */
-  const NEWS_V = 1;
+  const NEWS_V = 2;
   let news = store.get("tp.news", {}); // { v, at, used: { goal, mine, known, backup } }
-  const newTag = k => (news.v !== NEWS_V || (!news.used?.[k] && Date.now() - news.at < 7 * DAY) ? '<span class="new-tag">Mới</span>' : "");
+  const OLD_NEWS = { goal: 1, mine: 1, known: 1, backup: 1 }; // tính năng của bảng trước: ai đã xem thì không gắn nhãn lại
+  const newTag = k => (news.v === NEWS_V - 1 && OLD_NEWS[k] ? "" : news.v !== NEWS_V || (!news.used?.[k] && Date.now() - news.at < 7 * DAY) ? '<span class="new-tag">Mới</span>' : "");
   function useNew(k) {
     if (news.v !== NEWS_V || news.used?.[k]) return;
     news.used = { ...news.used, [k]: 1 }; store.set("tp.news", news);
@@ -134,11 +143,24 @@
   const DROP = '<path d="M27 3.5c1.6 2.2 2.6 3.6 2.6 4.9a2.6 2.6 0 0 1-5.2 0c0-1.3 1-2.7 2.6-4.9z" fill="var(--water)" stroke="var(--card)" stroke-width="1"/>';
   const plantSVG = (id, size = 28, stage = stageOf(id), wilt = id && isWilted(id)) =>
     `<svg class="plant${wilt ? " wilted" : ""}" viewBox="0 0 32 32" style="width:${size}px;height:${size}px;${wilt ? WILT_STYLE : ""}" role="img" aria-label="${STAGES[stage]}${wilt ? ", đang héo" : id && isThirsty(id) ? ", cần ôn" : ""}">${wilt ? `<g transform="rotate(9 16 26)">${PLANT[stage]}</g>` : PLANT[stage]}${id && isThirsty(id) ? DROP : ""}</svg>`;
-  const lessonIds = n => W.slice((n - 1) * LESSON_SIZE, n * LESSON_SIZE).map(w => w.id);
+  const lessonIds = n => course().lessons[n - 1]?.ids || [];
+  // bài chứa từ: ưu tiên khóa đang chọn, không có thì lấy khóa khác
+  function whereIs(id) {
+    const c = [course(), ...COURSES].find(c => c.set.has(id)), n = c.lessons.findIndex(l => l.ids.includes(id)) + 1;
+    return { ids: c.lessons[n - 1].ids, label: `${c === COURSES[0] ? "" : c.name + " · "}Bài ${n}` };
+  }
+  // từ của khóa khác: khi học khóa này thì dùng câu mẫu của khóa này (course.ex), câu gốc hiện thành ghi chú nhỏ
+  const wordOf = id => { const w = BY_ID.get(id), x = course().ex?.[id]; return x ? { ...w, ...x, base: w } : w; };
+  const baseExHTML = w => w.base ? `<div class="base-ex"><div class="grow"><b>Câu trong khóa ${esc(COURSES[0].name)}</b>${exHTML(w.base)}<br><i>${esc(w.base.tr)}</i></div><button class="play sm" data-play="s${pad(w.id)}.mp3" aria-label="Nghe câu">${ICON.play}</button></div>` : "";
+  // ghi chú từ nhiều nghĩa; từ của khóa khác thì ghi nghĩa dùng trong khóa đang chọn
+  function noteHTML(w) {
+    const inCourse = course().notes[w.id], t = w.note || inCourse;
+    return t ? `<div class="sense"><b>${w.note ? "Nhiều nghĩa" : "Trong " + esc(course().name)}</b>${esc(t)}</div>` : "";
+  }
   const dueIds = () => W.filter(w => isDue(w.id)).sort((a, b) => progress[a.id].d - progress[b.id].d).map(w => w.id);
-  // "Học hôm nay": từ đến hạn ôn, rồi từ mới (ưu tiên từ cần học, sau đó theo thứ tự bài)
+  // "Học hôm nay": từ đến hạn ôn (mọi khóa), rồi từ mới của khóa đang chọn (ưu tiên từ cần học, sau đó theo thứ tự bài)
   function todayPlan(more) {
-    const fresh = W.filter(w => !isSeen(w.id) && !isSkipped(w.id)).map(w => w.id);
+    const fresh = course().ids.filter(id => !isSeen(id) && !isSkipped(id));
     const left = more ? settings.goal : Math.max(0, settings.goal - newToday());
     return { due: dueIds().slice(0, 50), fresh: [...fresh.filter(isStar), ...fresh.filter(id => !isStar(id))].slice(0, left) };
   }
@@ -213,7 +235,7 @@
   const CHON_THAY = new Set((window.AUDIO_CHON_THAY || "").split(" ").filter(Boolean)); // đã nghe: bản thay tốt hơn bản gốc
   const K1 = new Set((window.AUDIO_K1 || "").split(" ").filter(Boolean)); // bản Kokoro đọc lại, đã nghe chọn
   const wordAudio = id => { const k = "w" + pad(id); return k + (K1.has(k) ? ".k1.mp3" : settings.voice === "thay" || CHON_THAY.has(k) ? ver("w", id) : T2.has(k) ? ".t2.mp3" : T1.has(k) ? ".t1.mp3" : ".mp3"); };
-  const sentAudio = id => "s" + pad(id) + ".mp3"; // câu mẫu: luôn dùng bản gốc
+  const sentAudio = id => "s" + pad(wordOf(id).sa || id) + ".mp3"; // câu mẫu: luôn dùng bản gốc; sa = thẻ có cùng câu
   // nút chọn số lần lặp: bấm để đổi 1× → 2× → 3× → 5× → ∞
   const repChipHTML = () => `<button class="rep-chip" data-rep-toggle aria-label="Số lần lặp: ${repLabel(settings.repeat)}">${ICON.repeat}<span>${repLabel(settings.repeat)}</span></button>`;
   function setRepeat(n) {
@@ -291,17 +313,18 @@
   /* ---------- Học: trang chủ ---------- */
   function renderHome() {
     setTitle(TABS.learn);
-    const seen = W.filter(w => isSeen(w.id)).length;
-    const known = W.filter(w => isKnown(w.id)).length;
-    const due = dueIds().length;
-    const stageCount = [0, 0, 0, 0, 0, 0]; W.forEach(w => { if (!isSkipped(w.id)) stageCount[stageOf(w.id)]++; });
+    const C = course(), seen = C.ids.filter(isSeen).length;
+    const known = C.ids.filter(isKnown).length;
+    const dues = dueIds(), due = dues.length, dueOther = dues.some(id => !C.set.has(id)); // lịch ôn gồm từ của mọi khóa
+    const stageCount = [0, 0, 0, 0, 0, 0]; C.ids.forEach(id => { if (!isSkipped(id)) stageCount[stageOf(id)]++; });
     const wilted = W.filter(w => isWilted(w.id));
     const stars = starIds(), skipped = W.filter(w => isSkipped(w.id)).length;
     const nNew = newToday(), reached = nNew >= settings.goal, plan = todayPlan(false);
     const more = !plan.due.length && !plan.fresh.length, canMore = more && todayPlan(true).fresh.length > 0;
     let html = `<div class="wrap">
+      ${COURSES.length > 1 ? `<div class="seg course-seg" id="courseSeg" role="group" aria-label="Chọn khóa học">${COURSES.map(c => `<button data-v="${c.id}" class="${c === C ? "on" : ""}" aria-pressed="${c === C}">${esc(c.name)}</button>`).join("")}</div>` : ""}
       <div class="card today">
-        <div class="row"><div class="grow"><b>${reached ? "Đã đạt mục tiêu hôm nay 🎉" : "Mục tiêu hôm nay"}</b>${newTag("goal")}<div class="small muted">${nNew}/${settings.goal} từ mới${due ? ` · ${due} từ cần ôn` : ""}</div></div>
+        <div class="row"><div class="grow"><b>${reached ? "Đã đạt mục tiêu hôm nay 🎉" : "Mục tiêu hôm nay"}</b>${newTag("goal")}<div class="small muted">${nNew}/${settings.goal} từ mới${due ? ` · ${due} từ cần ôn${dueOther ? " (gồm khóa khác)" : ""}` : ""}</div></div>
           <div class="seg" id="goalSeg" role="group" aria-label="Số từ mới mỗi ngày">${GOALS.map(g => `<button data-v="${g}" class="${settings.goal === g ? "on" : ""}" aria-label="${g} từ mới mỗi ngày">${g}</button>`).join("")}</div></div>
         <div class="bar"><i style="width:${Math.min(100, (nNew / settings.goal) * 100)}%"></i></div>
         <button class="btn block" id="todayBtn" ${more && !canMore ? "disabled" : ""}>${more ? (canMore ? `Học thêm ${todayPlan(true).fresh.length} từ mới` : "Đã học hết từ mới") : `Học hôm nay (${plan.due.length + plan.fresh.length} từ)`}</button>
@@ -328,15 +351,15 @@
         <button class="btn" id="installCardBtn">Cài đặt</button>
         <button class="icon-btn" id="installCardHide" aria-label="Ẩn gợi ý">${CLOSE_ICON}</button>
       </div>` : ""}
-      <div class="section-title">${LESSONS} bài · mỗi bài ${LESSON_SIZE} từ</div>
+      <div class="section-title">${C.lessons.length} bài · ${C === COURSES[0] ? `mỗi bài ${LESSON_SIZE} từ` : `${C.ids.length} từ`}</div>
       <div class="lessons">`;
-    for (let n = 1; n <= LESSONS; n++) {
+    for (let n = 1; n <= C.lessons.length; n++) {
       const ids = lessonIds(n);
       const x = ids.filter(isSkipped).length, s = ids.filter(id => isSeen(id) && !isSkipped(id)).length, k = ids.filter(isKnown).length;
       const sc = [0, 0, 0, 0, 0, 0]; ids.forEach(id => { if (!isSkipped(id)) sc[stageOf(id)]++; });
       html += `<button class="lesson ${k + x === ids.length ? "done" : ""}" data-lesson="${n}">
         <div class="t">Bài ${n}</div>
-        <div class="r">Từ ${ids[0]}–${ids[ids.length - 1]} · ${esc(BY_ID.get(ids[0]).w)}…</div>
+        <div class="r">${C.lessons[n - 1].name ? esc(C.lessons[n - 1].name) : `Từ ${ids[0]}–${ids[ids.length - 1]} · ${esc(BY_ID.get(ids[0]).w)}…`}</div>
         <div class="stagebar">${sc.map((c, k) => k && c ? `<i class="st${k}" style="flex:${c}" title="${STAGES[k]}: ${c}"></i>` : "").join("")}${sc[0] ? `<i class="st0" style="flex:${sc[0]}"></i>` : ""}</div>
         <div class="r" style="margin:6px 0 0">${s}/${ids.length - x} đã học · ${k} đã thuộc${x ? ` · ${x} đã biết` : ""}</div>
       </button>`;
@@ -346,6 +369,10 @@
       <div class="card small muted">Chạm vào thẻ để lật xem câu mẫu. Chữ <b style="color:var(--accent)">màu cam</b> trong câu mẫu là âm tiết được nhấn. Lật thẻ rồi tự chấm <b>Quên / Khó / Nhớ / Dễ</b>: app tính ngày nhắc ôn cho từng từ (dưới mỗi nút có ghi bao lâu nữa gặp lại). Từ càng nhớ lâu, cây càng lớn: hạt giống → mầm → cây non → cây nhỏ → cây lớn → cây ra hoa. Cây có giọt nước là từ đến hạn ôn; bỏ quá lâu (lâu hơn cả khoảng cách ôn) thì cây héo, ôn lại là xanh trở lại.<br><br>Bấm <b>⭐ Cần học</b> để gom từ vào Từ của tôi và được học trước. Bấm <b>✓ Đã biết</b> để app bỏ qua từ đó. Nút <b>Học hôm nay</b> gồm từ đến hạn ôn và số từ mới theo mục tiêu bạn chọn.</div>
     </div>`;
     view.innerHTML = html;
+    if ($("#courseSeg")) $("#courseSeg").onclick = e => {
+      const b = e.target.closest("[data-v]"); if (!b || b.dataset.v === C.id) return;
+      settings.course = b.dataset.v; saveSettings(); session = null; quizScope = null; renderHome();
+    };
     $("#reviewBtn").onclick = () => (location.hash = "review");
     $("#todayBtn").onclick = () => { useNew("goal"); location.hash = more ? "today/more" : "today"; };
     $("#mineBtn").onclick = () => { useNew("mine"); if (stars.length) location.hash = "mine"; else openMarked("all"); };
@@ -365,14 +392,14 @@
   /* ---------- Thẻ học ---------- */
   let session = null;
   function renderCards(kind, n) {
-    const key = kind + (n || "") + (kind === "today" ? "|" + dayKey() + "|" + settings.goal : "");
+    const key = kind + (n || "") + "@" + course().id + (kind === "today" ? "|" + dayKey() + "|" + settings.goal : "");
     if (!session || session.key !== key || session.idx >= session.ids.length) { // buổi trước đã xong thì lập buổi mới
       const plan = kind === "today" ? todayPlan(n === "more") : null;
       const ids = plan ? [...plan.due, ...plan.fresh] : kind === "lesson" ? lessonIds(n).filter(id => !isSkipped(id)) : kind === "mine" ? starIds() : dueIds().slice(0, 50);
       const firstNew = kind === "lesson" || kind === "mine" ? ids.findIndex(id => !isSeen(id)) : 0;
       session = { kind, key, ids, idx: firstNew > 0 ? firstNew : 0, requeued: {}, cnt: [0, 0, 0, 0], up: 0 };
     }
-    setTitle({ lesson: `Bài ${n}`, mine: "Từ của tôi", today: "Học hôm nay" }[kind] || "Ôn tập");
+    setTitle({ lesson: `Bài ${n}${course() === COURSES[0] ? "" : " · " + course().name}`, mine: "Từ của tôi", today: "Học hôm nay" }[kind] || "Ôn tập");
     drawCard();
   }
 
@@ -400,7 +427,7 @@
       if ($("#again")) $("#again").onclick = () => { session = null; route(); };
       return;
     }
-    const w = BY_ID.get(s.ids[s.idx]);
+    const w = wordOf(s.ids[s.idx]);
     const st = stageOf(w.id);
     view.innerHTML = `<div class="study">
       <div class="fc-top">
@@ -423,12 +450,12 @@
           <div class="face back">
             <div class="row"><div class="grow"><div class="word" style="font-size:26px">${esc(w.w)}</div><div class="ipa muted">${esc(w.ipa)}</div></div>
               ${slowBtn(wordAudio(w.id))}<button class="play sm" data-play="${wordAudio(w.id)}" aria-label="Nghe từ">${ICON.play}</button></div>
-            <div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>
+            <div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>${noteHTML(w)}
             <div class="lbl">Câu mẫu</div>
             <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div>
               <div class="play-col"><button class="play sm" data-play="${sentAudio(w.id)}" aria-label="Nghe câu">${ICON.play}</button>${slowBtn(sentAudio(w.id))}</div></div>
             <div class="exipa ipa">${esc(w.exipa)}</div>
-            <div class="tr">${esc(w.tr)}</div>
+            <div class="tr">${esc(w.tr)}</div>${baseExHTML(w)}
             <div class="back-tools">${repChipHTML()}${ygBtnHTML(w.id)}</div>
           </div>
         </div>
@@ -494,7 +521,7 @@
   let quizScope = null;
   function scopeIds(sc) {
     if (sc === "star") return starIds();
-    const ids = sc === "seen" ? W.filter(w => isSeen(w.id)).map(w => w.id) : sc === "all" ? W.map(w => w.id) : lessonIds(+sc);
+    const ids = sc === "seen" ? course().ids.filter(isSeen) : sc === "all" ? course().ids : lessonIds(+sc);
     return ids.filter(id => !isSkipped(id));
   }
   function renderQuizHome() {
@@ -504,10 +531,10 @@
     if (!quizScope) quizScope = seenN >= 10 ? "seen" : "1";
     let chips = `<button class="chip ${quizScope === "seen" ? "on" : ""}" data-sc="seen" ${seenN < 4 ? "disabled style='opacity:.4'" : ""}>Từ đã học (${seenN})</button>
       <button class="chip ${quizScope === "star" ? "on" : ""}" data-sc="star" ${starN ? "" : "disabled style='opacity:.4'"}>⭐ Từ của tôi (${starN})</button>`;
-    for (let n = 1; n <= LESSONS; n++) chips += `<button class="chip ${quizScope === String(n) ? "on" : ""}" data-sc="${n}">Bài ${n}</button>`;
-    chips += `<button class="chip ${quizScope === "all" ? "on" : ""}" data-sc="all">Tất cả 1000 từ</button>`;
+    for (let n = 1; n <= course().lessons.length; n++) chips += `<button class="chip ${quizScope === String(n) ? "on" : ""}" data-sc="${n}">Bài ${n}</button>`;
+    chips += `<button class="chip ${quizScope === "all" ? "on" : ""}" data-sc="all">Tất cả ${course().ids.length} từ</button>`;
     view.innerHTML = `<div class="wrap">
-      <div class="section-title">Phạm vi</div><div class="chips" id="chips">${chips}</div>
+      <div class="section-title">Phạm vi · ${esc(course().name)}</div><div class="chips" id="chips">${chips}</div>
       <div class="section-title">Chọn dạng bài · 10 câu</div>
       ${Object.entries(MODES).map(([k, m]) => `<button class="card mode" data-mode="${k}"><span class="ic">${m.icon}</span><span class="grow"><b>${m.name}</b><span class="small muted">${m.desc}</span></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`).join("")}
       <p class="small muted">Câu trả lời sai sẽ được đưa vào danh sách cần ôn ở tab Học.</p>
@@ -517,6 +544,9 @@
     view.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => (location.hash = "quiz/" + b.dataset.mode)));
   }
 
+  // hai từ có chung một nghĩa ("sự kiêu mạn, tự cao" và "sự kiêu mạn, ngạo mạn") thì không đặt cùng câu hỏi
+  const senses = w => w.mean.replace(/\(.*?\)/g, "").split(/[,;]/).map(x => fold(x.trim())).filter(Boolean);
+  const sameSense = (a, b) => { const x = senses(a); return senses(b).some(m => x.includes(m)); };
   let quiz = null;
   function renderQuiz(mode) {
     if (!MODES[mode]) { location.hash = "quiz"; return; }
@@ -524,15 +554,15 @@
     const pool = scopeIds(quizScope || "1");
     if (!pool.length) { toast("Phạm vi này không còn từ nào để luyện"); location.hash = "quiz"; return; }
     const qs = shuffle(pool).slice(0, 10).map(id => {
-      const w = BY_ID.get(id);
-      const sameLesson = lessonIds(Math.ceil(id / LESSON_SIZE));
+      const w = wordOf(id);
+      const sameLesson = whereIs(id).ids;
       const field = mode === "sentence" ? "tr" : "w";
       const seen = new Set([w[field].toLowerCase()]);
       const means = new Set([fold(w.mean)]);
       const distract = [];
-      for (const cand of shuffle(pool.length >= 8 ? pool : sameLesson).concat(shuffle(W.map(x => x.id)))) {
-        const c = BY_ID.get(cand); const key = c[field].toLowerCase();
-        if (seen.has(key) || means.has(fold(c.mean))) continue;
+      for (const cand of shuffle(pool.length >= 8 ? pool : sameLesson).concat(shuffle(course().ids))) {
+        const c = wordOf(cand); const key = c[field].toLowerCase();
+        if (seen.has(key) || means.has(fold(c.mean)) || sameSense(w, c)) continue;
         seen.add(key); means.add(fold(c.mean)); distract.push(cand);
         if (distract.length === 3) break;
       }
@@ -544,13 +574,13 @@
   function drawQuestion() {
     const q = quiz.qs[quiz.i];
     if (!q) return drawQuizEnd();
-    const w = BY_ID.get(q.id);
+    const w = wordOf(q.id);
     let prompt;
     if (quiz.mode === "listen") prompt = `<div class="card q-prompt"><div class="muted small">Nghe và chọn từ đúng</div><button class="play" data-play="${wordAudio(w.id)}" data-once id="qplay" aria-label="Nghe">${ICON.play}</button>${slowBtn(wordAudio(w.id), "q", "data-once")}</div>`;
     else if (quiz.mode === "meaning") prompt = `<div class="card q-prompt"><div class="muted small">Từ tiếng Anh nào có nghĩa là</div><div class="mean" style="margin-top:6px">${esc(w.mean)}</div><div class="small muted" style="margin-top:6px">${esc(w.pos)}</div></div>`;
     else prompt = `<div class="card q-prompt"><div class="muted small">Nghe câu và chọn bản dịch đúng</div><button class="play" data-play="${sentAudio(w.id)}" data-once id="qplay" aria-label="Nghe câu">${ICON.play}</button>${slowBtn(sentAudio(w.id), "q", "data-once")}</div>`;
     const optHTML = q.opts.map(id => {
-      const o = BY_ID.get(id);
+      const o = wordOf(id);
       const label = quiz.mode === "sentence" ? esc(o.tr) : `${esc(o.w)}${quiz.mode === "listen" ? "" : ""}`;
       return `<button class="opt" data-id="${id}">${label}</button>`;
     }).join("");
@@ -625,16 +655,17 @@
     ["all", "Tất cả", () => true],
     ["star", "⭐ Cần học", (p, w) => isStar(w.id)],
     ["known", "✓ Đã biết", (p, w) => isSkipped(w.id)],
+    ...COURSES.slice(1).map(c => ["c:" + c.id, c.name, (p, w) => c.set.has(w.id)]),
     ["v", "Động từ", p => p.startsWith("động từ") || p.startsWith("cụm động từ")],
     ["adj", "Tính từ", p => p.startsWith("tính từ")],
-    ["n", "Danh từ", p => p.startsWith("danh từ")],
+    ["n", "Danh từ", p => /^(cụm )?danh từ/.test(p)],
     ["phr", "Cụm từ giao tiếp", p => p.startsWith("cụm từ giao tiếp")],
-    ["other", "Khác", p => !/^(động từ|cụm động từ|tính từ|danh từ|cụm từ giao tiếp)/.test(p)],
+    ["other", "Khác", p => !/^(động từ|cụm động từ|tính từ|danh từ|cụm danh từ|cụm từ giao tiếp)/.test(p)],
     ["due", "Cần ôn", (p, w) => isDue(w.id)],
     ["wilt", "Cây héo", (p, w) => isWilted(w.id)],
     ["new", "Chưa học", (p, w) => !isSeen(w.id) && !isSkipped(w.id)],
   ];
-  const SEARCH_INDEX = W.map(w => fold([w.w, w.mean, w.ipa, w.ex, w.tr].join(" ")));
+  const SEARCH_INDEX = W.map(w => fold([w.w, w.mean, w.ipa, w.ex, w.tr, w.note || ""].join(" ")));
   let searchState = { q: "", f: "all", limit: 60 };
   const itemHTML = w => `<div class="item" data-item="${w.id}"><button class="item-open" data-word="${w.id}">
       <span class="n">${String(w.id).padStart(3, "0")}</span>
@@ -759,15 +790,15 @@
     return `${plantSVG(id, 30)}<span><b>${STAGES[stageOf(id)]}${isWilted(id) ? " (đang héo)" : ""}</b>${p ? ` · ${isDue(id) ? "đến hạn ôn" : "ôn lại sau " + fmtIv((p.d - Date.now()) / DAY)}` : " · chưa học"}</span>`;
   };
   function openWord(id) {
-    const w = BY_ID.get(id);
+    const w = wordOf(id);
     const sh = openSheet(`<div class="card" style="box-shadow:none;background:var(--card)">
-      <div class="row"><div class="grow"><div class="small muted">#${String(id).padStart(3, "0")} · Bài ${Math.ceil(id / LESSON_SIZE)} · ${esc(w.pos)}</div>
+      <div class="row"><div class="grow"><div class="small muted">#${String(id).padStart(3, "0")} · ${esc(whereIs(id).label)} · ${esc(w.pos)}</div>
         <div class="word" style="font-size:30px">${esc(w.w)}</div><div class="ipa" style="font-size:18px">${esc(w.ipa)}</div></div>
         ${slowBtn(wordAudio(id))}<button class="play sm" data-play="${wordAudio(id)}">${ICON.play}</button></div>
-      <div class="back" style="margin-top:6px"><div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>
+      <div class="back" style="margin-top:6px"><div class="lbl">Nghĩa</div><div class="mean">${esc(w.mean)}</div>${noteHTML(w)}
       <div class="lbl">Câu mẫu</div>
       <div class="row" style="align-items:flex-start"><div class="grow ex">${exHTML(w)}</div><div class="play-col"><button class="play sm" data-play="${sentAudio(id)}">${ICON.play}</button>${slowBtn(sentAudio(id))}</div></div>
-      <div class="exipa ipa">${esc(w.exipa)}</div><div class="tr">${esc(w.tr)}</div>
+      <div class="exipa ipa">${esc(w.exipa)}</div><div class="tr">${esc(w.tr)}</div>${baseExHTML(w)}
       <div class="back-tools">${repChipHTML()}${ygBtnHTML(id)}</div></div>
     </div>
     ${marksHTML(id)}
@@ -872,7 +903,7 @@
   addEventListener("online", syncOnline); addEventListener("offline", syncOnline); syncOnline();
 
   /* ----- cài đặt + tải offline ----- */
-  const allAudio = () => [...new Set(W.flatMap(w => [wordAudio(w.id), sentAudio(w.id)]).concat(DATA.chart.flatMap(g => g.cells.map(c => c.audio))))];
+  const allAudio = () => [...new Set(W.flatMap(w => [wordAudio(w.id), `s${pad(w.sa || w.id)}.mp3`]).concat(COURSES.flatMap(c => Object.values(c.ex || {}).map(x => `s${pad(x.sa)}.mp3`))).concat(DATA.chart.flatMap(g => g.cells.map(c => c.audio))))];
   let downloading = false;
   async function cachedCount() {
     if (!("caches" in window)) return 0;
@@ -1026,17 +1057,22 @@
   /* ----- bảng "Có gì mới" ----- */
   function openNews() {
     const items = [
+      [`<span class="gic">${ICON.book}</span>`, "Khóa Kinh Chánh Tinh Tấn", "Chọn khóa ở đầu trang Học: 11 bài theo thứ tự bài kinh, câu mẫu trích từ kinh."],
+      [`<span class="gic">${ICON.chat}</span>`, "Từ nhiều nghĩa", "Thẻ của khóa Kinh ghi rõ nghĩa trong kinh và các nghĩa thường gặp khác."],
+      // các mục của lần trước: chỉ hiện cho người chưa xem, hoặc khi mở lại từ Cài đặt
+      ...(news.v === NEWS_V - 1 ? [] : [
       [`<span class="gic star">${ICON.star}</span>`, "Cần học", "Bấm ⭐ ở thẻ học hoặc Tra cứu để gom từ vào “Từ của tôi” và được học trước."],
       [`<span class="gic known">${ICON.check}</span>`, "Đã biết", "Bấm ✓ với từ bạn biết sẵn, app sẽ bỏ qua và không nhắc ôn."],
       [`<span class="gic">${ICON.book}</span>`, "Học hôm nay", "Chọn 5, 10 hoặc 20 từ mới mỗi ngày. App tự gom từ mới và từ cần ôn."],
       [`<span class="gic">${ICON.save}</span>`, "Sao lưu", "Vào Cài đặt để lưu tiến độ ra file hoặc chuyển sang máy khác."],
+      ]),
     ];
     const sh = openSheet(`<h2 style="margin:0 40px 4px 4px;font-size:20px">Có gì mới</h2>
-      <p class="small muted" style="margin:0 4px 14px">Giờ bạn có thể tự chọn từ mình cần học. Tiến độ cũ vẫn giữ nguyên.</p>
+      <p class="small muted" style="margin:0 4px 14px">App có thêm khóa học mới. Tiến độ cũ vẫn giữ nguyên.</p>
       <ul class="guide">${items.map(([ic, t, d]) => `<li>${ic}<span class="grow"><b>${t}</b><br><span class="small muted">${d}</span></span></li>`).join("")}</ul>
       <button class="btn block" id="newsOk">Bắt đầu dùng</button>`,
       // chỉ ghi "đã xem" khi người học đóng bảng: bản mới có thể tự tải lại trang lúc bảng đang mở
-      () => { if (news.v !== NEWS_V) { news = { v: NEWS_V, at: Date.now(), used: {} }; store.set("tp.news", news); } });
+      () => { if (news.v !== NEWS_V) { news = { v: NEWS_V, at: Date.now(), used: news.v === NEWS_V - 1 ? { ...OLD_NEWS } : {} }; store.set("tp.news", news); } });
     $("#newsOk", sh).onclick = () => closeSheet();
   }
 
@@ -1068,7 +1104,7 @@
     for (const [id, m] of Object.entries(o.marks)) if (isId(id) && Object.hasOwn(MARKS, m)) out.marks[id] = m;
     if (isObj(o.daily) && typeof o.daily.day === "string" && num(o.daily.n)) out.daily = { day: o.daily.day, n: o.daily.n };
     const st = isObj(o.settings) ? o.settings : {};
-    const OK = { theme: ["auto", "light", "dark"], autoplay: [true, false], rate: [0.75, 1], repeat: REPEATS, gap: [0.5, 0.8, 1.5, 2], voice: ["goc", "thay"], goal: GOALS, chartMore: [true, false], chartUK: [true, false] };
+    const OK = { theme: ["auto", "light", "dark"], autoplay: [true, false], rate: [0.75, 1], repeat: REPEATS, gap: [0.5, 0.8, 1.5, 2], voice: ["goc", "thay"], goal: GOALS, chartMore: [true, false], chartUK: [true, false], course: COURSES.map(c => c.id) };
     for (const [k, vals] of Object.entries(OK)) if (vals.includes(st[k])) out.settings[k] = st[k];
     return out;
   }
@@ -1081,7 +1117,7 @@
     progress = b.progress; marks = b.marks; daily = b.daily;
     Object.assign(settings, b.settings);
     saveProgress(); saveMarks(); saveDaily(); saveSettings();
-    session = null; applyTheme(); closeSheet(); route();
+    session = null; quizScope = null; applyTheme(); closeSheet(); route();
     toast("Đã khôi phục dữ liệu");
   }
 
@@ -1101,7 +1137,7 @@
         <div class="seg" id="gapSeg">${[0.5, 0.8, 1.5, 2].map(k => `<button data-v="${k}" class="${settings.gap === k ? "on" : ""}">${String(k).replace(".", ",")}s</button>`).join("")}</div></div>
       <div class="setting" style="display:block"><div class="row"><div class="grow">Âm thanh offline<div class="small muted" id="offInfo">Đang kiểm tra…</div></div></div>
         <div class="bar" style="margin:10px 0" id="offBarWrap" hidden><i id="offBar" style="width:0"></i></div>
-        <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~36 MB)</button></div>
+        <button class="btn secondary block" id="offBtn" style="margin-top:8px">Tải toàn bộ âm thanh (~42 MB)</button></div>
       <div class="setting" style="display:block"><div>Ứng dụng</div>
         <div class="small muted" style="margin:2px 0 10px">${isStandalone() ? "Bạn đang dùng bản app đã cài." : "Cài để mở nhanh từ " + (IS_MOBILE ? "màn hình chính" : "máy tính") + " và dùng offline."}</div>
         ${installButtonHTML("installBtn", "btn block")}</div>
@@ -1111,7 +1147,7 @@
         <input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
       <div class="setting" style="display:block"><button class="btn ghost block" id="reset" style="color:var(--bad)">Xoá toàn bộ tiến độ học</button></div>
       <button class="btn ghost block" id="newsBtn" style="margin-top:14px">Xem lại “Có gì mới”</button>
-      <p class="small muted" style="text-align:center">Phần 7 · Luyện tập phiên âm quốc tế · 1000 từ</p>`);
+      <p class="small muted" style="text-align:center">Phần 7 · Luyện tập phiên âm quốc tế · ${COURSES.map(c => esc(c.name)).join(" · ")}</p>`);
     $("#voiceSeg", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.voice = b.dataset.v; saveSettings(); sh.querySelectorAll("#voiceSeg button").forEach(x => x.classList.toggle("on", x === b)); toast(b.dataset.v === "thay" ? "Dùng bản đã thay (Kokoro/ElevenLabs)" : "Dùng bản gốc"); };
     $("#theme", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.theme = b.dataset.v; saveSettings(); applyTheme(); sh.querySelectorAll("#theme button").forEach(x => x.classList.toggle("on", x === b)); };
     $("#rate", sh).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; settings.rate = +b.dataset.v; saveSettings(); sh.querySelectorAll("#rate button").forEach(x => x.classList.toggle("on", x === b)); };
@@ -1136,7 +1172,7 @@
       if (downloading) return; downloading = true; btn.disabled = true;
       $("#offBarWrap", sh).hidden = false;
       const failed = await downloadAll((d, t) => { $("#offBar", sh).style.width = (d / t) * 100 + "%"; info.textContent = `Đang tải ${d}/${t}…`; btn.textContent = `Đang tải… ${Math.round((d / t) * 100)}%`; });
-      downloading = false; btn.disabled = false; btn.textContent = "Tải toàn bộ âm thanh (~36 MB)";
+      downloading = false; btn.disabled = false; btn.textContent = "Tải toàn bộ âm thanh (~42 MB)";
       toast(failed ? `Còn ${failed} file chưa tải được, hãy thử lại khi mạng ổn định.` : "Đã tải xong, app dùng được offline!");
       refresh();
     };

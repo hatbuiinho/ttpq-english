@@ -1,0 +1,4336 @@
+{
+ "items": [
+  {
+   "w": "sutra",
+   "p": "danh từ",
+   "m": "kinh (lời Phật dạy)",
+   "f": [],
+   "ix": 0,
+   "k": "new",
+   "para": 0,
+   "lesson": 1
+  },
+  {
+   "w": "right",
+   "p": "tính từ",
+   "m": "đúng, chân chánh (Chánh trong Bát Chánh Đạo)",
+   "f": [],
+   "ix": 9,
+   "k": "new",
+   "para": 0,
+   "lesson": 1
+  },
+  {
+   "w": "Right Meditative Endeavour",
+   "p": "cụm danh từ",
+   "m": "Chánh Tinh Tấn",
+   "f": [],
+   "ix": 9,
+   "k": "new",
+   "para": 0,
+   "lesson": 1
+  },
+  {
+   "w": "meditative",
+   "p": "tính từ",
+   "m": "thuộc về thiền định",
+   "f": [],
+   "ix": 15,
+   "k": "new",
+   "para": 0,
+   "lesson": 1
+  },
+  {
+   "w": "endeavour",
+   "p": "danh từ",
+   "m": "sự nỗ lực, tinh tấn",
+   "f": [],
+   "ix": 26,
+   "k": "new",
+   "para": 0,
+   "lesson": 1
+  },
+  {
+   "w": "hear",
+   "p": "động từ",
+   "m": "nghe thấy",
+   "f": [],
+   "ix": 48,
+   "k": "old",
+   "id": 152,
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "Deer Park",
+   "p": "danh từ riêng",
+   "m": "vườn Lộc Uyển",
+   "f": [],
+   "ix": 75,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "Buddha",
+   "p": "danh từ",
+   "m": "Đức Phật",
+   "f": [
+    "buddhas"
+   ],
+   "ix": 90,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "preach",
+   "p": "động từ",
+   "m": "thuyết giảng",
+   "f": [
+    "preached"
+   ],
+   "ix": 97,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "Four Noble Truths",
+   "p": "cụm danh từ",
+   "m": "Tứ Diệu Đế",
+   "f": [],
+   "ix": 110,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "noble",
+   "p": "tính từ",
+   "m": "cao quý",
+   "f": [],
+   "ix": 115,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "truth",
+   "p": "danh từ",
+   "m": "sự thật, chân lý",
+   "f": [
+    "truths"
+   ],
+   "ix": 121,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "follow",
+   "p": "động từ",
+   "m": "đi theo",
+   "f": [],
+   "ix": 145,
+   "k": "old",
+   "id": 401,
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "venerable",
+   "p": "tính từ",
+   "m": "tôn giả, đáng tôn kính",
+   "f": [],
+   "ix": 163,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "Sariputta",
+   "p": "danh từ riêng",
+   "m": "Ngài Xá Lợi Phất",
+   "f": [],
+   "ix": 173,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "teach",
+   "p": "động từ",
+   "m": "dạy, giảng dạy",
+   "f": [
+    "taught"
+   ],
+   "ix": 183,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "in detail",
+   "p": "cụm trạng từ",
+   "m": "tường tận, chi tiết",
+   "f": [],
+   "ix": 190,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "detail",
+   "p": "danh từ",
+   "m": "chi tiết",
+   "f": [
+    "details"
+   ],
+   "ix": 193,
+   "k": "new",
+   "para": 5,
+   "lesson": 1
+  },
+  {
+   "w": "dear",
+   "p": "tính từ",
+   "m": "thân mến",
+   "f": [],
+   "ix": 241,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "fellow",
+   "p": "danh từ",
+   "m": "người đồng hành (my dear fellows: này đại chúng)",
+   "f": [
+    "fellows"
+   ],
+   "ix": 246,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "Right Livelihood",
+   "p": "cụm danh từ",
+   "m": "Chánh Mạng",
+   "f": [],
+   "ix": 260,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "livelihood",
+   "p": "danh từ",
+   "m": "việc nuôi sống bản thân",
+   "f": [],
+   "ix": 266,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "establish",
+   "p": "động từ",
+   "m": "thiết lập, làm cho vững",
+   "f": [
+    "established"
+   ],
+   "ix": 285,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "provide",
+   "p": "động từ",
+   "m": "đem lại, cung cấp",
+   "f": [
+    "provides"
+   ],
+   "ix": 301,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "comfortable",
+   "p": "tính từ",
+   "m": "thoải mái",
+   "f": [],
+   "ix": 312,
+   "k": "old",
+   "id": 616,
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "practitioner",
+   "p": "danh từ",
+   "m": "hành giả, người tu tập",
+   "f": [
+    "practitioners"
+   ],
+   "ix": 332,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "begin",
+   "p": "động từ",
+   "m": "bắt đầu",
+   "f": [],
+   "ix": 353,
+   "k": "old",
+   "id": 76,
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "carry",
+   "p": "động từ",
+   "m": "mang",
+   "f": [],
+   "ix": 362,
+   "k": "old",
+   "id": 365,
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "diligent",
+   "p": "tính từ",
+   "m": "siêng năng, tinh cần",
+   "f": [
+    "diligently"
+   ],
+   "ix": 403,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "cultivate",
+   "p": "động từ",
+   "m": "tu tập, vun bồi",
+   "f": [
+    "cultivating"
+   ],
+   "ix": 414,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "meditation",
+   "p": "danh từ",
+   "m": "thiền định",
+   "f": [],
+   "ix": 426,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "attain",
+   "p": "động từ",
+   "m": "đạt được, chứng đạt",
+   "f": [
+    "attains"
+   ],
+   "ix": 440,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "spiritual",
+   "p": "tính từ",
+   "m": "thuộc về tâm linh",
+   "f": [],
+   "ix": 447,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "awakening",
+   "p": "danh từ",
+   "m": "sự giác ngộ, tỉnh thức",
+   "f": [],
+   "ix": 457,
+   "k": "new",
+   "para": 7,
+   "lesson": 1
+  },
+  {
+   "w": "early",
+   "p": "tính từ",
+   "m": "sớm",
+   "f": [],
+   "ix": 502,
+   "k": "old",
+   "id": 595,
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "stage",
+   "p": "danh từ",
+   "m": "giai đoạn",
+   "f": [],
+   "ix": 508,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "practice",
+   "p": "động từ",
+   "m": "luyện tập",
+   "f": [],
+   "ix": 528,
+   "k": "old",
+   "id": 452,
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "result",
+   "p": "danh từ",
+   "m": "kết quả",
+   "f": [
+    "results"
+   ],
+   "ix": 543,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "appear",
+   "p": "động từ",
+   "m": "xuất hiện",
+   "f": [],
+   "ix": 563,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "clear",
+   "p": "tính từ",
+   "m": "rõ ràng",
+   "f": [
+    "clearly"
+   ],
+   "ix": 597,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "understand",
+   "p": "động từ",
+   "m": "hiểu",
+   "f": [],
+   "ix": 605,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "entire",
+   "p": "tính từ",
+   "m": "toàn bộ",
+   "f": [],
+   "ix": 620,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "path",
+   "p": "danh từ",
+   "m": "con đường, lộ trình",
+   "f": [
+    "paths"
+   ],
+   "ix": 627,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "cultivation",
+   "p": "danh từ",
+   "m": "sự tu tập",
+   "f": [],
+   "ix": 635,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "traveler",
+   "p": "danh từ",
+   "m": "người lữ hành",
+   "f": [
+    "travelers"
+   ],
+   "ix": 656,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "need",
+   "p": "động từ",
+   "m": "cần",
+   "f": [],
+   "ix": 666,
+   "k": "old",
+   "id": 153,
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "detailed",
+   "p": "tính từ",
+   "m": "chi tiết",
+   "f": [],
+   "ix": 683,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "map",
+   "p": "danh từ",
+   "m": "bản đồ",
+   "f": [],
+   "ix": 692,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "long",
+   "p": "tính từ",
+   "m": "dài",
+   "f": [],
+   "ix": 705,
+   "k": "old",
+   "id": 16,
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "journey",
+   "p": "danh từ",
+   "m": "hành trình",
+   "f": [],
+   "ix": 710,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "set out",
+   "p": "cụm động từ",
+   "m": "lên đường",
+   "f": [
+    "set"
+   ],
+   "ix": 721,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "care",
+   "p": "danh từ",
+   "m": "sự cẩn thận",
+   "f": [],
+   "ix": 734,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "confidence",
+   "p": "danh từ",
+   "m": "sự tự tin, vững tâm",
+   "f": [],
+   "ix": 743,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "progress",
+   "p": "danh từ / động từ",
+   "m": "sự tiến bộ; tiến bộ",
+   "f": [],
+   "ix": 755,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "require",
+   "p": "động từ",
+   "m": "đòi hỏi, cần có",
+   "f": [
+    "requires"
+   ],
+   "ix": 764,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "unwavering",
+   "p": "tính từ",
+   "m": "kiên định, không lay chuyển",
+   "f": [],
+   "ix": 773,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "patience",
+   "p": "danh từ",
+   "m": "sự kiên nhẫn",
+   "f": [],
+   "ix": 784,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "diligence",
+   "p": "danh từ",
+   "m": "sự siêng năng, tinh cần",
+   "f": [],
+   "ix": 797,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "true",
+   "p": "tính từ",
+   "m": "thật, đúng",
+   "f": [],
+   "ix": 821,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "meaning",
+   "p": "danh từ",
+   "m": "ý nghĩa",
+   "f": [],
+   "ix": 826,
+   "k": "new",
+   "para": 9,
+   "lesson": 2
+  },
+  {
+   "w": "complementary",
+   "p": "tính từ",
+   "m": "bổ sung cho nhau",
+   "f": [],
+   "ix": 896,
+   "k": "new",
+   "para": 11,
+   "lesson": 2
+  },
+  {
+   "w": "cessation",
+   "p": "danh từ",
+   "m": "Chỉ (dừng lắng tâm)",
+   "f": [],
+   "ix": 931,
+   "k": "new",
+   "para": 11,
+   "lesson": 2
+  },
+  {
+   "w": "insight",
+   "p": "danh từ",
+   "m": "Quán (tuệ quán, thấy sâu)",
+   "f": [],
+   "ix": 945,
+   "k": "new",
+   "para": 11,
+   "lesson": 2
+  },
+  {
+   "w": "refer to",
+   "p": "động từ + giới từ",
+   "m": "nói đến, chỉ về",
+   "f": [
+    "refers"
+   ],
+   "ix": 964,
+   "k": "new",
+   "para": 11,
+   "lesson": 2
+  },
+  {
+   "w": "technique",
+   "p": "danh từ",
+   "m": "kỹ thuật, phương pháp",
+   "f": [
+    "techniques"
+   ],
+   "ix": 985,
+   "k": "new",
+   "para": 11,
+   "lesson": 2
+  },
+  {
+   "w": "contemplation",
+   "p": "danh từ",
+   "m": "sự quán chiếu",
+   "f": [],
+   "ix": 1021,
+   "k": "new",
+   "para": 11,
+   "lesson": 2
+  },
+  {
+   "w": "doctrine",
+   "p": "danh từ",
+   "m": "đạo lý, giáo lý",
+   "f": [],
+   "ix": 1038,
+   "k": "new",
+   "para": 11,
+   "lesson": 2
+  },
+  {
+   "w": "sit",
+   "p": "động từ",
+   "m": "ngồi",
+   "f": [],
+   "ix": 1069,
+   "k": "old",
+   "id": 193,
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "full lotus posture",
+   "p": "cụm danh từ",
+   "m": "thế ngồi kiết già",
+   "f": [],
+   "ix": 1080,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "lotus",
+   "p": "danh từ",
+   "m": "hoa sen",
+   "f": [],
+   "ix": 1085,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "posture",
+   "p": "danh từ",
+   "m": "tư thế",
+   "f": [],
+   "ix": 1091,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "enlightenment",
+   "p": "danh từ",
+   "m": "sự giác ngộ",
+   "f": [],
+   "ix": 1135,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "correct",
+   "p": "tính từ",
+   "m": "đúng, chuẩn",
+   "f": [],
+   "ix": 1172,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "spine",
+   "p": "danh từ",
+   "m": "cột sống, lưng",
+   "f": [],
+   "ix": 1185,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "upright",
+   "p": "tính từ",
+   "m": "thẳng đứng",
+   "f": [],
+   "ix": 1191,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "body",
+   "p": "danh từ",
+   "m": "thân, cơ thể",
+   "f": [],
+   "ix": 1204,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "relaxed",
+   "p": "tính từ",
+   "m": "thả lỏng, mềm mại",
+   "f": [],
+   "ix": 1209,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "still",
+   "p": "tính từ",
+   "m": "tĩnh lặng, bất động",
+   "f": [],
+   "ix": 1217,
+   "k": "sense",
+   "note": "1000 từ có still = vẫn (trạng từ)",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "firm",
+   "p": "tính từ",
+   "m": "vững chắc",
+   "f": [
+    "firmly"
+   ],
+   "ix": 1237,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "cross",
+   "p": "động từ",
+   "m": "băng qua",
+   "f": [],
+   "ix": 1244,
+   "k": "old",
+   "id": 264,
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "gentle",
+   "p": "tính từ",
+   "m": "nhẹ nhàng, êm",
+   "f": [
+    "gently"
+   ],
+   "ix": 1263,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "rest",
+   "p": "động từ",
+   "m": "đặt nghỉ, nghỉ ngơi",
+   "f": [
+    "resting",
+    "rests"
+   ],
+   "ix": 1270,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "lap",
+   "p": "danh từ",
+   "m": "lòng (đùi khi ngồi)",
+   "f": [],
+   "ix": 1285,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "palm",
+   "p": "danh từ",
+   "m": "lòng bàn tay",
+   "f": [
+    "palms"
+   ],
+   "ix": 1290,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "face",
+   "p": "động từ",
+   "m": "hướng về; đối diện",
+   "f": [
+    "facing"
+   ],
+   "ix": 1296,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "upward",
+   "p": "trạng từ",
+   "m": "hướng lên trên",
+   "f": [],
+   "ix": 1303,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "slightly",
+   "p": "trạng từ",
+   "m": "hơi, một chút",
+   "f": [],
+   "ix": 1344,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "torso",
+   "p": "danh từ",
+   "m": "thân mình (phần ngực, bụng)",
+   "f": [],
+   "ix": 1367,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "lower",
+   "p": "động từ",
+   "m": "hạ xuống",
+   "f": [
+    "lowered"
+   ],
+   "ix": 1390,
+   "k": "sense",
+   "para": 13,
+   "note": "1000 từ có lower = thấp hơn",
+   "lesson": 3
+  },
+  {
+   "w": "close",
+   "p": "động từ",
+   "m": "đóng",
+   "f": [],
+   "ix": 1409,
+   "k": "old",
+   "id": 224,
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "tongue",
+   "p": "danh từ",
+   "m": "lưỡi",
+   "f": [],
+   "ix": 1425,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "lightly",
+   "p": "trạng từ",
+   "m": "nhẹ, khẽ",
+   "f": [],
+   "ix": 1432,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "touch",
+   "p": "động từ",
+   "m": "chạm",
+   "f": [
+    "touching"
+   ],
+   "ix": 1440,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "upper",
+   "p": "tính từ",
+   "m": "ở phía trên",
+   "f": [],
+   "ix": 1453,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "palate",
+   "p": "danh từ",
+   "m": "vòm miệng",
+   "f": [],
+   "ix": 1459,
+   "k": "new",
+   "para": 13,
+   "lesson": 3
+  },
+  {
+   "w": "Body Stabilization",
+   "p": "cụm danh từ",
+   "m": "Điều Thân",
+   "f": [],
+   "ix": 1491,
+   "k": "new",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "stabilization",
+   "p": "danh từ",
+   "m": "sự làm cho ổn định",
+   "f": [],
+   "ix": 1496,
+   "k": "new",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "maintain",
+   "p": "động từ",
+   "m": "giữ gìn, duy trì",
+   "f": [
+    "maintaining"
+   ],
+   "ix": 1514,
+   "k": "new",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "keep",
+   "p": "động từ",
+   "m": "giữ",
+   "f": [],
+   "ix": 1546,
+   "k": "old",
+   "id": 126,
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "aware",
+   "p": "tính từ",
+   "m": "nhận biết, có tỉnh giác",
+   "f": [],
+   "ix": 1616,
+   "k": "new",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "allow",
+   "p": "động từ",
+   "m": "cho phép, để cho",
+   "f": [
+    "allowing"
+   ],
+   "ix": 1642,
+   "k": "new",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "mind",
+   "p": "danh từ",
+   "m": "tâm",
+   "f": [],
+   "ix": 1655,
+   "k": "new",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "grow",
+   "p": "động từ",
+   "m": "trở nên (grow calm)",
+   "f": [
+    "grows"
+   ],
+   "ix": 1660,
+   "k": "sense",
+   "note": "1000 từ có grow = trồng",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "mindful",
+   "p": "tính từ",
+   "m": "tỉnh giác, có chánh niệm",
+   "f": [],
+   "ix": 1673,
+   "k": "new",
+   "para": 15,
+   "lesson": 3
+  },
+  {
+   "w": "master",
+   "p": "động từ",
+   "m": "thuần thục, làm chủ",
+   "f": [],
+   "ix": 1718,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "contemplate",
+   "p": "động từ",
+   "m": "quán chiếu",
+   "f": [],
+   "ix": 1773,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "obvious",
+   "p": "tính từ",
+   "m": "hiển nhiên",
+   "f": [],
+   "ix": 1789,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "impermanent",
+   "p": "tính từ",
+   "m": "vô thường",
+   "f": [],
+   "ix": 1816,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "age",
+   "p": "động từ",
+   "m": "già đi",
+   "f": [
+    "aging"
+   ],
+   "ix": 1837,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "fall ill",
+   "p": "cụm động từ",
+   "m": "ngã bệnh",
+   "f": [
+    "ill"
+   ],
+   "ix": 1842,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "eventually",
+   "p": "trạng từ",
+   "m": "cuối cùng, rồi sẽ",
+   "f": [],
+   "ix": 1856,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "die",
+   "p": "động từ",
+   "m": "chết",
+   "f": [],
+   "ix": 1867,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "death",
+   "p": "danh từ",
+   "m": "cái chết",
+   "f": [],
+   "ix": 1878,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "decay",
+   "p": "động từ",
+   "m": "tan hoại, mục rã",
+   "f": [],
+   "ix": 1900,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "bone",
+   "p": "danh từ",
+   "m": "xương",
+   "f": [
+    "bones"
+   ],
+   "ix": 1920,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "turn to dust",
+   "p": "cụm động từ",
+   "m": "hóa thành cát bụi",
+   "f": [
+    "turn",
+    "dust"
+   ],
+   "ix": 1931,
+   "k": "new",
+   "para": 17,
+   "lesson": 4
+  },
+  {
+   "w": "tranquil",
+   "p": "tính từ",
+   "m": "yên lắng, an tịnh",
+   "f": [],
+   "ix": 1968,
+   "k": "new",
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "alert",
+   "p": "tính từ",
+   "m": "tỉnh táo, tỉnh giác",
+   "f": [],
+   "ix": 1981,
+   "k": "new",
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "see",
+   "p": "động từ",
+   "m": "gặp",
+   "f": [],
+   "ix": 2002,
+   "k": "old",
+   "id": 17,
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "observe",
+   "p": "động từ",
+   "m": "theo dõi, quan sát",
+   "f": [
+    "observing"
+   ],
+   "ix": 2073,
+   "k": "new",
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "breath",
+   "p": "danh từ",
+   "m": "hơi thở",
+   "f": [],
+   "ix": 2087,
+   "k": "new",
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "wander",
+   "p": "động từ",
+   "m": "lang thang",
+   "f": [
+    "wandering"
+   ],
+   "ix": 2143,
+   "k": "new",
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "wandering thoughts",
+   "p": "cụm danh từ",
+   "m": "vọng tưởng",
+   "f": [],
+   "ix": 2143,
+   "k": "new",
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "thought",
+   "p": "danh từ",
+   "m": "ý nghĩ, niệm",
+   "f": [
+    "thoughts"
+   ],
+   "ix": 2153,
+   "k": "sense",
+   "para": 19,
+   "note": "1000 từ có thought = đã nghĩ (V2)",
+   "lesson": 4
+  },
+  {
+   "w": "subside",
+   "p": "động từ",
+   "m": "lắng xuống",
+   "f": [],
+   "ix": 2171,
+   "k": "new",
+   "para": 19,
+   "lesson": 4
+  },
+  {
+   "w": "connect",
+   "p": "động từ",
+   "m": "kết nối",
+   "f": [
+    "connects"
+   ],
+   "ix": 2191,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "Name and Form",
+   "p": "cụm danh từ",
+   "m": "Danh và Sắc",
+   "f": [],
+   "ix": 2215,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "form",
+   "p": "danh từ",
+   "m": "Sắc, hình sắc",
+   "f": [],
+   "ix": 2224,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "govern",
+   "p": "động từ",
+   "m": "kiểm soát, cai quản",
+   "f": [],
+   "ix": 2242,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "gain",
+   "p": "động từ",
+   "m": "đạt được, có được",
+   "f": [
+    "gains"
+   ],
+   "ix": 2260,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "mastery",
+   "p": "danh từ",
+   "m": "sự làm chủ",
+   "f": [],
+   "ix": 2266,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "inner",
+   "p": "tính từ",
+   "m": "bên trong, nội tâm",
+   "f": [],
+   "ix": 2283,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "soul",
+   "p": "danh từ",
+   "m": "tâm hồn",
+   "f": [],
+   "ix": 2289,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "breathe in",
+   "p": "cụm động từ",
+   "m": "thở vào",
+   "f": [
+    "breathe",
+    "breathing"
+   ],
+   "ix": 2295,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "know",
+   "p": "động từ",
+   "m": "biết",
+   "f": [],
+   "ix": 2311,
+   "k": "old",
+   "id": 569,
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "breathe out",
+   "p": "cụm động từ",
+   "m": "thở ra",
+   "f": [
+    "breathe",
+    "breathing"
+   ],
+   "ix": 2343,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "force",
+   "p": "động từ",
+   "m": "ép buộc, dằn ép",
+   "f": [
+    "forcing"
+   ],
+   "ix": 2429,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "control",
+   "p": "động từ",
+   "m": "kiểm soát, điều khiển",
+   "f": [
+    "controlling"
+   ],
+   "ix": 2440,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "strong",
+   "p": "tính từ",
+   "m": "chắc",
+   "f": [],
+   "ix": 2477,
+   "k": "old",
+   "id": 442,
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "deep",
+   "p": "tính từ",
+   "m": "sâu, thâm sâu",
+   "f": [
+    "deeper",
+    "deeply"
+   ],
+   "ix": 2490,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "naturally",
+   "p": "trạng từ",
+   "m": "một cách tự nhiên",
+   "f": [],
+   "ix": 2505,
+   "k": "new",
+   "para": 21,
+   "lesson": 4
+  },
+  {
+   "w": "discover",
+   "p": "động từ",
+   "m": "khám phá, nhận ra",
+   "f": [],
+   "ix": 2580,
+   "k": "new",
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "source",
+   "p": "danh từ",
+   "m": "nguồn, cội nguồn",
+   "f": [],
+   "ix": 2598,
+   "k": "new",
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "lie",
+   "p": "động từ",
+   "m": "nằm",
+   "f": [],
+   "ix": 2627,
+   "k": "old",
+   "id": 641,
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "low",
+   "p": "tính từ",
+   "m": "thấp",
+   "f": [],
+   "ix": 2659,
+   "k": "old",
+   "id": 477,
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "abdomen",
+   "p": "danh từ",
+   "m": "bụng",
+   "f": [],
+   "ix": 2665,
+   "k": "new",
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "focus attention on",
+   "p": "cụm động từ",
+   "m": "chú ý vào",
+   "f": [
+    "focusing",
+    "attention"
+   ],
+   "ix": 2674,
+   "k": "new",
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "stop",
+   "p": "động từ",
+   "m": "dừng",
+   "f": [],
+   "ix": 2712,
+   "k": "old",
+   "id": 330,
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "on the contrary",
+   "p": "cụm trạng từ",
+   "m": "trái lại",
+   "f": [
+    "contrary"
+   ],
+   "ix": 2731,
+   "k": "new",
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "tense",
+   "p": "tính từ",
+   "m": "căng thẳng",
+   "f": [],
+   "ix": 2766,
+   "k": "new",
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "tired",
+   "p": "tính từ",
+   "m": "mệt mỏi",
+   "f": [],
+   "ix": 2776,
+   "k": "new",
+   "para": 23,
+   "lesson": 5
+  },
+  {
+   "w": "gradually",
+   "p": "trạng từ",
+   "m": "dần dần",
+   "f": [],
+   "ix": 2826,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "break",
+   "p": "động từ",
+   "m": "làm vỡ",
+   "f": [],
+   "ix": 2851,
+   "k": "old",
+   "id": 26,
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "false",
+   "p": "tính từ",
+   "m": "sai lầm, hư giả",
+   "f": [],
+   "ix": 2857,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "attachment",
+   "p": "danh từ",
+   "m": "sự chấp trước, dính mắc",
+   "f": [
+    "attachments"
+   ],
+   "ix": 2863,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "for instance",
+   "p": "cụm trạng từ",
+   "m": "chẳng hạn như",
+   "f": [
+    "instance"
+   ],
+   "ix": 2876,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "reflect",
+   "p": "động từ",
+   "m": "quán xét, suy ngẫm",
+   "f": [],
+   "ix": 2904,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "world",
+   "p": "danh từ",
+   "m": "thế giới",
+   "f": [],
+   "ix": 2918,
+   "k": "old",
+   "id": 277,
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "dream",
+   "p": "danh từ",
+   "m": "giấc mơ",
+   "f": [],
+   "ix": 2947,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "conflict",
+   "p": "danh từ",
+   "m": "sự xung đột, ngang trái",
+   "f": [
+    "conflicts"
+   ],
+   "ix": 2962,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "suffering",
+   "p": "danh từ",
+   "m": "khổ đau",
+   "f": [],
+   "ix": 2976,
+   "k": "new",
+   "para": 25,
+   "lesson": 5
+  },
+  {
+   "w": "greed",
+   "p": "danh từ",
+   "m": "tham lam",
+   "f": [],
+   "ix": 3004,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "anger",
+   "p": "danh từ",
+   "m": "sân hận, sự giận dữ",
+   "f": [],
+   "ix": 3011,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "jealousy",
+   "p": "danh từ",
+   "m": "sự đố kỵ",
+   "f": [],
+   "ix": 3018,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "arrogance",
+   "p": "danh từ",
+   "m": "sự kiêu mạn, ngạo mạn",
+   "f": [],
+   "ix": 3028,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "irresponsibility",
+   "p": "danh từ",
+   "m": "sự vô trách nhiệm",
+   "f": [],
+   "ix": 3043,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "unwholesome",
+   "p": "tính từ",
+   "m": "bất thiện",
+   "f": [],
+   "ix": 3064,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "state",
+   "p": "danh từ",
+   "m": "trạng thái",
+   "f": [
+    "states"
+   ],
+   "ix": 3076,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "trap",
+   "p": "động từ",
+   "m": "giam hãm, mắc kẹt",
+   "f": [],
+   "ix": 3096,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "being",
+   "p": "danh từ",
+   "m": "chúng sinh",
+   "f": [
+    "beings"
+   ],
+   "ix": 3101,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "endless",
+   "p": "tính từ",
+   "m": "vô tận",
+   "f": [],
+   "ix": 3111,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "darkness",
+   "p": "danh từ",
+   "m": "sự tăm tối",
+   "f": [],
+   "ix": 3133,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "simply",
+   "p": "trạng từ",
+   "m": "chỉ cần, đơn giản là",
+   "f": [],
+   "ix": 3143,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "burn",
+   "p": "động từ",
+   "m": "cháy, thiêu đốt",
+   "f": [
+    "burning"
+   ],
+   "ix": 3179,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "pride",
+   "p": "danh từ",
+   "m": "sự kiêu mạn, tự cao",
+   "f": [],
+   "ix": 3192,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "selfishness",
+   "p": "danh từ",
+   "m": "sự ích kỷ",
+   "f": [],
+   "ix": 3199,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "cause",
+   "p": "động từ",
+   "m": "gây ra, khiến cho",
+   "f": [],
+   "ix": 3273,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "fade away",
+   "p": "cụm động từ",
+   "m": "phai dần, mất dần",
+   "f": [
+    "fade"
+   ],
+   "ix": 3287,
+   "k": "new",
+   "para": 27,
+   "lesson": 5
+  },
+  {
+   "w": "awareness",
+   "p": "danh từ",
+   "m": "sự tỉnh giác, cái biết",
+   "f": [],
+   "ix": 3301,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "strengthen",
+   "p": "động từ",
+   "m": "mạnh thêm",
+   "f": [
+    "strengthens"
+   ],
+   "ix": 3311,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "skillfully",
+   "p": "trạng từ",
+   "m": "một cách khéo léo",
+   "f": [],
+   "ix": 3338,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "guide",
+   "p": "động từ",
+   "m": "dẫn dắt",
+   "f": [
+    "guiding"
+   ],
+   "ix": 3349,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "slow",
+   "p": "tính từ",
+   "m": "chậm",
+   "f": [],
+   "ix": 3376,
+   "k": "old",
+   "id": 28,
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "abundant",
+   "p": "tính từ",
+   "m": "dồi dào, nhiều",
+   "f": [],
+   "ix": 3413,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "heavy",
+   "p": "tính từ",
+   "m": "nặng",
+   "f": [],
+   "ix": 3423,
+   "k": "old",
+   "id": 162,
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "rapid",
+   "p": "tính từ",
+   "m": "nhanh, gấp",
+   "f": [],
+   "ix": 3433,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "soft",
+   "p": "tính từ",
+   "m": "mềm",
+   "f": [],
+   "ix": 3454,
+   "k": "old",
+   "id": 528,
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "subtle",
+   "p": "tính từ",
+   "m": "vi tế, nhỏ nhiệm",
+   "f": [],
+   "ix": 3470,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "calm",
+   "p": "tính từ",
+   "m": "yên tĩnh, lắng dịu",
+   "f": [],
+   "ix": 3526,
+   "k": "new",
+   "para": 29,
+   "lesson": 6
+  },
+  {
+   "w": "moment",
+   "p": "danh từ",
+   "m": "khoảnh khắc",
+   "f": [],
+   "ix": 3620,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "suddenly",
+   "p": "trạng từ",
+   "m": "bất ngờ, bỗng nhiên",
+   "f": [],
+   "ix": 3637,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "find",
+   "p": "động từ",
+   "m": "tìm thấy",
+   "f": [],
+   "ix": 3646,
+   "k": "old",
+   "id": 112,
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "volume",
+   "p": "danh từ",
+   "m": "lượng, cường độ (hơi thở)",
+   "f": [],
+   "ix": 3661,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "seem",
+   "p": "động từ",
+   "m": "dường như",
+   "f": [
+    "seems"
+   ],
+   "ix": 3696,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "stick to",
+   "p": "cụm động từ",
+   "m": "dính vào",
+   "f": [
+    "stick",
+    "sticks"
+   ],
+   "ix": 3706,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "bind",
+   "p": "động từ",
+   "m": "ràng buộc, gắn chặt",
+   "f": [
+    "bound"
+   ],
+   "ix": 3750,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "together",
+   "p": "trạng từ",
+   "m": "cùng nhau",
+   "f": [],
+   "ix": 3756,
+   "k": "old",
+   "id": 638,
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "give",
+   "p": "động từ",
+   "m": "đưa",
+   "f": [],
+   "ix": 3766,
+   "k": "old",
+   "id": 19,
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "anchor",
+   "p": "danh từ / động từ",
+   "m": "cái neo; neo, an trú",
+   "f": [
+    "anchored",
+    "anchoring"
+   ],
+   "ix": 3794,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "storm",
+   "p": "danh từ",
+   "m": "cơn bão",
+   "f": [],
+   "ix": 3818,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "hold onto",
+   "p": "cụm động từ",
+   "m": "bám chắc vào",
+   "f": [
+    "holding"
+   ],
+   "ix": 3844,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "solid",
+   "p": "tính từ",
+   "m": "vững chắc",
+   "f": [],
+   "ix": 3859,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "pillar",
+   "p": "danh từ",
+   "m": "cây cột, trụ cột",
+   "f": [],
+   "ix": 3865,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "windstorm",
+   "p": "danh từ",
+   "m": "bão gió",
+   "f": [],
+   "ix": 3881,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "remain",
+   "p": "động từ",
+   "m": "vẫn còn, giữ nguyên",
+   "f": [
+    "remaining"
+   ],
+   "ix": 3892,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "steady",
+   "p": "tính từ",
+   "m": "vững vàng, đều đặn",
+   "f": [
+    "steadily"
+   ],
+   "ix": 3902,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "unswept",
+   "p": "tính từ",
+   "m": "không bị cuốn đi",
+   "f": [],
+   "ix": 3913,
+   "k": "new",
+   "para": 31,
+   "lesson": 6
+  },
+  {
+   "w": "ancient",
+   "p": "tính từ",
+   "m": "xưa, cổ",
+   "f": [],
+   "ix": 3960,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "scripture",
+   "p": "danh từ",
+   "m": "kinh điển",
+   "f": [
+    "scriptures"
+   ],
+   "ix": 3968,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "call",
+   "p": "động từ",
+   "m": "gọi",
+   "f": [],
+   "ix": 3979,
+   "k": "old",
+   "id": 242,
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "Kanda",
+   "p": "danh từ riêng",
+   "m": "điểm Kanda (dưới rốn khoảng sáu phân)",
+   "f": [],
+   "ix": 3984,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "locate",
+   "p": "động từ",
+   "m": "định vị, nằm ở",
+   "f": [
+    "located"
+   ],
+   "ix": 3991,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "centimetre",
+   "p": "danh từ",
+   "m": "xăng-ti-mét, phân",
+   "f": [
+    "centimetres"
+   ],
+   "ix": 4009,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "navel",
+   "p": "danh từ",
+   "m": "rốn",
+   "f": [],
+   "ix": 4031,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "surface",
+   "p": "danh từ",
+   "m": "bề mặt",
+   "f": [],
+   "ix": 4052,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "invisible",
+   "p": "tính từ",
+   "m": "vô hình",
+   "f": [],
+   "ix": 4075,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "specific",
+   "p": "tính từ",
+   "m": "cụ thể",
+   "f": [],
+   "ix": 4100,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "physical",
+   "p": "tính từ",
+   "m": "thuộc về thân thể",
+   "f": [],
+   "ix": 4109,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "sensation",
+   "p": "danh từ",
+   "m": "cảm giác",
+   "f": [],
+   "ix": 4118,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "location",
+   "p": "danh từ",
+   "m": "vị trí",
+   "f": [],
+   "ix": 4133,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "discern",
+   "p": "động từ",
+   "m": "nhận ra, phân biệt rõ",
+   "f": [
+    "discerned"
+   ],
+   "ix": 4149,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "wisdom",
+   "p": "danh từ",
+   "m": "trí tuệ",
+   "f": [],
+   "ix": 4172,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "persistently",
+   "p": "trạng từ",
+   "m": "một cách kiên trì",
+   "f": [],
+   "ix": 4183,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "gather",
+   "p": "động từ",
+   "m": "gom lại, thu nhiếp",
+   "f": [
+    "gathering"
+   ],
+   "ix": 4254,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "scattered",
+   "p": "tính từ",
+   "m": "vương vãi, rải rác",
+   "f": [],
+   "ix": 4296,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "debris",
+   "p": "danh từ",
+   "m": "rác, mảnh vụn",
+   "f": [],
+   "ix": 4306,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "single",
+   "p": "tính từ",
+   "m": "duy nhất, một",
+   "f": [],
+   "ix": 4320,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "pile",
+   "p": "danh từ",
+   "m": "đống",
+   "f": [],
+   "ix": 4327,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "tether",
+   "p": "động từ",
+   "m": "cột, buộc lại",
+   "f": [
+    "tethering"
+   ],
+   "ix": 4336,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "sweep away",
+   "p": "cụm động từ",
+   "m": "cuốn đi",
+   "f": [
+    "swept"
+   ],
+   "ix": 4359,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "wind",
+   "p": "danh từ",
+   "m": "gió",
+   "f": [],
+   "ix": 4373,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "wave",
+   "p": "danh từ",
+   "m": "sóng",
+   "f": [
+    "waves"
+   ],
+   "ix": 4382,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "post",
+   "p": "danh từ",
+   "m": "cọc, trụ",
+   "f": [],
+   "ix": 4401,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "shore",
+   "p": "danh từ",
+   "m": "bờ",
+   "f": [],
+   "ix": 4413,
+   "k": "new",
+   "para": 33,
+   "lesson": 7
+  },
+  {
+   "w": "arise",
+   "p": "động từ",
+   "m": "khởi lên, phát sinh",
+   "f": [
+    "arising",
+    "arises"
+   ],
+   "ix": 4450,
+   "k": "new",
+   "para": 34,
+   "lesson": 7
+  },
+  {
+   "w": "restless",
+   "p": "tính từ",
+   "m": "lăng xăng, không yên",
+   "f": [],
+   "ix": 4560,
+   "k": "new",
+   "para": 34,
+   "lesson": 7
+  },
+  {
+   "w": "settle",
+   "p": "động từ",
+   "m": "lắng xuống",
+   "f": [
+    "settles"
+   ],
+   "ix": 4587,
+   "k": "new",
+   "para": 34,
+   "lesson": 7
+  },
+  {
+   "w": "stillness",
+   "p": "danh từ",
+   "m": "sự tĩnh lặng",
+   "f": [],
+   "ix": 4605,
+   "k": "new",
+   "para": 34,
+   "lesson": 7
+  },
+  {
+   "w": "gateway",
+   "p": "danh từ",
+   "m": "cánh cửa, cổng vào",
+   "f": [],
+   "ix": 4628,
+   "k": "new",
+   "para": 34,
+   "lesson": 7
+  },
+  {
+   "w": "absorption",
+   "p": "danh từ",
+   "m": "sự nhập định, định",
+   "f": [],
+   "ix": 4650,
+   "k": "new",
+   "para": 34,
+   "lesson": 7
+  },
+  {
+   "w": "enter",
+   "p": "động từ",
+   "m": "đi vào, nhập vào",
+   "f": [
+    "entered"
+   ],
+   "ix": 4757,
+   "k": "new",
+   "para": 35,
+   "lesson": 7
+  },
+  {
+   "w": "First Jhana",
+   "p": "cụm danh từ",
+   "m": "Sơ thiền",
+   "f": [],
+   "ix": 4769,
+   "k": "new",
+   "para": 35,
+   "lesson": 7
+  },
+  {
+   "w": "jhana",
+   "p": "danh từ",
+   "m": "tầng thiền",
+   "f": [],
+   "ix": 4775,
+   "k": "new",
+   "para": 35,
+   "lesson": 7
+  },
+  {
+   "w": "high",
+   "p": "tính từ",
+   "m": "cao",
+   "f": [],
+   "ix": 4786,
+   "k": "old",
+   "id": 495,
+   "para": 39,
+   "lesson": 8
+  },
+  {
+   "w": "precise",
+   "p": "tính từ",
+   "m": "chính xác",
+   "f": [],
+   "ix": 4849,
+   "k": "new",
+   "para": 39,
+   "lesson": 8
+  },
+  {
+   "w": "try",
+   "p": "động từ",
+   "m": "thử",
+   "f": [],
+   "ix": 5008,
+   "k": "old",
+   "id": 345,
+   "para": 39,
+   "lesson": 8
+  },
+  {
+   "w": "directly",
+   "p": "trạng từ",
+   "m": "một cách trực tiếp",
+   "f": [],
+   "ix": 5032,
+   "k": "new",
+   "para": 39,
+   "lesson": 8
+  },
+  {
+   "w": "lead to",
+   "p": "động từ + giới từ",
+   "m": "dẫn đến",
+   "f": [
+    "lead"
+   ],
+   "ix": 5058,
+   "k": "new",
+   "para": 39,
+   "lesson": 8
+  },
+  {
+   "w": "tension",
+   "p": "danh từ",
+   "m": "sự căng thẳng",
+   "f": [],
+   "ix": 5066,
+   "k": "new",
+   "para": 39,
+   "lesson": 8
+  },
+  {
+   "w": "illness",
+   "p": "danh từ",
+   "m": "bệnh tật",
+   "f": [],
+   "ix": 5082,
+   "k": "new",
+   "para": 39,
+   "lesson": 8
+  },
+  {
+   "w": "joyful",
+   "p": "tính từ",
+   "m": "vui, hỷ lạc",
+   "f": [],
+   "ix": 5128,
+   "k": "new",
+   "para": 41,
+   "lesson": 8
+  },
+  {
+   "w": "feeling",
+   "p": "danh từ",
+   "m": "cảm xúc, cảm thọ",
+   "f": [
+    "feelings"
+   ],
+   "ix": 5135,
+   "k": "sense",
+   "para": 41,
+   "note": "1000 từ có feeling = dạng V-ing của feel",
+   "lesson": 8
+  },
+  {
+   "w": "self-praise",
+   "p": "danh từ",
+   "m": "sự tự khen mình",
+   "f": [],
+   "ix": 5179,
+   "k": "new",
+   "para": 41,
+   "lesson": 8
+  },
+  {
+   "w": "self",
+   "p": "danh từ",
+   "m": "cái tôi, chính mình",
+   "f": [],
+   "ix": 5179,
+   "k": "new",
+   "para": 41,
+   "lesson": 8
+  },
+  {
+   "w": "dangerous",
+   "p": "tính từ",
+   "m": "nguy hiểm",
+   "f": [],
+   "ix": 5235,
+   "k": "new",
+   "para": 41,
+   "lesson": 8
+  },
+  {
+   "w": "dwell in",
+   "p": "cụm động từ",
+   "m": "an trú trong",
+   "f": [
+    "dwelling"
+   ],
+   "ix": 5246,
+   "k": "new",
+   "para": 43,
+   "lesson": 8
+  },
+  {
+   "w": "pair with",
+   "p": "động từ + giới từ",
+   "m": "đi đôi với",
+   "f": [
+    "paired"
+   ],
+   "ix": 5331,
+   "k": "new",
+   "para": 43,
+   "lesson": 8
+  },
+  {
+   "w": "immediately",
+   "p": "trạng từ",
+   "m": "ngay lập tức",
+   "f": [],
+   "ix": 5408,
+   "k": "new",
+   "para": 43,
+   "lesson": 8
+  },
+  {
+   "w": "impermanence",
+   "p": "danh từ",
+   "m": "tính vô thường",
+   "f": [],
+   "ix": 5435,
+   "k": "new",
+   "para": 43,
+   "lesson": 8
+  },
+  {
+   "w": "uproot",
+   "p": "động từ",
+   "m": "nhổ tận gốc",
+   "f": [],
+   "ix": 5500,
+   "k": "new",
+   "para": 45,
+   "lesson": 8
+  },
+  {
+   "w": "deep-seated",
+   "p": "tính từ",
+   "m": "ăn sâu",
+   "f": [],
+   "ix": 5507,
+   "k": "new",
+   "para": 45,
+   "lesson": 8
+  },
+  {
+   "w": "ignorance",
+   "p": "danh từ",
+   "m": "vô minh",
+   "f": [],
+   "ix": 5519,
+   "k": "new",
+   "para": 45,
+   "lesson": 8
+  },
+  {
+   "w": "ego-clinging",
+   "p": "danh từ",
+   "m": "sự chấp ngã",
+   "f": [],
+   "ix": 5532,
+   "k": "new",
+   "para": 45,
+   "lesson": 8
+  },
+  {
+   "w": "absolute",
+   "p": "tính từ",
+   "m": "tuyệt đối, viên mãn",
+   "f": [],
+   "ix": 5603,
+   "k": "new",
+   "para": 45,
+   "lesson": 8
+  },
+  {
+   "w": "brave",
+   "p": "tính từ",
+   "m": "can đảm",
+   "f": [],
+   "ix": 5638,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "sickness",
+   "p": "danh từ",
+   "m": "sự đau bệnh",
+   "f": [],
+   "ix": 5673,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "let go of",
+   "p": "cụm động từ",
+   "m": "buông bỏ",
+   "f": [
+    "let"
+   ],
+   "ix": 5749,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "trivial",
+   "p": "tính từ",
+   "m": "tầm thường, nhỏ nhặt",
+   "f": [],
+   "ix": 5759,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "worldly",
+   "p": "tính từ",
+   "m": "thuộc về thế gian",
+   "f": [],
+   "ix": 5767,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "desire",
+   "p": "danh từ / động từ",
+   "m": "ham muốn; mong cầu",
+   "f": [
+    "desires"
+   ],
+   "ix": 5775,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "alive",
+   "p": "tính từ",
+   "m": "còn sống",
+   "f": [],
+   "ix": 5808,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "healthy",
+   "p": "tính từ",
+   "m": "khỏe mạnh",
+   "f": [],
+   "ix": 5818,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "treasure",
+   "p": "động từ",
+   "m": "quý trọng",
+   "f": [],
+   "ix": 5835,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "good",
+   "p": "tính từ",
+   "m": "tốt",
+   "f": [],
+   "ix": 5860,
+   "k": "old",
+   "id": 561,
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "deed",
+   "p": "danh từ",
+   "m": "việc làm",
+   "f": [
+    "deeds"
+   ],
+   "ix": 5865,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "Dharma",
+   "p": "danh từ",
+   "m": "Pháp, giáo pháp",
+   "f": [],
+   "ix": 5890,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "waste",
+   "p": "động từ",
+   "m": "uổng phí",
+   "f": [],
+   "ix": 5916,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "precious",
+   "p": "tính từ",
+   "m": "quý báu",
+   "f": [],
+   "ix": 5927,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "human",
+   "p": "tính từ",
+   "m": "thuộc về con người",
+   "f": [],
+   "ix": 5936,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "life",
+   "p": "danh từ",
+   "m": "sự sống, cuộc đời, kiếp",
+   "f": [
+    "lives"
+   ],
+   "ix": 5942,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "meaningless",
+   "p": "tính từ",
+   "m": "vô nghĩa",
+   "f": [],
+   "ix": 5950,
+   "k": "new",
+   "para": 47,
+   "lesson": 8
+  },
+  {
+   "w": "unclean",
+   "p": "tính từ",
+   "m": "bất tịnh",
+   "f": [],
+   "ix": 6020,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "nature",
+   "p": "danh từ",
+   "m": "bản chất",
+   "f": [],
+   "ix": 6031,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "regard",
+   "p": "động từ",
+   "m": "xem như",
+   "f": [
+    "regarded"
+   ],
+   "ix": 6058,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "tool",
+   "p": "danh từ",
+   "m": "công cụ",
+   "f": [],
+   "ix": 6079,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "object",
+   "p": "danh từ",
+   "m": "đối tượng, vật",
+   "f": [],
+   "ix": 6136,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "pursue",
+   "p": "động từ",
+   "m": "theo đuổi",
+   "f": [
+    "pursuing"
+   ],
+   "ix": 6147,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "selfish",
+   "p": "tính từ",
+   "m": "ích kỷ",
+   "f": [],
+   "ix": 6156,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "pleasure",
+   "p": "danh từ",
+   "m": "khoái lạc, thú vui",
+   "f": [],
+   "ix": 6164,
+   "k": "new",
+   "para": 49,
+   "lesson": 9
+  },
+  {
+   "w": "karma",
+   "p": "danh từ",
+   "m": "nghiệp",
+   "f": [],
+   "ix": 6206,
+   "k": "new",
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "countless",
+   "p": "tính từ",
+   "m": "vô số, vô lượng",
+   "f": [],
+   "ix": 6220,
+   "k": "new",
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "lifetime",
+   "p": "danh từ",
+   "m": "đời, kiếp",
+   "f": [
+    "lifetimes"
+   ],
+   "ix": 6230,
+   "k": "new",
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "learn",
+   "p": "động từ",
+   "m": "học",
+   "f": [],
+   "ix": 6260,
+   "k": "old",
+   "id": 446,
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "mass",
+   "p": "danh từ",
+   "m": "khối",
+   "f": [],
+   "ix": 6288,
+   "k": "new",
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "sin",
+   "p": "danh từ",
+   "m": "tội lỗi",
+   "f": [
+    "sins"
+   ],
+   "ix": 6296,
+   "k": "new",
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "accumulate",
+   "p": "động từ",
+   "m": "tích lũy, gây tạo",
+   "f": [
+    "accumulated"
+   ],
+   "ix": 6301,
+   "k": "new",
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "past",
+   "p": "tính từ / danh từ",
+   "m": "thuộc quá khứ; quá khứ",
+   "f": [],
+   "ix": 6328,
+   "k": "new",
+   "para": 51,
+   "lesson": 9
+  },
+  {
+   "w": "powerful",
+   "p": "tính từ",
+   "m": "mạnh mẽ",
+   "f": [],
+   "ix": 6360,
+   "k": "new",
+   "para": 53,
+   "lesson": 9
+  },
+  {
+   "w": "instinctual",
+   "p": "tính từ",
+   "m": "thuộc bản năng",
+   "f": [],
+   "ix": 6369,
+   "k": "new",
+   "para": 53,
+   "lesson": 9
+  },
+  {
+   "w": "fetter",
+   "p": "danh từ",
+   "m": "kiết sử, xiềng xích",
+   "f": [],
+   "ix": 6381,
+   "k": "new",
+   "para": 53,
+   "lesson": 9
+  },
+  {
+   "w": "craving",
+   "p": "danh từ",
+   "m": "sự tham ái, thèm khát",
+   "f": [],
+   "ix": 6393,
+   "k": "new",
+   "para": 53,
+   "lesson": 9
+  },
+  {
+   "w": "fear",
+   "p": "danh từ",
+   "m": "nỗi sợ",
+   "f": [],
+   "ix": 6418,
+   "k": "new",
+   "para": 53,
+   "lesson": 9
+  },
+  {
+   "w": "burden",
+   "p": "danh từ",
+   "m": "gánh nặng",
+   "f": [],
+   "ix": 6458,
+   "k": "new",
+   "para": 53,
+   "lesson": 9
+  },
+  {
+   "w": "ultimate",
+   "p": "tính từ",
+   "m": "tối hậu, cuối cùng",
+   "f": [],
+   "ix": 6552,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "peaceful",
+   "p": "tính từ",
+   "m": "an lạc, bình yên",
+   "f": [],
+   "ix": 6573,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "Three Knowledges",
+   "p": "cụm danh từ",
+   "m": "Tam Minh",
+   "f": [
+    "knowledges"
+   ],
+   "ix": 6678,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "Six Supernatural Powers",
+   "p": "cụm danh từ",
+   "m": "Lục Thông",
+   "f": [
+    "powers"
+   ],
+   "ix": 6703,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "supernatural",
+   "p": "tính từ",
+   "m": "siêu nhiên",
+   "f": [],
+   "ix": 6707,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "engrave",
+   "p": "động từ",
+   "m": "khắc ghi",
+   "f": [],
+   "ix": 6774,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "heart",
+   "p": "danh từ",
+   "m": "trái tim, tấm lòng",
+   "f": [
+    "hearts"
+   ],
+   "ix": 6813,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "liberation",
+   "p": "danh từ",
+   "m": "sự giải thoát",
+   "f": [],
+   "ix": 6842,
+   "k": "new",
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "reach",
+   "p": "động từ",
+   "m": "đến, tới",
+   "f": [],
+   "ix": 6856,
+   "k": "old",
+   "id": 243,
+   "para": 55,
+   "lesson": 9
+  },
+  {
+   "w": "reflection",
+   "p": "danh từ",
+   "m": "sự quán xét, suy ngẫm",
+   "f": [
+    "reflections"
+   ],
+   "ix": 6932,
+   "k": "new",
+   "para": 57,
+   "lesson": 10
+  },
+  {
+   "w": "prevent",
+   "p": "động từ",
+   "m": "ngăn ngừa",
+   "f": [],
+   "ix": 6944,
+   "k": "new",
+   "para": 57,
+   "lesson": 10
+  },
+  {
+   "w": "protect",
+   "p": "động từ",
+   "m": "bảo vệ, giữ gìn",
+   "f": [],
+   "ix": 6972,
+   "k": "new",
+   "para": 57,
+   "lesson": 10
+  },
+  {
+   "w": "virtue",
+   "p": "danh từ",
+   "m": "đức hạnh",
+   "f": [],
+   "ix": 6984,
+   "k": "new",
+   "para": 57,
+   "lesson": 10
+  },
+  {
+   "w": "humility",
+   "p": "danh từ",
+   "m": "sự khiêm hạ",
+   "f": [],
+   "ix": 6994,
+   "k": "new",
+   "para": 57,
+   "lesson": 10
+  },
+  {
+   "w": "complete",
+   "p": "tính từ",
+   "m": "trọn vẹn",
+   "f": [],
+   "ix": 7046,
+   "k": "new",
+   "para": 57,
+   "lesson": 10
+  },
+  {
+   "w": "Non-self",
+   "p": "danh từ",
+   "m": "Vô ngã",
+   "f": [],
+   "ix": 7055,
+   "k": "new",
+   "para": 57,
+   "lesson": 10
+  },
+  {
+   "w": "outside of",
+   "p": "cụm giới từ",
+   "m": "ngoài, bên ngoài",
+   "f": [
+    "outside"
+   ],
+   "ix": 7082,
+   "k": "new",
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "daily",
+   "p": "tính từ",
+   "m": "hằng ngày",
+   "f": [],
+   "ix": 7132,
+   "k": "new",
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "constantly",
+   "p": "trạng từ",
+   "m": "luôn luôn, liên tục",
+   "f": [],
+   "ix": 7165,
+   "k": "new",
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "sinful",
+   "p": "tính từ",
+   "m": "đầy tội lỗi",
+   "f": [],
+   "ix": 7215,
+   "k": "new",
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "awake",
+   "p": "tính từ",
+   "m": "thức",
+   "f": [],
+   "ix": 7275,
+   "k": "new",
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "asleep",
+   "p": "tính từ",
+   "m": "đang ngủ",
+   "f": [],
+   "ix": 7284,
+   "k": "new",
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "work",
+   "p": "động từ",
+   "m": "làm việc",
+   "f": [],
+   "ix": 7292,
+   "k": "old",
+   "id": 2,
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "pass",
+   "p": "động từ",
+   "m": "trôi qua",
+   "f": [],
+   "ix": 7344,
+   "k": "new",
+   "para": 59,
+   "lesson": 10
+  },
+  {
+   "w": "karmic conditions",
+   "p": "cụm danh từ",
+   "m": "duyên nghiệp",
+   "f": [
+    "karmic",
+    "conditions"
+   ],
+   "ix": 7402,
+   "k": "new",
+   "para": 61,
+   "lesson": 10
+  },
+  {
+   "w": "walk",
+   "p": "động từ",
+   "m": "đi bộ",
+   "f": [],
+   "ix": 7443,
+   "k": "old",
+   "id": 266,
+   "para": 61,
+   "lesson": 10
+  },
+  {
+   "w": "difficult",
+   "p": "tính từ",
+   "m": "khó khăn",
+   "f": [],
+   "ix": 7455,
+   "k": "new",
+   "para": 61,
+   "lesson": 10
+  },
+  {
+   "w": "challenge",
+   "p": "danh từ",
+   "m": "thử thách",
+   "f": [
+    "challenges"
+   ],
+   "ix": 7503,
+   "k": "new",
+   "para": 61,
+   "lesson": 10
+  },
+  {
+   "w": "thorough",
+   "p": "tính từ",
+   "m": "kỹ lưỡng",
+   "f": [],
+   "ix": 7558,
+   "k": "old",
+   "id": 366,
+   "para": 61,
+   "lesson": 10
+  },
+  {
+   "w": "small",
+   "p": "tính từ",
+   "m": "nhỏ",
+   "f": [],
+   "ix": 7592,
+   "k": "old",
+   "id": 3,
+   "para": 61,
+   "lesson": 10
+  },
+  {
+   "w": "merit",
+   "p": "danh từ",
+   "m": "công đức",
+   "f": [],
+   "ix": 7627,
+   "k": "new",
+   "para": 63,
+   "lesson": 10
+  },
+  {
+   "w": "essential",
+   "p": "tính từ",
+   "m": "thiết yếu",
+   "f": [],
+   "ix": 7639,
+   "k": "new",
+   "para": 63,
+   "lesson": 10
+  },
+  {
+   "w": "foundation",
+   "p": "danh từ",
+   "m": "nền tảng",
+   "f": [],
+   "ix": 7649,
+   "k": "new",
+   "para": 63,
+   "lesson": 10
+  },
+  {
+   "w": "effort",
+   "p": "danh từ",
+   "m": "sự nỗ lực",
+   "f": [],
+   "ix": 7705,
+   "k": "new",
+   "para": 63,
+   "lesson": 10
+  },
+  {
+   "w": "proper",
+   "p": "tính từ",
+   "m": "đúng cách",
+   "f": [],
+   "ix": 7716,
+   "k": "new",
+   "para": 63,
+   "lesson": 10
+  },
+  {
+   "w": "sufficient",
+   "p": "tính từ",
+   "m": "đầy đủ",
+   "f": [],
+   "ix": 7742,
+   "k": "new",
+   "para": 63,
+   "lesson": 10
+  },
+  {
+   "w": "kind",
+   "p": "danh từ",
+   "m": "loại",
+   "f": [
+    "kinds"
+   ],
+   "ix": 7823,
+   "k": "sense",
+   "note": "1000 từ có kind = tốt bụng (tính từ)",
+   "para": 65,
+   "lesson": 10
+  },
+  {
+   "w": "continuously",
+   "p": "trạng từ",
+   "m": "không ngừng",
+   "f": [],
+   "ix": 7866,
+   "k": "new",
+   "para": 65,
+   "lesson": 10
+  },
+  {
+   "w": "reverence",
+   "p": "danh từ",
+   "m": "lòng tôn kính",
+   "f": [],
+   "ix": 7897,
+   "k": "new",
+   "para": 65,
+   "lesson": 10
+  },
+  {
+   "w": "perfectly",
+   "p": "trạng từ",
+   "m": "một cách hoàn hảo",
+   "f": [],
+   "ix": 7918,
+   "k": "new",
+   "para": 65,
+   "lesson": 10
+  },
+  {
+   "w": "Perfectly Enlightened Ones",
+   "p": "cụm danh từ",
+   "m": "các bậc Chánh Đẳng Giác",
+   "f": [
+    "ones"
+   ],
+   "ix": 7918,
+   "k": "new",
+   "para": 65,
+   "lesson": 10
+  },
+  {
+   "w": "enlightened",
+   "p": "tính từ",
+   "m": "đã giác ngộ",
+   "f": [],
+   "ix": 7928,
+   "k": "new",
+   "para": 65,
+   "lesson": 10
+  },
+  {
+   "w": "sentient beings",
+   "p": "cụm danh từ",
+   "m": "chúng sinh hữu tình",
+   "f": [
+    "sentient"
+   ],
+   "ix": 7978,
+   "k": "new",
+   "para": 65,
+   "lesson": 10
+  },
+  {
+   "w": "feel",
+   "p": "động từ",
+   "m": "cảm thấy",
+   "f": [],
+   "ix": 8089,
+   "k": "old",
+   "id": 139,
+   "para": 67,
+   "lesson": 11
+  },
+  {
+   "w": "urge",
+   "p": "danh từ",
+   "m": "sự thôi thúc",
+   "f": [],
+   "ix": 8097,
+   "k": "new",
+   "para": 67,
+   "lesson": 11
+  },
+  {
+   "w": "indifference",
+   "p": "danh từ",
+   "m": "sự thờ ơ",
+   "f": [],
+   "ix": 8145,
+   "k": "new",
+   "para": 67,
+   "lesson": 11
+  },
+  {
+   "w": "vow",
+   "p": "danh từ",
+   "m": "lời nguyện, hạnh nguyện",
+   "f": [],
+   "ix": 8264,
+   "k": "new",
+   "para": 67,
+   "lesson": 11
+  },
+  {
+   "w": "help",
+   "p": "động từ",
+   "m": "giúp",
+   "f": [],
+   "ix": 8271,
+   "k": "old",
+   "id": 281,
+   "para": 67,
+   "lesson": 11
+  },
+  {
+   "w": "unshaken",
+   "p": "tính từ",
+   "m": "không lay chuyển",
+   "f": [],
+   "ix": 8299,
+   "k": "new",
+   "para": 67,
+   "lesson": 11
+  },
+  {
+   "w": "sense of responsibility",
+   "p": "cụm danh từ",
+   "m": "tinh thần trách nhiệm",
+   "f": [
+    "sense",
+    "responsibility"
+   ],
+   "ix": 8317,
+   "k": "new",
+   "para": 67,
+   "lesson": 11
+  },
+  {
+   "w": "remember",
+   "p": "động từ",
+   "m": "ghi nhớ",
+   "f": [],
+   "ix": 8433,
+   "k": "new",
+   "para": 69,
+   "lesson": 11
+  },
+  {
+   "w": "frequently",
+   "p": "trạng từ",
+   "m": "thường xuyên",
+   "f": [],
+   "ix": 8520,
+   "k": "new",
+   "para": 69,
+   "lesson": 11
+  },
+  {
+   "w": "bow",
+   "p": "động từ",
+   "m": "cúi lạy",
+   "f": [],
+   "ix": 8531,
+   "k": "new",
+   "para": 69,
+   "lesson": 11
+  },
+  {
+   "w": "earnestly",
+   "p": "trạng từ",
+   "m": "một cách tha thiết",
+   "f": [],
+   "ix": 8586,
+   "k": "new",
+   "para": 69,
+   "lesson": 11
+  },
+  {
+   "w": "repent",
+   "p": "động từ",
+   "m": "sám hối",
+   "f": [],
+   "ix": 8596,
+   "k": "new",
+   "para": 69,
+   "lesson": 11
+  },
+  {
+   "w": "sincere",
+   "p": "tính từ",
+   "m": "chân thành",
+   "f": [],
+   "ix": 8732,
+   "k": "new",
+   "para": 71,
+   "lesson": 11
+  },
+  {
+   "w": "lofty",
+   "p": "tính từ",
+   "m": "cao siêu",
+   "f": [],
+   "ix": 8784,
+   "k": "new",
+   "para": 71,
+   "lesson": 11
+  },
+  {
+   "w": "attainment",
+   "p": "danh từ",
+   "m": "sự chứng đắc",
+   "f": [
+    "attainments"
+   ],
+   "ix": 8800,
+   "k": "new",
+   "para": 71,
+   "lesson": 11
+  },
+  {
+   "w": "merely",
+   "p": "trạng từ",
+   "m": "chỉ, đơn thuần",
+   "f": [],
+   "ix": 8816,
+   "k": "new",
+   "para": 71,
+   "lesson": 11
+  },
+  {
+   "w": "wish",
+   "p": "động từ",
+   "m": "mong ước, nguyện",
+   "f": [],
+   "ix": 8823,
+   "k": "new",
+   "para": 71,
+   "lesson": 11
+  },
+  {
+   "w": "compassionate",
+   "p": "tính từ",
+   "m": "từ bi",
+   "f": [
+    "compassionately"
+   ],
+   "ix": 8919,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "bless",
+   "p": "động từ",
+   "m": "gia hộ, ban phước",
+   "f": [],
+   "ix": 8956,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "forever",
+   "p": "trạng từ",
+   "m": "mãi mãi",
+   "f": [],
+   "ix": 8968,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "sacred",
+   "p": "tính từ",
+   "m": "thiêng liêng",
+   "f": [],
+   "ix": 8989,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "proclaim",
+   "p": "động từ",
+   "m": "tuyên thuyết",
+   "f": [
+    "proclaimed"
+   ],
+   "ix": 9060,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "gratitude",
+   "p": "danh từ",
+   "m": "lòng biết ơn",
+   "f": [],
+   "ix": 9102,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "foremost",
+   "p": "tính từ",
+   "m": "đệ nhất, đứng đầu",
+   "f": [],
+   "ix": 9144,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "explain",
+   "p": "động từ",
+   "m": "giải thích",
+   "f": [],
+   "ix": 9184,
+   "k": "old",
+   "id": 480,
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "profound",
+   "p": "tính từ",
+   "m": "thâm sâu",
+   "f": [],
+   "ix": 9200,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "teaching",
+   "p": "danh từ",
+   "m": "lời dạy, giáo lý",
+   "f": [
+    "teachings"
+   ],
+   "ix": 9209,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "develop",
+   "p": "động từ",
+   "m": "phát triển",
+   "f": [],
+   "ix": 9291,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "unshakable",
+   "p": "tính từ",
+   "m": "không thể lay chuyển",
+   "f": [],
+   "ix": 9299,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "determination",
+   "p": "danh từ",
+   "m": "ý chí, sự quyết tâm",
+   "f": [],
+   "ix": 9310,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "infinite",
+   "p": "tính từ",
+   "m": "vô lượng, vô biên",
+   "f": [],
+   "ix": 9345,
+   "k": "new",
+   "para": 73,
+   "lesson": 11
+  },
+  {
+   "w": "Namo",
+   "p": "thán từ",
+   "m": "Nam mô (kính lạy)",
+   "f": [],
+   "ix": 9473,
+   "k": "new",
+   "para": 75,
+   "lesson": 11
+  },
+  {
+   "w": "leader",
+   "p": "danh từ",
+   "m": "người lãnh đạo, bậc thống lĩnh",
+   "f": [],
+   "ix": 9519,
+   "k": "new",
+   "para": 75,
+   "lesson": 11
+  },
+  {
+   "w": "Sangha",
+   "p": "danh từ",
+   "m": "Tăng đoàn",
+   "f": [],
+   "ix": 9533,
+   "k": "new",
+   "para": 75,
+   "lesson": 11
+  },
+  {
+   "w": "Shakya Muni Buddha",
+   "p": "danh từ riêng",
+   "m": "Phật Thích Ca Mâu Ni",
+   "f": [
+    "shakya",
+    "muni"
+   ],
+   "ix": 9545,
+   "k": "new",
+   "para": 77,
+   "lesson": 11
+  }
+ ],
+ "B": [
+  [
+   "day",
+   "ngày",
+   ""
+  ],
+  [
+   "time",
+   "thời gian, lần",
+   "times"
+  ],
+  [
+   "head",
+   "đầu",
+   ""
+  ],
+  [
+   "hand",
+   "tay",
+   "hands"
+  ],
+  [
+   "arm",
+   "cánh tay",
+   "arms"
+  ],
+  [
+   "leg",
+   "chân",
+   "legs"
+  ],
+  [
+   "eye",
+   "mắt",
+   "eyes"
+  ],
+  [
+   "mouth",
+   "miệng",
+   ""
+  ],
+  [
+   "skin",
+   "da",
+   "skin's"
+  ],
+  [
+   "name",
+   "tên",
+   ""
+  ],
+  [
+   "year",
+   "năm",
+   "years"
+  ],
+  [
+   "young",
+   "trẻ",
+   ""
+  ],
+  [
+   "next",
+   "tiếp theo",
+   ""
+  ],
+  [
+   "place",
+   "nơi, chỗ",
+   ""
+  ],
+  [
+   "point",
+   "điểm",
+   ""
+  ],
+  [
+   "thing",
+   "điều, vật",
+   "things"
+  ],
+  [
+   "word",
+   "lời, từ",
+   "words"
+  ],
+  [
+   "way",
+   "cách, đường",
+   ""
+  ],
+  [
+   "little",
+   "ít, nhỏ",
+   ""
+  ],
+  [
+   "great",
+   "lớn lao",
+   ""
+  ],
+  [
+   "full",
+   "đầy",
+   ""
+  ],
+  [
+   "well",
+   "tốt, khỏe",
+   ""
+  ],
+  [
+   "boat",
+   "chiếc thuyền",
+   ""
+  ],
+  [
+   "live",
+   "sống",
+   "living"
+  ],
+  [
+   "become",
+   "trở nên",
+   "becomes"
+  ],
+  [
+   "have",
+   "có",
+   ""
+  ],
+  [
+   "two",
+   "hai",
+   ""
+  ],
+  [
+   "four",
+   "bốn",
+   ""
+  ],
+  [
+   "six",
+   "sáu",
+   ""
+  ],
+  [
+   "twelve",
+   "mười hai",
+   ""
+  ],
+  [
+   "first",
+   "thứ nhất",
+   ""
+  ],
+  [
+   "second",
+   "thứ hai",
+   ""
+  ]
+ ],
+ "all": [
+  "a",
+  "about",
+  "after",
+  "all",
+  "alone",
+  "also",
+  "always",
+  "amidst",
+  "an",
+  "are",
+  "as",
+  "at",
+  "atop",
+  "be",
+  "before",
+  "below",
+  "both",
+  "but",
+  "by",
+  "can",
+  "cannot",
+  "comes",
+  "do",
+  "doing",
+  "done",
+  "even",
+  "every",
+  "everything",
+  "from",
+  "he",
+  "his",
+  "how",
+  "however",
+  "i",
+  "into",
+  "is",
+  "it",
+  "its",
+  "just",
+  "like",
+  "makes",
+  "many",
+  "matter",
+  "may",
+  "means",
+  "more",
+  "must",
+  "my",
+  "never",
+  "no",
+  "not",
+  "old",
+  "once",
+  "one",
+  "only",
+  "or",
+  "other",
+  "our",
+  "over",
+  "should",
+  "slowly",
+  "so",
+  "someone",
+  "such",
+  "than",
+  "that",
+  "their",
+  "them",
+  "then",
+  "there",
+  "therefore",
+  "these",
+  "they",
+  "this",
+  "those",
+  "through",
+  "thus",
+  "toward",
+  "towards",
+  "unless",
+  "until",
+  "us",
+  "was",
+  "we",
+  "what",
+  "when",
+  "where",
+  "whether",
+  "which",
+  "while",
+  "who",
+  "whoever",
+  "will",
+  "without",
+  "yet",
+  "you"
+ ]
+}

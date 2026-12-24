@@ -1,0 +1,4475 @@
+{
+"s1001": {
+"per": 0.069,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə sˈutɹə ʌv ɹˈIt mˈɛdɪtˌAtɪv ɪndˈɛvəɹ",
+"want": "ðə ˈsuːtrə əv ˈraɪt ˈmedɪˌteɪtɪv ɪnˈdevər",
+"heard": "ðəsuːtɹəʌvɹaɪtmɛdɪteɪɾɪvɛndɛvɚ"
+},
+"s1002": {
+"per": 0.161,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈivən wɪð ðə ɹˈIt ˈɛfəɹt ænd pɹˈɑpəɹ tɛknˈik",
+"want": "iːvən wɪð ðə ˈraɪt ˈefərt ənd ˈprɑːpər tekˈniːk",
+"heard": "iːvənwɪθðəɹaɪtɛfɚtændpɹɑːpɚtɛkniːk"
+},
+"s1003": {
+"per": 0.061,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz ʃˌʊd bɪɡˈɪn tə kˈæɹi ˌɔn ðə ɹˈIt mˈɛdɪtˌAtɪv ɪndˈɛvəɹ",
+"want": "prækˈtɪʃənərz ʃʊd bɪˈɡɪn tə ˈkæri ɑːn ðə ˈraɪt ˈmedɪˌteɪtɪv ɪnˈdevər",
+"heard": "pɹæktɪʃənɚzʃʊdbɪɡɪntəkæɹiɔnðəɹaɪtmɛdɪteɪɾɪvɪndɛvɚ"
+},
+"s1004": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs ɪz ðə ɡˈAtwˌA tə mˈɛdɪtˌAtɪv əbzˈɔɹpʃən",
+"want": "ðɪs ɪz ðə ˈɡeɪtˌweɪ tə ˈmedɪˌteɪtɪv əbˈzɔːrpʃən",
+"heard": "ðɪsɪzðəɡeɪtweɪtəmɛdɪteɪɾɪvʌbzɔːɹpʃən"
+},
+"s1005": {
+"per": 0.054,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs ɪz ðə tɹˈu mˈinɪŋ ʌv ɹˈIt mˈɛdɪtˌAtɪv ɪndˈɛvəɹ",
+"want": "ðɪs ɪz ðə ˈtruː ˈmiːnɪŋ əv ˈraɪt ˈmedɪˌteɪtɪv ɪnˈdevər",
+"heard": "ðɪsɪzðətɹuːmiːnɪŋʌvɹaɪtmɛdᵻteɪɾɪvɛndɛvɚ"
+},
+"s1006": {
+"per": 0.054,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "æt ðə dˈɪɹ pˈɑɹk, ðə bˈudə pɹˈiʧt ðə fˈɔɹ nˈObᵊl tɹˈuðz",
+"want": "ət ðə ˈdɪr ˈpɑːrk ðə ˈbuːdə ˈpriːtʃt ðə ˈfɔːr ˈnoʊbəl ˈtruːðz",
+"heard": "ætðədiːpɑːɹkðəbuːdəpɹiːtʃtðəfɔːɹnoʊbəltɹuːðz"
+},
+"s1010": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɐ nˈObᵊl tɹˈuθ pɹəklˈAmd bI ˈɔl bˈudəz",
+"want": "ə ˈnoʊbəl ˈtruːθ prəˈkleɪmd baɪ ɔːl ˈbuːdəz",
+"heard": "ɐnoʊbəltɹuːθpɹəkleɪmdbaɪɑːlbuːdɪz"
+},
+"s1011": {
+"per": 0.026,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈʌst kˈɑntəmplˌAt ði ˈʌltəmət tɹˈuθ",
+"want": "prækˈtɪʃənərz mʌst ˈkɑːntəmˌpleɪt ði ˈʌltəmət ˈtruːθ",
+"heard": "pɹæktɪʃənɚzmʌstkɑːntəmpleɪtðɪʌltɪməttɹuːθ"
+},
+"s1012": {
+"per": 0.026,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə fˈɑlOɪŋ ɪz wˌʌt vˈɛnəɹəbᵊl sˌɑɹɪpˈʊtə tˈɔt ɪn dˈitAl",
+"want": "ðə ˈfɑːloʊɪŋ ɪz wʌt ˈvenərəbəl ˌsɑːrɪˈpʊtə ˈtɔːt ɪn ˈdiːteɪl",
+"heard": "ðəfɑːloʊɪŋɪzwʌtvɛnɚɹəbəlsɑːɹɹipʊɾətɑːtɪndiːteɪl"
+},
+"s1016": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈivən ɪn ðə smˈɔlᵻst dˈitAlz",
+"want": "iːvən ɪn ðə ˈsmɔːlɪst ˈdiːteɪlz",
+"heard": "iːvənɪnðəsmɑːlɪstdiːɾeɪlz"
+},
+"s1017": {
+"per": 0.059,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈI dˈɪɹ fˈɛlOz, mˈɛɹɪt ɪz ɐn ɪsˈɛnʃəl fWndˈAʃən fɔɹ mˌɛdɪtˈAʃən pɹˈæktəs",
+"want": "maɪ ˈdɪr ˈfeloʊz ˈmerɪt ɪz ən ɪˈsenʃəl faʊnˈdeɪʃən fər ˌmedɪˈteɪʃən ˈpræktəs",
+"heard": "maɪdiːfɛloʊzmɛɹɪtɪzɐnɪsɛnʃəlfaʊndeɪʃənfɚmɛdᵻteɪʃənpɹæktɪs"
+},
+"s1019": {
+"per": 0.038,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹˈIt lˈIvlihˌʊd ɪz wˈɛl əstˈæblɪʃt ænd pɹəvˈIdz ɐ kˈʌmftəɹbəl lˈɪvɪŋ",
+"want": "ˈraɪt ˈlaɪvliˌhʊd ɪz ˈwel əˈstæblɪʃt ənd prəˈvaɪdz ə ˈkʌmftərbəl ˈlɪvɪŋ",
+"heard": "ɹaɪtlaɪvlihʊdɪzwɛləstæblɪʃtændpɹəvaɪdzɐkʌmftɚbəllɪvɪŋ"
+},
+"s1024": {
+"per": 0.04,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "dˈɪləʤəntli kˈʌltᵻvˌAɾɪŋ mˌɛdɪtˈAʃən tə ətˈAn spˈɪɹɪʧuəl əwˈAkənɪŋ",
+"want": "ˈdɪlədʒəntli ˈkʌltɪˌveɪtɪŋ ˌmedɪˈteɪʃən tə əˈteɪn ˈspɪrɪtʃuəl əˈweɪkənɪŋ",
+"heard": "dɪlɪdʒəntlikʌltɪveɪɾɪŋmɛdᵻteɪʃəntuːɐteɪnspɪɹɪtʃuːəllɐweɪkənɪŋ"
+},
+"s1026": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "sɛsˈAʃən ɹɪfˈɜɹz tə mˌɛdɪtˈAʃən tɛknˈiks",
+"want": "seˈseɪʃən rɪˈfɜːrz tə ˌmedɪˈteɪʃən tekˈniːks",
+"heard": "sɛseɪʃənɹᵻfɜːztəmɛdɪteɪʃəntɛkniːks"
+},
+"s1028": {
+"per": 0.044,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ði ˈɛfəɹt tə ɡˈId sˈɛnʃənt bˈiɪŋz ɪn ðɛɹ spˈɪɹɪʧuəl pɹˈæktəs",
+"want": "ði ˈefərt tə ˈɡaɪd ˈsenʃənt ˈbiːɪŋz ɪn ðer ˈspɪrɪtʃuəl ˈpræktəs",
+"heard": "ðiːɛfɚttəɡaɪdsɛnʃəntbiːɪŋzɪnðɜːspɪɹɪtʃuːəlpɹæktɪs"
+},
+"s1030": {
+"per": 0.041,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹˈIt mˈɛdɪtˌAtɪv ɪndˈɛvəɹ ɪz ði ˈɜɹli stˈAʤ ʌv mˌɛdɪtˈAʃən pɹˈæktəs",
+"want": "ˈraɪt ˈmedɪˌteɪtɪv ɪnˈdevər ɪz ði ˈɜːrli ˈsteɪdʒ əv ˌmedɪˈteɪʃən ˈpræktəs",
+"heard": "ɹaɪtmɛdɪteɪɾɪvɛndɛvɚɪzðɪɜːlisteɪdʒʌvmɛdᵻteɪʃənpɹæktɪs"
+},
+"s1031": {
+"per": 0.053,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹɪzˈʌlts hˈæv jˈɛt tə əpˈɪɹ",
+"want": "rɪˈzʌlts hæv jet tə əˈpɪr",
+"heard": "ɹɪzʌltshævjɛttəɐpiː"
+},
+"s1033": {
+"per": 0.073,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tɹˈævᵊləɹz nˈid ɐ klˈɪɹ ænd dˈitAld mˈæp bɪfˈɔɹ ɐ lˈɔŋ ʤˈɜɹni",
+"want": "ˈtrævələrz ˈniːd ə ˈklɪr ənd ˈdiːteɪld ˈmæp bɪfɔːr ə ˈlɔːŋ ˈdʒɜːrni",
+"heard": "tɹævəllɚzniːdɐkliːɹænddiːtɛldmæpbᵻfoːɹɹɐlɔŋdʒɜːni"
+},
+"s1034": {
+"per": 0.093,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈʌst klˈɪɹli ˌʌndəɹstˈænd ði ɪntˈIəɹ pˈæθ ʌv kˌʌltɪvˈAʃən",
+"want": "prækˈtɪʃənərz mʌst ˈklɪrli ˌʌndərˈstænd ði ɪnˈtaɪər ˈpæθ əv ˌkʌltɪˈveɪʃən",
+"heard": "pɹæktɪʃənɚzmʌstklɪliʌndɚstændðɪɛntaɪɚpæθʌvkʌltɪveɪʃən"
+},
+"s1035": {
+"per": 0.091,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz bəkˈʌm mˈɔɹ klˈɪɹli əwˈɛɹ ʌv ði ɪntˈIəɹ bˈɑdi",
+"want": "prækˈtɪʃənərz bəˈkʌm mɔːr ˈklɪrli əˈwer əv ði ɪnˈtaɪər ˈbɑːdi",
+"heard": "pɹæktɪʃənɚzbɪkʌmmɔːɹklɪliɐwɛɹʌvðiɛntaɪɚbɑːdi"
+},
+"s1036": {
+"per": 0.032,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðɛɹ spˈɪɹɪʧuəl pˈæθ ɪz fˈʊl ʌv ʧˈælənʤᵻz",
+"want": "ðer ˈspɪrɪtʃuəl ˈpæθ ɪz ˈfʊl əv ˈtʃæləndʒɪz",
+"heard": "ðɛspɪɹɪtʃuːəlpæθɪzfʊlʌvtʃæləndʒᵻz"
+},
+"s1042": {
+"per": 0.042,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tə sˈɛt ˈWt wɪð kˈɛɹ ænd kˈɑnfədᵊns",
+"want": "tə ˈset aʊt wɪð ˈker ənd ˈkɑːnfədəns",
+"heard": "təsɛɾaʊtwɪðkeɪɹændkɑːnfɪdəns"
+},
+"s1045": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˈɑɡɹɛs ɹɪkwˈIəɹz ˌʌnwˈAvəɹɪŋ pˈAʃəns ænd dˈɪləʤəns",
+"want": "ˈprɑːɡres rɪˈkwaɪərz ʌnˈweɪvərɪŋ ˈpeɪʃəns ənd ˈdɪlədʒəns",
+"heard": "pɹɑːɡɹɛsɹᵻkwaɪzʌnweɪvɚɹɪŋpeɪʃəntsænddɪlɪdʒəns"
+},
+"s1052": {
+"per": 0.085,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɛɹ ɑɹ tˈu kˌɑmpləmˈɛntəɹi pˈæðz tə mˌɛdɪtˈAʃən: sɛsˈAʃən ænd ˈɪnsˌIt",
+"want": "ðer ər ˈtuː ˌkɑːmpləˈmentəri ˈpæðz tə ˌmedɪˈteɪʃən seˈseɪʃən ənd ˈɪnˌsaɪt",
+"heard": "ðɛɹɑːɹtuːkɑːmplɪmɛntɚɹipæðztəmɛdɪteɪʃənsɛseɪʃənændɪnsaɪt"
+},
+"s1056": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə hˈIᵻst tɛknˈik ɪn mˌɛdɪtˈAʃən",
+"want": "ðə ˈhaɪɪst tekˈniːk ɪn ˌmedɪˈteɪʃən",
+"heard": "ðəhaɪɪsttɛkniːkɪnmɛdɪteɪʃən"
+},
+"s1057": {
+"per": 0.031,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈɪnsˌIt ɹɪfˈɜɹz tə kˌɑntəmplˈAʃən ʌv dˈɑktɹən",
+"want": "ˈɪnˌsaɪt rɪˈfɜːrz tə ˌkɑːntəmˈpleɪʃən əv ˈdɑːktrən",
+"heard": "ɪnsaɪtɹᵻfɜːztəkɑːntɪmpleɪʃənʌvdɑːktɹɪn"
+},
+"s1059": {
+"per": 0.083,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz ʃˌʊd sˈɪt ɪn ðə fˈʊl lˈOɾəs pˈɑsʧəɹ",
+"want": "prækˈtɪʃənərz ʃʊd ˈsɪt ɪn ðə ˈfʊl ˈloʊtəs ˈpɑːstʃər",
+"heard": "pɹæktɪʃənɚzʃədsɪtɪnðəfʊlloʊɾɪspɑːstʃɚ"
+},
+"s1062": {
+"per": 0.097,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "æz ˈɔl bˈudəz hˈæv dˈʌn tə ətˈAn ɪnlˈItənmənt",
+"want": "əz ɔːl ˈbuːdəz hæv ˈdʌn tə əˈteɪn ɪnˈlaɪtənmənt",
+"heard": "æzɔːlbuːdᵻzhævdʌntʊɐteɪnɛnlaɪtənmənt"
+},
+"s1063": {
+"per": 0.15,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə pˈɑsʧəɹ ʃˌʊd bi kəɹˈɛkt",
+"want": "ðə ˈpɑːstʃər ʃʊd bi kəˈrekt",
+"heard": "ðəpɑːstʃɚʃədbikɚɹɛkt"
+},
+"s1064": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ðə spˈIn ˈʌpɹˌIt, ðə bˈɑdi ɹɪlˈækst jˈɛt stˈɪl",
+"want": "ðə ˈspaɪn ˈʌpraɪt ðə ˈbɑːdi rɪˈlækst jet ˈstɪl",
+"heard": "ðəspaɪnʌpɹaɪtðəbɑːdiɹᵻlækstjɛtstɪl"
+},
+"s1066": {
+"per": 0.067,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə bˈɑdi ɪz ɪmpˈɜɹmənənt",
+"want": "ðə ˈbɑːdi ɪz ɪmˈpɜːrmənənt",
+"heard": "ðəbɑːdiɪzɪmpɜːmɪnənt"
+},
+"s1069": {
+"per": 0.095,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡˈɪvɪŋ pɹˌæktˈɪʃᵊnəɹz ɐ fˈɜɹm ˈæŋkəɹ əmˈɪdst ði ˈɪnəɹ stˈɔɹm",
+"want": "ˈɡɪvɪŋ prækˈtɪʃənərz ə ˈfɜːrm ˈæŋkər əmɪdst ði ˈɪnər ˈstɔːrm",
+"heard": "ɡɪvɪŋpɹæktɪʃənɚzɐfɜːmæŋkɚɐmɪdsðɪɪnɚstɔːɹm"
+},
+"s1070": {
+"per": 0.047,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə lˈɛɡz fˈɜɹmli kɹˈɔst, ðə hˈændz ʤˈɛntli ɹˈɛstɪŋ ɪn ðə lˈæp",
+"want": "ðə ˈleɡz ˈfɜːrmli ˈkrɔːst ðə ˈhændz ˈdʒentli ˈrestɪŋ ɪn ðə ˈlæp",
+"heard": "ðəlɛɡzfɜːmlikɹɑːstðəhændzdʒɛntliɹɛstɪŋɪnðəlæp"
+},
+"s1073": {
+"per": 0.062,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈɑlmz fˈAsɪŋ ˈʌpwəɹd wɪð wˈʌn ətˈɑp ði ˈʌðəɹ",
+"want": "ˈpɑːlmz ˈfeɪsɪŋ ˈʌpwərd wɪð wʌn ətɑːp ði ʌðər",
+"heard": "pɑːlmzfeɪsɪŋʌpwɚdwɪðwʌnɐtɑːpðɪʌðɚ"
+},
+"s1076": {
+"per": 0.037,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ði ˈɑɹmz slˈItli əwˈA fɹʌm ðə tˈɔɹsO",
+"want": "ði ˈɑːrmz ˈslaɪtli əˈweɪ frəm ðə ˈtɔːrsoʊ",
+"heard": "ðɪɑːɹmzslaɪtliɐweɪfɹʌmðətoːɹsoʊ"
+},
+"s1078": {
+"per": 0.036,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ði ˈIz ʤˈɛntli lˈOəɹd, ðə mˈWθ klˈOzd",
+"want": "ði ˈaɪz ˈdʒentli ˈloʊərd ðə ˈmaʊθ ˈkloʊzd",
+"heard": "ðiːaɪzdʒɛntliloʊɚdðəmaʊθkloʊzd"
+},
+"s1079": {
+"per": 0.036,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə tˈʌŋ lˈItli tˈʌʧɪŋ ði ˈʌpəɹ pˈælət",
+"want": "ðə ˈtʌŋ ˈlaɪtli ˈtʌtʃɪŋ ði ˈʌpər ˈpælət",
+"heard": "ðətʌŋlaɪtlitʌtʃɪŋðɪʌpɚpælət"
+},
+"s1084": {
+"per": 0.033,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs ɪz ðə pɹˈæktəs ʌv bˈɑdi stˌAbələzˈAʃən",
+"want": "ðɪs ɪz ðə ˈpræktəs əv ˈbɑːdi ˌsteɪbələˈzeɪʃən",
+"heard": "ðɪsɪzðəpɹæktɪsʌvbɑːdisteɪbəllɪzeɪʃən"
+},
+"s1086": {
+"per": 0.059,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bI mAntˈAnɪŋ kəɹˈɛkt pˈɑsʧəɹ ænd kˈipɪŋ ðə bˈɑdi ɹɪlˈækst jˈɛt stˈɪl",
+"want": "baɪ meɪnˈteɪnɪŋ kəˈrekt ˈpɑːstʃər ənd ˈkiːpɪŋ ðə ˈbɑːdi rɪˈlækst jet ˈstɪl",
+"heard": "baɪmeɪnteɪnɪŋkɚɹɛktpɑːstʃɚændkiːpɪŋðəbɑːdiɹᵻlækstjɛtstɪl"
+},
+"s1088": {
+"per": 0.036,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əlˈWɪŋ ðə mˈInd tə ɡɹˈO mˈɔɹ mˈIndfᵊl",
+"want": "əˈlaʊɪŋ ðə ˈmaɪnd tə ˈɡroʊ mɔːr ˈmaɪndfəl",
+"heard": "ɐlaʊɪŋðəmaɪndtəɡɹoʊmoːɹmaɪndfəl"
+},
+"s1089": {
+"per": 0.031,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "dˈu nˌɑt tɹˈI tə kəntɹˈOl ðə mˈInd dɪɹˈɛktli",
+"want": "duː nɑːt ˈtraɪ tə kənˈtroʊl ðə ˈmaɪnd dɪˈrektli",
+"heard": "duːnɑːttɹaɪtəkəntɹoʊlðəmaɪnddᵻɹɛkli"
+},
+"s1092": {
+"per": 0.071,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈæstəɹ ðə pɹˈæktəs ʌv bˈɑdi stˌAbələzˈAʃən",
+"want": "prækˈtɪʃənərz ˈmæstər ðə ˈpræktəs əv ˈbɑːdi ˌsteɪbələˈzeɪʃən",
+"heard": "pɹæktɪʃənɚzmæstɚðəpɹæktɪsʌvbɑːdisteɪbəllɪzeɪʃən"
+},
+"s1093": {
+"per": 0.024,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "wi ʃˌʊd ɡɹˈæʤuəli kˈɑntəmplˌAt tə bɹˈAk fˈɔls ətˈæʧmənts",
+"want": "wi ʃʊd ˈɡrædʒuəli ˈkɑːntəmˌpleɪt tə ˈbreɪk ˈfɔːls əˈtætʃmənts",
+"heard": "wiːʃʊdɡɹædʒuːəllikɑːntəmpleɪttəbɹeɪkfɔːlsɐtætʃmənts"
+},
+"s1094": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "ðA ʃˌʊd kˈɑntəmplˌAt ði ˈɑbviəs tɹˈuθ",
+"want": "ðeɪ ʃʊd ˈkɑːntəmˌpleɪt ði ˈɑːbviəs ˈtruːθ",
+"heard": "ðeɪʃʊdkɑːntəmpleɪtðiːɑːbviːəstɹuːθ"
+},
+"s1096": {
+"per": 0.037,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "ɪt wˈɪl ˈAʤ, fˈɔl ˈɪl, ænd ɪvˈɛnʧuəli dˈI",
+"want": "ɪt wɪl ˈeɪdʒ ˈfɔːl ˈɪl ənd ɪˈventʃuəli ˈdaɪ",
+"heard": "ɪtwɪleɪdʒfɑːlɪlændɪvɛntʃuːəlidaɪ"
+},
+"s1100": {
+"per": 0.045,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈæftəɹ dˈɛθ, ɪt wˈɪl slˈOli dɪkˈA",
+"want": "æftər ˈdeθ ɪt wɪl ˈsloʊli dɪˈkeɪ",
+"heard": "æftɚdɛθɪtwɪlsloʊlidᵻkeɪ"
+},
+"s1102": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈivən ðə bˈOnz wˈɪl tˈɜɹn tə dˈʌst",
+"want": "iːvən ðə ˈboʊnz wɪl ˈtɜːrn tə ˈdʌst",
+"heard": "iːvənðəboʊnzwɪltɜːntədʌst"
+},
+"s1104": {
+"per": 0.074,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "ðə mˈInd ɡɹˈOz mˈɔɹ tɹˈæŋkwəl ænd əlˈɜɹt",
+"want": "ðə ˈmaɪnd ˈɡroʊz mɔːr ˈtræŋkwəl ənd əˈlɜːrt",
+"heard": "ðəmaɪndɡɹoʊzmɔːɹtɹæŋkwəllændɐlɜːt"
+},
+"s1106": {
+"per": 0.022,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "bI əbzˈɜɹvɪŋ ðə bɹˈɛθ ɪn ðˈɪs wˈA, ðə mˈInd bəkˈʌmz mˈɔɹ tɹˈæŋkwəl",
+"want": "baɪ əbˈzɜːrvɪŋ ðə ˈbreθ ɪn ðɪs ˈweɪ ðə ˈmaɪnd bəˈkʌmz mɔːr ˈtræŋkwəl",
+"heard": "baɪʌbzɜːvɪŋðəbɹɛθɪnðɪsweɪðəmaɪndbɪkʌmzmɔːɹtɹæŋkwəll"
+},
+"s1108": {
+"per": 0.038,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wˈɑndəɹɪŋ θˈɔts bɪɡˈɪn tə səbsˈId",
+"want": "ˈwɑːndərɪŋ ˈθɔːts bɪˈɡɪn tə səbˈsaɪd",
+"heard": "wɑːndɚɹɪŋθɑːtsbɪɡɪntəsəbsaɪd"
+},
+"s1110": {
+"per": 0.03,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz ɹɪmˈAn əwˈɛɹ ʌv əɹˈIzɪŋ θˈɔts",
+"want": "prækˈtɪʃənərz rɪˈmeɪn əˈwer əv əˈraɪzɪŋ ˈθɔːts",
+"heard": "pɹæktɪʃənɚzɹᵻmeɪnɐweɪɹʌvɐɹaɪzɪŋθɑːts"
+},
+"s1112": {
+"per": 0.091,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ðə bɹˈɛθ kənˈɛkts bˈɑdi ænd mˈInd, nˈAm ænd fˈɔɹm",
+"want": "ðə ˈbreθ kəˈnekts ˈbɑːdi ənd ˈmaɪnd ˈneɪm ənd ˈfɔːrm",
+"heard": "ðəbɹɛθkənɛktsbɑːdiændmaɪndneɪmændfɔːɹm"
+},
+"s1115": {
+"per": 0.136,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "huˈɛvəɹ kən ɡˈʌvəɹn ðə bɹˈɛθ ɡˈAnz mˈæstəɹi ˈOvəɹ ði ˈɪnəɹ sˈOl",
+"want": "huːevər kən ˈɡʌvərn ðə ˈbreθ ˈɡeɪnz ˈmæstəri oʊvər ði ˈɪnər ˈsoʊl",
+"heard": "huːɛvɚkænɡʌvɚnðəbɹɛθɡeɪnzmæstɚɹioʊvɚðɪɪnɚsoʊl"
+},
+"s1120": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bɹˈið ɪn, ænd nˈO ðæt ju ɑɹ bɹˈiðɪŋ ɪn",
+"want": "ˈbriːð ɪn ənd ˈnoʊ ðæt juː ər ˈbriːðɪŋ ɪn",
+"heard": "bɹiːðɪnændnoʊðætjuːɑːɹbɹiːðɪŋɪn"
+},
+"s1121": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "bɹˈið ˈWt, ænd nˈO ðæt ju ɑɹ bɹˈiðɪŋ ˈWt",
+"want": "ˈbriːð aʊt ənd ˈnoʊ ðæt juː ər ˈbriːðɪŋ aʊt",
+"heard": "bɹiːðaʊtændnoʊðɛtjuːɑːɹbɹiːðɪŋaʊt"
+},
+"s1122": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈɛt ðˈɪs nˈOɪŋ bi ʤˈɛntəl, wɪðˈWt fˈɔɹsɪŋ ɔɹ kəntɹˈOlɪŋ ðə bɹˈɛθ",
+"want": "ˈlet ðɪs ˈnoʊɪŋ bi ˈdʒentəl wɪðaʊt ˈfɔːrsɪŋ ɔːr kənˈtroʊlɪŋ ðə ˈbreθ",
+"heard": "lɛtðɪsnoʊɪŋbiːdʒɛntəlwɪðaʊtfɔːɹsɪŋɔːɹkəntɹoʊlɪŋðəbɹɛθ"
+},
+"s1124": {
+"per": 0.034,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɪt ɡɹˈæʤuəli sˈɛɾᵊlz ˈɪntu dˈip stˈɪlnəs",
+"want": "ɪt ˈɡrædʒuəli ˈsetəlz ɪntə ˈdiːp ˈstɪlnəs",
+"heard": "ɪtɡɹædʒwʊlisɛɾəlzɪntədiːpstɪlnəs"
+},
+"s1125": {
+"per": 0.139,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈɔŋɡəɹ, stɹˈɔŋɡəɹ, ɔɹ dˈipəɹ ðən ɪt nˈæʧəɹəli ɪz",
+"want": "ˈlɔːŋɡər ˈstrɔːŋɡər ɔːr ˈdiːpər ðæn ɪt ˈnætʃərəli ɪz",
+"heard": "lɑːŋɡɚstɹɑːŋɡɚɔːɹdiːpɚðɛnɪtnætʃɹəliɪz"
+},
+"s1126": {
+"per": 0.06,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðA wˈɪl dɪskˈʌvəɹ ðæt ðə sˈɔɹs ʌv wˈɑndəɹɪŋ θˈɔts lˈIz nˌɑt ɪn ðə hˈɛd",
+"want": "ðeɪ wɪl dɪˈskʌvər ðæt ðə ˈsɔːrs əv ˈwɑːndərɪŋ ˈθɔːts ˈlaɪz nɑːt ɪn ðə ˈhed",
+"heard": "ðeɪwɪldɪskʌvɚðætðəsoːɹsʌvwɑːndɚɹɪŋθɑːtslaɪznɑːɾɪnðəhɛd"
+},
+"s1128": {
+"per": 0.074,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "nˌɑt ɪn ðə hˈɛd bˌʌt ɪn ðə lˈOəɹ ˈæbdəmən",
+"want": "nɑːt ɪn ðə ˈhed bʌt ɪn ðə ˈloʊər ˈæbdəmən",
+"heard": "nɑːɾɪnðəhɛdbʌɾɪnðəloʊɚɹæbdəmən"
+},
+"s1129": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈOkəsɪŋ ətˈɛnʃən ˌɔn ðə hˈɛd kˈænɑt stˈɑp ðə θˈɔts",
+"want": "ˈfoʊkəsɪŋ əˈtenʃən ɑːn ðə ˈhed kænɑːt ˈstɑːp ðə ˈθɔːts",
+"heard": "foʊkɪsɪŋɐtɛnʃənɔnðəhɛdkænɑːtstɑːpðəθɑːts"
+},
+"s1130": {
+"per": 0.054,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˌɔn ðə kˈɑntɹɛɹi, ɪt mˌAks ðə mˈInd tˈɛns ænd tˈIəɹd",
+"want": "ɑːn ðə ˈkɑːntreri ɪt ˈmeɪks ðə ˈmaɪnd ˈtens ənd ˈtaɪərd",
+"heard": "ɔnðəkɑːntɹɛɹiɪtmeɪksðəmaɪndtɛnsændtaɪɚd"
+},
+"s1136": {
+"per": 0.058,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fɔɹ ˈɪnstᵊns, pɹˌæktˈɪʃᵊnəɹz ɹɪflˈɛkt: ðˈɪs wˈɜɹld ɪz ɪmpˈɜɹmənənt, lˈIk ɐ dɹˈim",
+"want": "fər ˈɪnstəns prækˈtɪʃənərz rɪˈflekt ðɪs ˈwɜːrld ɪz ɪmˈpɜːrmənənt laɪk ə ˈdriːm",
+"heard": "fɜːɹɪnstənspɹæktɪʃənɚzɹᵻflɛktðɪswɜːldɪzɪmpɜːmɪnəntlaɪkɐdɹiːm"
+},
+"s1139": {
+"per": 0.062,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "lˈIk ɐ dɹˈim, fˈʊl ʌv kˈɑnflˌɪkts ænd sˈʌfəɹɪŋ",
+"want": "laɪk ə ˈdriːm ˈfʊl əv ˈkɑːnˌflɪkts ənd ˈsʌfərɪŋ",
+"heard": "laɪkɐdɹiːmfʊlʌvkɑːnflɪktsændsʌfɚɹɪŋ"
+},
+"s1141": {
+"per": 0.049,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɡɹˈid, ˈæŋɡəɹ, ʤˈɛləsi, ˈæɹəɡəns, ænd ˌɪɹəspˌɑnsəbˈɪləti ɑɹ ˌʌnhˈOlsəm stˈAts ʌv mˈInd",
+"want": "ˈɡriːd ˈæŋɡər ˈdʒeləsi ˈærəɡəns ənd ˌɪrəˌspɑːnsəˈbɪləti ər ˌʌnˈhoʊlsəm ˈsteɪts əv ˈmaɪnd",
+"heard": "ɡɹiːdæŋɡɚdʒɛləsiæɹɪɡənsændɪɹɪspɑːnsəbɪlᵻɾiɑːɹɹʌnhoʊlsəmsteɪtsʌvmaɪnd"
+},
+"s1145": {
+"per": 0.016,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə mˈInd ɪz bˈɜɹnɪŋ wɪð pɹˈId, sˈɛlfɪʃnəs, ɡɹˈid, ˈæŋɡəɹ, ʤˈɛləsi, ɔɹ ˌɪɹəspˌɑnsəbˈɪləti",
+"want": "ðə ˈmaɪnd ɪz ˈbɜːrnɪŋ wɪð ˈpraɪd ˈselfɪʃnəs ˈɡriːd ˈæŋɡər ˈdʒeləsi ɔːr ˌɪrəˌspɑːnsəˈbɪləti",
+"heard": "ðəmaɪndɪzbɜːnɪŋwɪðpɹaɪdsɛlfɪʃnəsɡɹiːdæŋɡɚdʒɛləsiɔːɹɹɪɹɪspɑːnsəbɪlɪɾi"
+},
+"s1146": {
+"per": 0.026,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈɜɹnəstli ɹɪpˈɛnt fɔɹ ˌʌnhˈOlsəm kˈɑɹmə fɹʌm ðə pˈæst",
+"want": "ˈɜːrnəstli rɪˈpent fər ˌʌnˈhoʊlsəm ˈkɑːrmə frəm ðə ˈpæst",
+"heard": "ɜːnɪstliɹᵻpɛntfɜːɹʌnhoʊlsəmkɑːɹməfɹʌmðəpæst"
+},
+"s1147": {
+"per": 0.051,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs pˈisfᵊl stˈAt ɪz stˈɪl bˈWnd bI ˈɪɡnəɹəns ænd sˈɪnz",
+"want": "ðɪs ˈpiːsfəl ˈsteɪt ɪz stɪl ˈbaʊnd baɪ ˈɪɡnərəns ənd ˈsɪnz",
+"heard": "ðɪspiːsfəlsteɪtɪzstɪlbaʊndbaɪɪɡnɚɹənsændsɪnz"
+},
+"s1148": {
+"per": 0.061,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tɹˈæp bˈiɪŋz ɪn ˈɛndləs sˈʌfəɹɪŋ ænd dˈɑɹknəs",
+"want": "ˈtræp ˈbiːɪŋz ɪn ˈendləs ˈsʌfərɪŋ ənd ˈdɑːrknəs",
+"heard": "tɹæpbiːɪŋzɪnɛndləssʌfɚɹɪŋænddɑːɹknəs"
+},
+"s1152": {
+"per": 0.026,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "sˈɪmpli bˈiɪŋ əwˈɛɹ ðæt ðə mˈInd ɪz bˈɜɹnɪŋ wɪð pɹˈId",
+"want": "ˈsɪmpli biːɪŋ əˈwer ðæt ðə ˈmaɪnd ɪz ˈbɜːrnɪŋ wɪð ˈpraɪd",
+"heard": "sɪmplibiːɪŋɐwɛðætðəmaɪndɪzbɜːnɪŋwɪðpɹaɪd"
+},
+"s1154": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "sˈʌʧ ɹɪflˈɛkʃənz pɹivˈɛnt pɹˈId fɹʌm əɹˈIzɪŋ",
+"want": "sʌtʃ rɪˈflekʃənz priˈvent ˈpraɪd frəm əˈraɪzɪŋ",
+"heard": "sʌtʃɹᵻflɛkʃənzpɹᵻvɛntpɹaɪdfɹʌmɐɹaɪzɪŋ"
+},
+"s1156": {
+"per": 0.045,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈOvəɹ tˈIm, kˈɔz ðˌɛm tə fˈAd əwˈA",
+"want": "oʊvər ˈtaɪm ˈkɔːz ðəm tə ˈfeɪd əˈweɪ",
+"heard": "oʊvɚtaɪmkɑːzðəmtəfeɪdɐweɪ"
+},
+"s1158": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "æz əwˈɛɹnəs stɹˈɛŋθᵊnz, pɹˌæktˈɪʃᵊnəɹz skˈɪlfᵊli ɡˈId ðə bɹˈɛθ",
+"want": "əz əˈwernəs ˈstreŋθənz prækˈtɪʃənərz ˈskɪlfəli ˈɡaɪd ðə ˈbreθ",
+"heard": "æzɐwɛnəsstɹɛŋkθənzpɹæktɪʃənɚzskɪlfəlliɡaɪdðəbɹɛθ"
+},
+"s1162": {
+"per": 0.04,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "nˈO lˈɔŋɡəɹ əbˈʌndᵊnt, hˈɛvi, ɔɹ ɹˈæpɪd",
+"want": "noʊ ˈlɔːŋɡər əˈbʌndənt ˈhevi ɔːr ˈræpɪd",
+"heard": "noʊlɑːŋɡɚɹɐbʌndənthɛviɔːɹɹæpɪd"
+},
+"s1164": {
+"per": 0.16,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "æz ɪt bəkˈʌmz sˈɑftəɹ ænd mˈɔɹ sˈʌɾᵊl",
+"want": "əz ɪt bəˈkʌmz ˈsɑːftər ənd mɔːr ˈsʌtəl",
+"heard": "æzɪtbɪkʌmzsɑːftɚændmoːɹsʌɾəl"
+},
+"s1165": {
+"per": 0.083,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "bˈOθ ðə bˈɑdi ænd mˈInd nˈæʧəɹəli ɡɹˈO stˈɪl ænd kˈɑm",
+"want": "boʊθ ðə ˈbɑːdi ənd ˈmaɪnd ˈnætʃərəli ˈɡroʊ ˈstɪl ənd ˈkɑːm",
+"heard": "boʊθðəbɑːdiændmaɪndnætʃɹəliɡɹoʊstɪlændkɑːm"
+},
+"s1166": {
+"per": 0.043,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɛɹ kˈʌmz ɐ mˈOmᵊnt wˌɛn ðA sˈʌdᵊnli fˈInd ðə ɹˈIt vˈɑljˌum ʌv bɹˈɛθ",
+"want": "ðer ˈkʌmz ə ˈmoʊmənt wen ðeɪ ˈsʌdənli ˈfaɪnd ðə ˈraɪt ˈvɑːlˌjuːm əv ˈbreθ",
+"heard": "ðɛkʌmzɐmoʊməntwɛnðeɪsʌdənlifaɪndðəɹaɪtvɑːljuːmʌvbɹɛθ"
+},
+"s1169": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə bɹˈɛθ sˈimz tə stˈɪk tə ðə mˈInd",
+"want": "ðə ˈbreθ ˈsiːmz tə ˈstɪk tə ðə ˈmaɪnd",
+"heard": "ðəbɹɛθsiːmztəstɪktəðəmaɪnd"
+},
+"s1171": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə bɹˈɛθ ænd mˈInd ɑɹ bˈWnd təɡˈɛðəɹ",
+"want": "ðə ˈbreθ ənd ˈmaɪnd ər ˈbaʊnd təˈɡeðər",
+"heard": "ðəbɹɛθændmaɪndɑːɹbaʊndtəɡɛðɚ"
+},
+"s1172": {
+"per": 0.086,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "bI pəɹsˈɪstᵊntli ˈæŋkəɹɪŋ ðə mˈInd æt kˈɑndə",
+"want": "baɪ pərˈsɪstəntli ˈæŋkərɪŋ ðə ˈmaɪnd ət ˈkɑːndə",
+"heard": "baɪpɚsɪstəntliæŋkɚɹɪŋðəmaɪndætkɑːndə"
+},
+"s1174": {
+"per": 0.07,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "sˈʌmwˌʌn hˈOldɪŋ ˈɑntˌu ɐ sˈɑlɪd pˈɪləɹ əmˈɪdst ɐ wˈɪndstˌɔɹm",
+"want": "sʌmwʌn ˈhoʊldɪŋ ɑːntə ə ˈsɑːlɪd ˈpɪlər əmɪdst ə ˈwɪndˌstɔːrm",
+"heard": "sʌmwʌnhoʊldɪŋɑːntuːɐsɑːlɪdpɪlɚɐmɪdstɐwɪndstoːɹm"
+},
+"s1178": {
+"per": 0.048,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹɪmˈAnɪŋ stˈɛdi ænd ˌʌnswˈɛpt",
+"want": "rɪˈmeɪnɪŋ ˈstedi ənd ˌʌnˈswept",
+"heard": "ɹᵻmeɪnɪŋstɛdiændʌnswɛpt"
+},
+"s1181": {
+"per": 0.062,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ðˈɛɹ ɪz ɐ pˈYnt ˌɔn ðə bˈɑdi ðæt ði ˈAnʧənt skɹˈɪpʧəɹz kˈɔl kˈɑndə",
+"want": "ðer ɪz ə ˈpɔɪnt ɑːn ðə ˈbɑːdi ðæt ði ˈeɪntʃənt ˈskrɪptʃərz ˈkɔːl ˈkɑːndə",
+"heard": "ðɛɹɪzɐpoɪntɔnðəbɑːdiðætðɪeɪntʃəntskɹɪptʃɚzkɔːlkɑːndə"
+},
+"s1184": {
+"per": 0.059,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "lˈOkˌAɾᵻd əbˈWt sˈɪks sˈɛntəmˌiɾəɹz bɪlˈO ðə nˈAvᵊl, ˌɔn ðə skˈɪnz sˈɜɹfəs",
+"want": "ˈloʊˌkeɪtɪd əbaʊt ˈsɪks ˈsentəˌmiːtərz bɪloʊ ðə ˈneɪvəl ɑːn ðə ˈskɪnz ˈsɜːrfəs",
+"heard": "loʊkeɪɾᵻdɐbaʊtsɪksɛntəmiːɾɚzbᵻloʊðəneɪvəlɔnðəskɪnzsɜːfɪs"
+},
+"s1188": {
+"per": 0.042,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs pˈYnt ɪz ɪnvˈɪzəbᵊl ænd kˈæɹiz nˈO spəsˈɪfɪk fˈɪzɪkəl sɛnsˈAʃən",
+"want": "ðɪs ˈpɔɪnt ɪz ɪnˈvɪzəbəl ənd ˈkæriz noʊ spəˈsɪfɪk ˈfɪzɪkəl senˈseɪʃən",
+"heard": "ðɪspoɪntɪzɪnvɪzəbəlændkæɹiznoʊspəsɪfɪkfɪzɪkəlsɛnseɪʃən"
+},
+"s1192": {
+"per": 0.031,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪts lOkˈAʃən kən bi dɪsˈɜɹnd ˈOnli θɹˈu wˈɪzdəm",
+"want": "ɪts loʊˈkeɪʃən kən bi dɪˈsɜːrnd oʊnli θruː ˈwɪzdəm",
+"heard": "ɪtsloʊkeɪʃənkænbiːdɪsɜːndoʊnliθɹuːwɪzdəm"
+},
+"s1196": {
+"per": 0.059,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "wˈɑndəɹɪŋ θˈɔts ɡɹˈæʤuəli ɡˈæðəɹ ɪn wˈʌn plˈAs",
+"want": "ˈwɑːndərɪŋ ˈθɔːts ˈɡrædʒuəli ˈɡæðər ɪn wʌn ˈpleɪs",
+"heard": "wɑːndɚɹɪŋθɑːtsɡɹædʒuːəliɡæðɚɹɪnwʌnpleɪs"
+},
+"s1197": {
+"per": 0.073,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪt ɪz lˈIk ɡˈæðəɹɪŋ skˈæɾəɹd dəbɹˈi ˈɪntu ɐ sˈɪŋɡᵊl pˈIl",
+"want": "ɪt ɪz laɪk ˈɡæðərɪŋ ˈskætərd dəˈbriː ɪntə ə ˈsɪŋɡəl ˈpaɪl",
+"heard": "ɪɾɪzlaɪkɡæðɚɹɪŋskæɾɚddᵻbɹiːɪntuːɐsɪŋɡəlpaɪl"
+},
+"s1201": {
+"per": 0.056,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tˈɛðəɹɪŋ ɐ bˈOt, wˈʌns swˈɛpt əwˈA bI wˈɪnd ænd wˈAvz",
+"want": "ˈteðərɪŋ ə ˈboʊt wʌns ˈswept əˈweɪ baɪ ˈwɪnd ənd ˈweɪvz",
+"heard": "tɛðɚɹɪŋɐboʊtwʌnsswɛptəweɪbaɪwɪndædweɪvz"
+},
+"s1205": {
+"per": 0.158,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈɜɹmli tə ɐ pˈOst ˌɔn ðə ʃˈɔɹ",
+"want": "ˈfɜːrmli tə ə ˈpoʊst ɑːn ðə ˈʃɔːr",
+"heard": "fɜːmlituːɐpoʊstɔnðəʃoʊ"
+},
+"s1208": {
+"per": 0.043,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "æt fˈɜɹst ɪt mˈA stˈɪl bi ɹˈɛstləs",
+"want": "ət ˈfɜːrst ɪt meɪ stɪl bi ˈrestləs",
+"heard": "ætfɜːstɪtmeɪstɪlbiːɹɛstləs"
+},
+"s1213": {
+"per": 0.087,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "hi ˈɔlsO ˈæŋkəɹd hˌɪz mˈInd æt kˈɑndə ænd ˈɛntəɹd ðə fˈɜɹst ʤˈɑnə",
+"want": "hiː ɔːlsoʊ ˈæŋkərd hɪz ˈmaɪnd ət ˈkɑːndə ənd ˈentərd ðə ˈfɜːrst ˈdʒɑːnə",
+"heard": "hiːɔːlsoʊæŋkɚdhɪzmaɪndætkɑːndəændɛntɚdðəfɜːstdʒɑːnə"
+},
+"s1216": {
+"per": 0.027,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz fˈInd ðə pɹisˈIs vˈɑljˌum ʌv bɹˈɛθ",
+"want": "prækˈtɪʃənərz ˈfaɪnd ðə priˈsaɪs ˈvɑːlˌjuːm əv ˈbreθ",
+"heard": "pɹæktɪʃənɚzfaɪndðəpɹiːsaɪsvɑːljuːmʌvbɹɛθ"
+},
+"s1218": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈuɪŋ sˌO mˈA lˈid tə tˈɛnʃən ɔɹ ˈivən ˈɪlnəs",
+"want": "ˈduːɪŋ soʊ meɪ ˈliːd tə ˈtenʃən ɔːr iːvən ˈɪlnəs",
+"heard": "duːɪŋsoʊmeɪliːdtətɛnʃənɔːɹɹiːvənɪlnəs"
+},
+"s1221": {
+"per": 0.083,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "æz ðə mˈInd ɡɹˈOz stˈɪl ænd ʤˈYfəl fˈilɪŋz əɹˈIz",
+"want": "əz ðə ˈmaɪnd ˈɡroʊz ˈstɪl ənd ˈdʒɔɪfəl ˈfiːlɪŋz əˈraɪz",
+"heard": "æzðəmaɪndɡɹoʊzstɪlænddʒoɪfəlfiːlɪŋzɐɹaɪz"
+},
+"s1223": {
+"per": 0.057,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈA fˈɔl ˈɪntu sˌɛlfpɹˈAz ænd pɹˈId",
+"want": "prækˈtɪʃənərz meɪ ˈfɔːl ɪntə ˌselfˈpreɪz ənd ˈpraɪd",
+"heard": "pɹæktɪʃənɚzmeɪfɑːlɪntəsɛlfpɹeɪzændpɹaɪd"
+},
+"s1224": {
+"per": 0.107,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs sˈɛlf ɪz ɐ mˈæs ʌv ˈɪɡnəɹəns ænd sˈɪnz",
+"want": "ðɪs ˈself ɪz ə ˈmæs əv ˈɪɡnərəns ənd ˈsɪnz",
+"heard": "ðɪssɛlfɪzɐmæsʌvɪɡnɚɹəntsændsɪnz"
+},
+"s1225": {
+"per": 0.03,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs kˈInd ʌv pɹˈId ɪz sˈʌɾᵊl bˌʌt dˈAnʤəɹəs",
+"want": "ðɪs ˈkaɪnd əv ˈpraɪd ɪz ˈsʌtəl bʌt ˈdeɪndʒərəs",
+"heard": "ðɪskaɪndʌvpɹaɪdɪzsʌɾəlbʌtdeɪndʒɚɹəs"
+},
+"s1226": {
+"per": 0.064,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dwˈɛlɪŋ ɪn əwˈɛɹnəs ʌv ði ɪntˈIəɹ bˈɑdi ɪz ɐ tɛknˈik ʌv sɛsˈAʃən",
+"want": "ˈdwelɪŋ ɪn əˈwernəs əv ði ɪnˈtaɪər ˈbɑːdi ɪz ə tekˈniːk əv seˈseɪʃən",
+"heard": "dwɛlɪŋɪnɐwɛnəsʌvðɪɛntaɪɚbɑːdiɪzɐtɛkniːkʌvsɛseɪʃən"
+},
+"s1227": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪt mˈʌst bi pˈɛɹd wɪð ˈɪnsˌIt",
+"want": "ɪt mʌst bi ˈperd wɪð ˈɪnˌsaɪt",
+"heard": "ɪtmʌstbiːpɛɹdwɪðɪnsaɪt"
+},
+"s1228": {
+"per": 0.024,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðA mˈʌst ɪmˈidiətli ɹɪflˈɛkt ˌɔn ði ɪmpˈɜɹmənəns ʌv ðə bˈɑdi",
+"want": "ðeɪ mʌst ɪˈmiːdiətli rɪˈflekt ɑːn ði ɪmˈpɜːrmənəns əv ðə ˈbɑːdi",
+"heard": "ðeɪmʌstɪmiːdiətliɹᵻflɛktɔnðɪɪmpɜːmɪnənsʌvðəbɑːdi"
+},
+"s1230": {
+"per": 0.018,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə pɹˈæktəs ʌv sɛsˈAʃən əlˈOn kˈænɑt ˌʌpɹˈut dˌipsˈiɾᵻd ˈɪɡnəɹəns ɔɹ ˈiɡOklˌɪŋɪŋ",
+"want": "ðə ˈpræktəs əv seˈseɪʃən əˈloʊn kænɑːt ʌpˈruːt ˌdiːpˈsiːtɪd ˈɪɡnərəns ɔːr ˈiːɡoʊˌklɪŋɪŋ",
+"heard": "ðəpɹæktɪsʌvsɛseɪʃənɐloʊnkænɑːtʌpɹuːtdiːpsiːɾᵻdɪɡnɚɹənsɔːɹɹiːɡoʊklɪŋɪŋ"
+},
+"s1234": {
+"per": 0.094,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz ətˈAn ˈæbsəlˌut ɪnlˈItənmənt",
+"want": "prækˈtɪʃənərz əˈteɪn ˈæbsəˌluːt ɪnˈlaɪtənmənt",
+"heard": "pɹæktɪʃənɚzɐteɪnæbsəluːɾɛnlaɪtənmənt"
+},
+"s1235": {
+"per": 0.024,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wi mˈʌst bi bɹˈAv tə fˈAs ðə tɹˈuðz ʌv ˈAʤɪŋ, sˈɪknəs, ænd dˈɛθ",
+"want": "wi mʌst bi ˈbreɪv tə ˈfeɪs ðə ˈtruːðz əv ˈeɪdʒɪŋ ˈsɪknəs ənd ˈdeθ",
+"heard": "wiːmʌstbiːbɹeɪvtəfeɪsðətɹuːðzʌveɪdʒɪŋsɪknəsænddɛθ"
+},
+"s1237": {
+"per": 0.032,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "wi kən lˈɛt ɡˌO ʌv tɹˈɪviəl wˈɜɹldli dɪzˈIəɹz",
+"want": "wi kən ˈlet ˈɡoʊ əv ˈtrɪviəl ˈwɜːrldli dɪˈzaɪərz",
+"heard": "wiːkənlɛtɡoʊʌvtɹɪviəlwɜːldlidɪzaɪɚz"
+},
+"s1241": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wi ɑɹ stˈɪl əlˈIv ænd hˈɛlθi",
+"want": "wi ər stɪl əˈlaɪv ənd ˈhelθi",
+"heard": "wiːɑːɹstɪlɐlaɪvændhɛlθi"
+},
+"s1243": {
+"per": 0.105,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wi mˈʌst tɹˈɛʒəɹ ˌWəɹ tˈIm",
+"want": "wi mʌst ˈtreʒər aʊr ˈtaɪm",
+"heard": "wiːmʌsttɹɛʒɚɹɑːɹtaɪm"
+},
+"s1244": {
+"per": 0.026,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈuɪŋ ɡˈʊd dˈidz ænd pɹˈæktəsɪŋ ðə dˈɑɹmə dˈɪləʤəntli",
+"want": "ˈduːɪŋ ˈɡʊd ˈdiːdz ənd ˈpræktəsɪŋ ðə ˈdɑːrmə ˈdɪlədʒəntli",
+"heard": "duːɪŋɡʊddiːdzændpɹæktɪsɪŋðədɑːɹmədɪlɪdʒəntli"
+},
+"s1246": {
+"per": 0.024,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈu nˌɑt wˈAst ðˈɪs pɹˈɛʃəs hjˈumən lˈIf ˌɔn mˈinɪŋləs θˈɪŋz",
+"want": "duː nɑːt ˈweɪst ðɪs ˈpreʃəs ˈhjuːmən ˈlaɪf ɑːn ˈmiːnɪŋləs ˈθɪŋz",
+"heard": "duːnɑːtweɪstðɪspɹɛʃəshuːmənlaɪfɔnmiːnɪŋləsθɪŋz"
+},
+"s1251": {
+"per": 0.043,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə bˈɑdi ɪz ˌʌnklˈin bI nˈAʧəɹ",
+"want": "ðə ˈbɑːdi ɪz ˌʌnˈkliːn baɪ ˈneɪtʃər",
+"heard": "ðəbɑːdiɪzʌnkliːnbaɪneɪtʃɚ"
+},
+"s1253": {
+"per": 0.073,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə bˈɑdi ʃˌʊd bi ɹɪɡˈɑɹdɪd sˈɪmpli æz ɐ tˈul fɔɹ dˈuɪŋ ɡˈʊd",
+"want": "ðə ˈbɑːdi ʃʊd bi rɪˈɡɑːrdɪd sɪmpli əz ə ˈtuːl fər ˈduːɪŋ ˈɡʊd",
+"heard": "ðəbɑːdiʃədbiːɹᵻɡɑːɹdᵻdsɪmpliæzɐtuːlfɜːduːɪŋɡʊd"
+},
+"s1255": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "nˌɑt æz ɐn ˈɑbʤɪkt fɔɹ pəɹsˈuɪŋ sˈɛlfɪʃ plˈɛʒəɹ",
+"want": "nɑːt əz ən ˈɑːbdʒɪkt fər pərˈsuːɪŋ ˈselfɪʃ ˈpleʒər",
+"heard": "nɑːtæzənɑːbdʒɛktfɜːpɚsuːɪŋsɛlfɪʃplɛʒɚ"
+},
+"s1259": {
+"per": 0.021,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs bˈɑdi ɪz ˈɔlsO ðə ɹɪzˈʌlt ʌv kˈɑɹmə θɹˈu kˈWntləs lˈIftˌImz",
+"want": "ðɪs ˈbɑːdi ɪz ɔːlsoʊ ðə rɪˈzʌlt əv ˈkɑːrmə θruː ˈkaʊntləs ˈlaɪfˌtaɪmz",
+"heard": "ðɪsbɑːdiɪzɔːlsoʊðəɹɪzʌltʌvkɑːɹməθɹuːkaʊntləslaɪftaɪmz"
+},
+"s1262": {
+"per": 0.023,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɐ mˈæs ʌv sˈɪnz əkjˈumjəlˌAɾᵻd fɹʌm kˈWntləs pˈæst lˈIvz",
+"want": "ə ˈmæs əv ˈsɪnz əˈkjuːmjəˌleɪtɪd frəm ˈkaʊntləs ˈpæst ˈlaɪvz",
+"heard": "ɐmæsʌvsɪnzɐkjuːmjuːleɪɾᵻdfɹʌmkaʊntləspæstlaɪvz"
+},
+"s1266": {
+"per": 0.056,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "ðˈɪs bˈɑdi kˈæɹiz ɐ pˈWəɹfᵊl ɪnstˈɪŋkʧuəl fˈɛɾəɹ",
+"want": "ðɪs ˈbɑːdi ˈkæriz ə ˈpaʊərfəl ɪnˈstɪŋktʃuəl ˈfetər",
+"heard": "ðɪsbɑːdikæɹizɐpaʊɚfəlɪnstɪŋktʃuːəlfɛɾɚ"
+},
+"s1269": {
+"per": 0.074,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə kɹˈAvɪŋ fɔɹ lˈIf ænd ðə fˈɪɹ ʌv dˈɛθ",
+"want": "ðə ˈkreɪvɪŋ fər ˈlaɪf ənd ðə ˈfɪr əv ˈdeθ",
+"heard": "ðəkɹeɪvɪŋfɚlaɪfændðəfiːɹʌvdɛθ"
+},
+"s1271": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪn tɹˈuθ, ðˈɪs bˈɑdi ɪz ɐ bˈɜɹdᵊn",
+"want": "ɪn ˈtruːθ ðɪs ˈbɑːdi ɪz ə ˈbɜːrdən",
+"heard": "ɪntɹuːθðɪsbɑːdiɪzɐbɜːdən"
+},
+"s1274": {
+"per": 0.119,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wɪð ðə θɹˈi nˈɑləʤᵻz ænd ðə sˈɪks sˌupəɹnˈæʧəɹəl pˈWəɹz",
+"want": "wɪð ðə ˈθriː ˈnɑːlədʒɪz ənd ðə ˈsɪks ˌsuːpərˈnætʃərəl ˈpaʊərz",
+"heard": "wɪððəθɹiːnɑːlɪdʒᵻzændðəsɪksuːpɚnætʃɹəlpaʊɚz"
+},
+"s1277": {
+"per": 0.021,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈʌst ɪnɡɹˈAv ðˈɪs ˈʌltəmət tɹˈuθ ˈɪntu ðɛɹ hˈɑɹts",
+"want": "prækˈtɪʃənərz mʌst ɪnˈɡreɪv ðɪs ˈʌltəmət ˈtruːθ ɪntə ðer ˈhɑːrts",
+"heard": "pɹæktɪʃənɚzmʌstɪnɡɹeɪvðɪsʌltɪməttɹuːθɪntəðɛɹhɑːɹts"
+},
+"s1279": {
+"per": 0.107,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˌʌntˈɪl ðə dˈA ʌv fˈʊl lˌɪbəɹˈAʃən ɪz ɹˈiʧt",
+"want": "əntɪl ðə ˈdeɪ əv ˈfʊl ˌlɪbəˈreɪʃən ɪz ˈriːtʃt",
+"heard": "ʌntɪlðədeɪʌvfʊlɪbɚɹeɪʃənɪzɹiːtʃt"
+},
+"s1282": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹətˈɛkt ðə vˈɜɹʧu ʌv hjumˈɪləɾi",
+"want": "prəˈtekt ðə ˈvɜːrtʃuː əv hjuːˈmɪləti",
+"heard": "pɹətɛktðəvɜːtʃuːʌvhjuːmɪlɪɾi"
+},
+"s1285": {
+"per": 0.024,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡɹˈæʤuəli ɡˈId pɹˌæktˈɪʃᵊnəɹz tˈɔɹdz kəmplˈit nˌɑnsˈɛlf",
+"want": "ˈɡrædʒuəli ˈɡaɪd prækˈtɪʃənərz tɔːrdz kəmˈpliːt ˌnɑːnˈself",
+"heard": "ɡɹædʒuːliɡaɪdpɹæktɪʃənɚztɔːɹdzkəmpliːtnɑːnsɛlf"
+},
+"s1287": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˌWtsˈId ʌv sˈɪɾɪŋ mˌɛdɪtˈAʃən, ɪn ˈɛvəɹi mˈOmᵊnt ʌv dˈAli lˈIf",
+"want": "ˌaʊtˈsaɪd əv ˈsɪtɪŋ ˌmedɪˈteɪʃən ɪn evri ˈmoʊmənt əv ˈdeɪli ˈlaɪf",
+"heard": "aʊtsaɪdʌvsɪɾɪŋmɛdᵻteɪʃənɪnɛvɹimoʊməntʌvdeɪlilaɪf"
+},
+"s1289": {
+"per": 0.033,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz ʃˌʊd kˈɑnstᵊntli ɹɪflˈɛkt",
+"want": "prækˈtɪʃənərz ʃʊd ˈkɑːnstəntli rɪˈflekt",
+"heard": "pɹæktɪʃənɚzʃʊdkɑːnstəntliɹᵻflɛkt"
+},
+"s1290": {
+"per": 0.13,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈɪs bˈɑdi ɪz ɪmpˈɜɹmənənt ænd sˈɪnfᵊl",
+"want": "ðɪs ˈbɑːdi ɪz ɪmˈpɜːrmənənt ənd ˈsɪnfəl",
+"heard": "ðɪsbɑːdiɪzɪmpɜːmɪnəntændsɪnfəll"
+},
+"s1291": {
+"per": 0.036,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wˈɛðəɹ əwˈAk ɔɹ əslˈip, wˈɜɹkɪŋ ɔɹ ɹˈɛstɪŋ",
+"want": "weðər əˈweɪk ɔːr əˈsliːp ˈwɜːrkɪŋ ɔːr ˈrestɪŋ",
+"heard": "wɛðɚɹɐweɪkɔːɹɹɐsliːpwɜːkɪŋɔːɹɹɛstɪŋ"
+},
+"s1293": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈu nˌɑt lˈɛt ˈivən ɐ sˈɪŋɡᵊl mˈOmᵊnt pˈæs wɪðˈWt kˌɑntəmplˈAʃən",
+"want": "duː nɑːt ˈlet iːvən ə ˈsɪŋɡəl ˈmoʊmənt ˈpæs wɪðaʊt ˌkɑːntəmˈpleɪʃən",
+"heard": "duːnɑːtlɛtiːvənɐsɪŋɡəlmoʊməntpæswɪðaʊtkɑːntəmpleɪʃən"
+},
+"s1294": {
+"per": 0.045,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈOz hˌu dˈu nˌɑt jˈɛt hˈæv ðə kˈɑɹmɪk kəndˈɪʃənz fɔɹ ɪnlˈItənmənt",
+"want": "ðoʊz huː duː nɑːt jet hæv ðə ˈkɑːrmɪk kənˈdɪʃənz fər ɪnˈlaɪtənmənt",
+"heard": "ðoʊzhuːduːnɑːtjɛthævðəkɑːɹmɪkkəndɪʃənzfɔːɹɹɛnlaɪtənmənt"
+},
+"s1295": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈʌst wˈɔk ɐ mˈɔɹ dˈɪfɪkəlt pˈæθ",
+"want": "mʌst ˈwɔːk ə mɔːr ˈdɪfɪkəlt ˈpæθ",
+"heard": "mʌstwɑːkɐmɔːɹdɪfɪkəltpæθ"
+},
+"s1297": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "stˈɛdəli əkjˈumjəlˌAt ˈɪnfənət mˈɛɹɪt",
+"want": "ˈstedəli əˈkjuːmjəˌleɪt ˈɪnfənət ˈmerɪt",
+"heard": "stɛdᵻliɐkjuːmjuːleɪtɪnfɪnətmɛɹɪt"
+},
+"s1302": {
+"per": 0.018,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wɪðˈWt səfˈɪʃənt mˈɛɹɪt, wˈʌn stˈɪl kˈænɑt ˈɛntəɹ dˈip stˈɪlnəs ɪn mˌɛdɪtˈAʃən",
+"want": "wɪðaʊt səˈfɪʃənt ˈmerɪt wʌn stɪl kænɑːt ˈentər ˈdiːp ˈstɪlnəs ɪn ˌmedɪˈteɪʃən",
+"heard": "wɪðaʊtsəfɪʃəntmɛɹɪtwʌnstɪlkænɑːtɛntɚdiːpstɪlnəsɪnmɛdᵻteɪʃən"
+},
+"s1303": {
+"per": 0.035,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ðˈɛɹ ɑɹ tˈu kˈIndz ʌv mˈɛɹɪt ðæt pɹˌæktˈɪʃᵊnəɹz mˈʌst kəntˈɪnjuəsli kˈʌltɪvˌAt",
+"want": "ðer ər ˈtuː ˈkaɪndz əv ˈmerɪt ðæt prækˈtɪʃənərz mʌst kənˈtɪnjuəsli ˈkʌltɪˌveɪt",
+"heard": "ðɛɹɑːɹtuːkaɪndzʌvmɛɹɪtðætpɹæktɪʃənɚzmʌstkəntɪnjuːəslikʌltɪveɪt"
+},
+"s1305": {
+"per": 0.061,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹˈɛvəɹəns tˈɔɹd ðə pˈɜɹfəktli ɪnlˈItənd wˈʌnz",
+"want": "ˈrevərəns tɔːrd ðə ˈpɜːrfəktli ɪnˈlaɪtənd ˈwʌnz",
+"heard": "ɹɛvɚɹənstɔːɹdðəpɜːfɪktliɛnlaɪtəndwʌnz"
+},
+"s1310": {
+"per": 0.083,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈA fˈil ɐn ˈɜɹʤ tə lˈɛt ɡˌO ʌv ˈɛvɹiθˌɪŋ",
+"want": "prækˈtɪʃənərz meɪ ˈfiːl ən ˈɜːrdʒ tə ˈlet ˈɡoʊ əv ˈevriˌθɪŋ",
+"heard": "pɹæktɪʃənɚzmeɪfiːlɐnɜːdʒtəlɛtɡoʊʌvɛvɹiθɪŋ"
+},
+"s1311": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "wˌɪʧ kən lˈid tə ɪndˈɪfəɹəns",
+"want": "wɪtʃ kən ˈliːd tə ɪnˈdɪfərəns",
+"heard": "wɪtʃkænliːdtəɪndɪfɚɹəns"
+},
+"s1312": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə vˈW tə hˈɛlp ˈɔl bˈiɪŋz mˈʌst ɹɪmˈAn ˌʌnʃˈAkən",
+"want": "ðə ˈvaʊ tə ˈhelp ɔːl ˈbiːɪŋz mʌst rɪˈmeɪn ˌʌnˈʃeɪkən",
+"heard": "ðəvaʊtəhɛlpɔːlbiːɪŋzmʌstɹᵻmeɪnʌnʃeɪkən"
+},
+"s1314": {
+"per": 0.045,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə sˈɛns ʌv ɹɪspˌɑnsəbˈɪləti fɔɹ ˈɔl bˈiɪŋz mˈʌst nˈɛvəɹ fˈAd",
+"want": "ðə ˈsens əv rɪˌspɑːnsəˈbɪləti fər ɔːl ˈbiːɪŋz mʌst ˈnevər ˈfeɪd",
+"heard": "ðəsɛnsʌvɹᵻspɑːnsəbɪlᵻɾifɜːɹɔːlbiːɪŋzmʌstnɛvɚfeɪd"
+},
+"s1315": {
+"per": 0.053,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈOnli ðˈOz wɪð ɡɹˈAt mˈɛɹɪt kən kˈɑnstᵊntli ɹɪmˈɛmbəɹ",
+"want": "oʊnli ðoʊz wɪð ˈɡreɪt ˈmerɪt kən ˈkɑːnstəntli rɪˈmembər",
+"heard": "oʊnliðoʊzwɪðɡɹeɪtmɛɹɪtkænkɑːnstəntliɹᵻmɛmbɚ"
+},
+"s1316": {
+"per": 0.056,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈʌst fɹˈikwəntli bˈW ɪn ɹˈɛvəɹəns",
+"want": "prækˈtɪʃənərz mʌst ˈfriːkwəntli ˈbaʊ ɪn ˈrevərəns",
+"heard": "pɹæktɪʃənɚzmʌstfɹiːkwəntlibaʊɪnɹɛvɚɹəns"
+},
+"s1320": {
+"per": 0.071,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "ɐ dˈip ænd sɪnsˈɪɹ hjumˈɪləɾi əɹˈIzᵻz",
+"want": "ə ˈdiːp ənd sɪnˈsɪr hjuːˈmɪləti əˈraɪzɪz",
+"heard": "ɐdiːpændsɪnsiːhjuːmɪlᵻɾiɐɹaɪzᵻz"
+},
+"s1321": {
+"per": 0.073,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ðA ðˈɛn nˈO lˈɔŋɡəɹ dɪzˈIəɹ lˈɔfɾi spˈɪɹɪʧuəl ətˈAnmənts",
+"want": "ðeɪ ðen noʊ ˈlɔːŋɡər dɪˈzaɪər ˈlɔːfti ˈspɪrɪtʃuəl əˈteɪnmənts",
+"heard": "ðeɪðɛnnoʊlɑːŋɡɚdᵻzaɪɚlɑːfɾispɪɹɪtʃuːəllɐteɪnmənts"
+},
+"s1323": {
+"per": 0.033,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈɪɹli wˈɪʃ tə ˈɔlwˌAz ɹɪmˈɛmbəɹ ðˈɪs tɹˈuθ",
+"want": "ˈmɪrli ˈwɪʃ tə ˈɔːlˌweɪz rɪˈmembər ðɪs ˈtruːθ",
+"heard": "mɪɹliwɪʃtəɔːlweɪzɹᵻmɛmbɚðɪstɹuːθ"
+},
+"s1325": {
+"per": 0.029,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wi bˈW ɪn dˈip ɹˈɛvəɹəns tə ðə kəmpˈæʃənət bˈudə",
+"want": "wi ˈbaʊ ɪn ˈdiːp ˈrevərəns tə ðə kəmˈpæʃənət ˈbuːdə",
+"heard": "wiːbaʊɪndiːpɹɛvɹənstəðəkəmpæʃənətbuːdɐ"
+},
+"s1326": {
+"per": 0.071,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈA ðə bˈudə blˈɛs ˌʌs tə fəɹˈɛvəɹ ɹɪmˈɛmbəɹ ðə sˈAkɹəd wˈɜɹdz",
+"want": "meɪ ðə ˈbuːdə ˈbles əs tə fəˈrevər rɪˈmembər ðə ˈseɪkrəd ˈwɜːrdz",
+"heard": "meɪðəbuːdəblɛsʌstəfɔːɹɹɛvɚɹᵻmɛmbɚðəseɪkɹᵻdwɜːdz"
+},
+"s1330": {
+"per": 0.028,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wi bˈW ɪn dˈip ɡɹˈæɾətˌud tə vˈɛnəɹəbᵊl sˌɑɹɪpˈʊtə",
+"want": "wi ˈbaʊ ɪn ˈdiːp ˈɡrætəˌtuːd tə ˈvenərəbəl ˌsɑːrɪˈpʊtə",
+"heard": "wiːbaʊɪndiːpɡɹæɾᵻtuːdtəvɛnɚɹəbəlsɑːɹɹipʊɾə"
+},
+"s1331": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðə wˈʌn fˈɔɹmˌOst ɪn wˈɪzdəm",
+"want": "ðə wʌn ˈfɔːrˌmoʊst ɪn ˈwɪzdəm",
+"heard": "ðəwʌnfɔːɹmoʊstɪnwɪzdəm"
+},
+"s1332": {
+"per": 0.026,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "hˌu kəmpˈæʃənətli ɪksplˈAnd ðˈiz pɹəfˈWnd tˈiʧɪŋz",
+"want": "huː kəmˈpæʃənətli ɪkˈspleɪnd ðiːz prəˈfaʊnd ˈtiːtʃɪŋz",
+"heard": "huːkəmpæʃənətliɛkspleɪndðiːzpɹəfaʊndtiːtʃɪŋz"
+},
+"s1334": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈA ˈɔl sˈɛnʃənt bˈiɪŋz dɪvˈɛləp ˌʌnʃˈAkəbᵊl dɪtˌɜɹmənˈAʃən",
+"want": "meɪ ɔːl ˈsenʃənt ˈbiːɪŋz dɪˈveləp ˌʌnˈʃeɪkəbəl dɪˌtɜːrməˈneɪʃən",
+"heard": "meɪɔːlsɛnʃəntbiːɪŋzdᵻvɛləpʌnʃeɪkəbəldᵻtɜːmɪneɪʃən"
+},
+"s1338": {
+"per": 0.061,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "nˈɑmO ðə fˈɔɹmˌOst wˈɪzdəm vˈɛnəɹəbᵊl sˌɑɹɪpˈʊtə, lˈidəɹ ʌv ðə sˈʌŋɡə",
+"want": "ˈnɑːmoʊ ðə ˈfɔːrˌmoʊst ˈwɪzdəm ˈvenərəbəl ˌsɑːrɪˈpʊtə ˈliːdər əv ðə ˈsʌŋɡə",
+"heard": "nɑːmoʊðəfoːɹmoʊstwɪzdəmvɛnɚɹəbəlsɑːɹɹipʊɾɐliːdɚɹʌvðəsʌŋɡɐ"
+},
+"s1341": {
+"per": 0.118,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "nˈɑmO ʃˈɑkjə mˈuni bˈudə",
+"want": "ˈnɑːmoʊ ˈʃɑːkjə ˈmuːni ˈbuːdə",
+"heard": "namoʃakjemunibuːda"
+},
+"s2017": {
+"per": 0.059,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðA bɪɡˈɪn tə sˈi klˈɪɹli",
+"want": "ðeɪ bɪˈɡɪn tə ˈsiː ˈklɪrli",
+"heard": "ðeɪbɪɡɪntəsiːklɪli"
+},
+"s2028": {
+"per": 0.05,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɐ slˈO, lˈɪɾᵊl, ænd ʤˈɛntəl bɹˈɛθ",
+"want": "ə ˈsloʊ ˈlɪtəl ənd ˈdʒentəl ˈbreθ",
+"heard": "ɐsloʊlɪɾəlænddʒɛntəlbɹɛθ"
+},
+"s2152": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðˈʌs hˈæv ˈI hˈɜɹd",
+"want": "ˈðʌs hæv aɪ ˈhɜːrd",
+"heard": "ðʌshævaɪhɜːd"
+},
+"s2366": {
+"per": 0.029,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ðɛɹ pɹˈæktəs tə bi dˈɪləʤənt, θˈɜɹO ænd pɹisˈIs",
+"want": "ðer ˈpræktəs tə bi ˈdɪlədʒənt ˈθɜːroʊ ənd priˈsaɪs",
+"heard": "ðɛɹpɹæktɪstəbiːdɪlɪdʒəntθɜːɹoʊændpɹᵻsaɪs"
+},
+"s2401": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ʤˈʌst fˈɑlOɪŋ ðə bɹˈɛθ mˈinz kəntɹˈOlɪŋ ðə mˈInd",
+"want": "ˈdʒʌst ˈfɑːloʊɪŋ ðə ˈbreθ ˈmiːnz kənˈtroʊlɪŋ ðə ˈmaɪnd",
+"heard": "dʒʌstfɑːloʊɪŋðəbɹɛθmiːnzkəntɹoʊlɪŋðəmaɪnd"
+},
+"s2446": {
+"per": 0.049,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˌæktˈɪʃᵊnəɹz mˈʌst lˈɜɹn tə sˈi ðˈɪs bˈɑdi æz ɐ mˈæs ʌv sˈɪnz",
+"want": "prækˈtɪʃənərz mʌst ˈlɜːrn tə ˈsiː ðɪs ˈbɑːdi əz ə ˈmæs əv ˈsɪnz",
+"heard": "pɹæktɪʃənɚzmʌstlɜːntəsiːðɪsbɑːdiæzɐmæsʌvsɪnz"
+},
+"w1001": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sˈutɹə",
+"want": "/ˈsuːtrə/",
+"heard": "suːtɹɐ"
+},
+"w1002": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹˈIt",
+"want": "/raɪt/",
+"heard": "ɹaɪt"
+},
+"w1003": {
+"per": 0.05,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɹˈIt mˈɛdɪtˌAtɪv ɪndˈɛvəɹ",
+"want": "/raɪt ˈmedɪˌteɪtɪv ɪnˈdevər/",
+"heard": "ɹaɪtmɛdᵻteɪɾɪvɪndɛvɚ"
+},
+"w1004": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈɛdɪtˌAtɪv",
+"want": "/ˈmedɪˌteɪtɪv/",
+"heard": "mɛdɪteɪɾɪv"
+},
+"w1005": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪndˈɛvəɹ",
+"want": "/ɪnˈdevər/",
+"heard": "ɪndɛvɚ"
+},
+"w1006": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈɪɹ pˈɑɹk",
+"want": "/dɪr pɑːrk/",
+"heard": "diːpɑːɹk"
+},
+"w1007": {
+"per": 0.25,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bˈudə",
+"want": "/ˈbuːdə/",
+"heard": "buːda"
+},
+"w1008": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹˈiʧ",
+"want": "/priːtʃ/",
+"heard": "pɹiːtʃ"
+},
+"w1009": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈɔɹ nˈObəl tɹˈuðz",
+"want": "/fɔːr ˈnoʊbəl truːðz/",
+"heard": "fɔːɹnoʊbəltɹuːðz"
+},
+"w1010": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "nˈObəl",
+"want": "/ˈnoʊbəl/",
+"heard": "noʊbəl"
+},
+"w1011": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tɹˈuθ",
+"want": "/truːθ/",
+"heard": "tɹuːθ"
+},
+"w1012": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "vˈɛnəɹəbᵊl",
+"want": "/ˈvenərəbəl/",
+"heard": "vɛnɚɹəbəl"
+},
+"w1013": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "sˌɑɹɪpˈʊtə",
+"want": "/ˌsɑːrɪˈpʊtə/",
+"heard": "sɑːɹipuːɾə"
+},
+"w1014": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "tˈiʧ",
+"want": "/tiːtʃ/",
+"heard": "tiːtʃ"
+},
+"w1015": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪn dˈitAl",
+"want": "/ɪn ˈdiːteɪl/",
+"heard": "ɪndiːteɪl"
+},
+"w1016": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈitAl",
+"want": "/ˈdiːteɪl/",
+"heard": "diːteɪl"
+},
+"w1017": {
+"per": 0.333,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈɪɹ",
+"want": "/dɪr/",
+"heard": "diː"
+},
+"w1018": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈɛlO",
+"want": "/ˈfeloʊ/",
+"heard": "fɛloʊ"
+},
+"w1019": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹˈIt lˈIvlihˌʊd",
+"want": "/raɪt ˈlaɪvliˌhʊd/",
+"heard": "ɹaɪtlaɪvlihʊd"
+},
+"w1020": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈIvlihˌʊd",
+"want": "/ˈlaɪvliˌhʊd/",
+"heard": "laɪvlihʊd"
+},
+"w1021": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "əstˈæblɪʃ",
+"want": "/əˈstæblɪʃ/",
+"heard": "ɪstæblɪʃ"
+},
+"w1022": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹəvˈId",
+"want": "/prəˈvaɪd/",
+"heard": "pɹəvaɪd"
+},
+"w1023": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹæktˈɪʃənəɹ",
+"want": "/prækˈtɪʃənər/",
+"heard": "pɹæktɪʃənɚ"
+},
+"w1024": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈɪləʤənt",
+"want": "/ˈdɪlədʒənt/",
+"heard": "dɪlɪdʒənt"
+},
+"w1025": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈʌltɪvˌAt",
+"want": "/ˈkʌltɪˌveɪt/",
+"heard": "kʌltɪveɪt"
+},
+"w1026": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˌɛdɪtˈAʃən",
+"want": "/ˌmedɪˈteɪʃən/",
+"heard": "mɛdɪteɪʃən"
+},
+"w1027": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ətˈAn",
+"want": "/əˈteɪn/",
+"heard": "ɐteɪn"
+},
+"w1028": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "spˈɪɹɪʧuəl",
+"want": "/ˈspɪrɪtʃuəl/",
+"heard": "spɪɹɪtʃuːəll"
+},
+"w1029": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əwˈAkənɪŋ",
+"want": "/əˈweɪkənɪŋ/",
+"heard": "ɐweɪkənɪŋ"
+},
+"w1030": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "wˈʌn. ….",
+"ps": "stˈAʤ",
+"want": "/steɪdʒ/",
+"heard": "steɪdʒ"
+},
+"w1031": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɹɪzˈʌlt",
+"want": "/rɪˈzʌlt/",
+"heard": "ɹɪzʌlt"
+},
+"w1032": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "əpˈɪɹ",
+"want": "/əˈpɪr/",
+"heard": "ɐpiːɹ"
+},
+"w1033": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "klˈɪɹ",
+"want": "/klɪr/",
+"heard": "kliːɚɹ"
+},
+"w1034": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˌʌndəɹstˈænd",
+"want": "/ˌʌndərˈstænd/",
+"heard": "ʌndɚstænd"
+},
+"w1035": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪntˈIəɹ",
+"want": "/ɪnˈtaɪər/",
+"heard": "ɪntaɪɚ"
+},
+"w1036": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pˈæθ",
+"want": "/pæθ/",
+"heard": "pæθ"
+},
+"w1037": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˌʌltɪvˈAʃən",
+"want": "/ˌkʌltɪˈveɪʃən/",
+"heard": "kʌltɪveɪʃən"
+},
+"w1038": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tɹˈævələɹ",
+"want": "/ˈtrævələr/",
+"heard": "tɹævəlɚ"
+},
+"w1039": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈitAld",
+"want": "/ˈdiːteɪld/",
+"heard": "diːteɪld"
+},
+"w1040": {
+"per": 0.333,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈæp",
+"want": "/mæp/",
+"heard": "maːp"
+},
+"w1041": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ʤˈɜɹni",
+"want": "/ˈdʒɜːrni/",
+"heard": "dʒɜːni"
+},
+"w1042": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sˈɛt ˈWt",
+"want": "/set aʊt/",
+"heard": "sɛɾaʊt"
+},
+"w1043": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɛɹ",
+"want": "/ker/",
+"heard": "keːɚ"
+},
+"w1044": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑnfədəns",
+"want": "/ˈkɑːnfədəns/",
+"heard": "kɑːnfɪdəns"
+},
+"w1045": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˈɑɡɹɛs",
+"want": "/ˈprɑːɡres/",
+"heard": "pɹɑːɡɹɛs"
+},
+"w1046": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "ɹɪkwˈIəɹ",
+"want": "/rɪˈkwaɪər/",
+"heard": "ɹᵻkwaɪɚɹ"
+},
+"w1047": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ʌnwˈAvəɹɪŋ",
+"want": "/ʌnˈweɪvərɪŋ/",
+"heard": "ʌnweɪvɚɹɪŋ"
+},
+"w1048": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈAʃəns",
+"want": "/ˈpeɪʃəns/",
+"heard": "peɪʃənts"
+},
+"w1049": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈɪləʤəns",
+"want": "/ˈdɪlədʒəns/",
+"heard": "dɪlɪdʒəns"
+},
+"w1050": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tɹˈu",
+"want": "/truː/",
+"heard": "tɹuː"
+},
+"w1051": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈinɪŋ",
+"want": "/ˈmiːnɪŋ/",
+"heard": "miːnɪŋ"
+},
+"w1052": {
+"per": 0.077,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˌɑmpləmˈɛntəɹi",
+"want": "/ˌkɑːmpləˈmentəri/",
+"heard": "kɑːmplɪmɛntɚɹi"
+},
+"w1053": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sɛsˈAʃən",
+"want": "/seˈseɪʃən/",
+"heard": "sɛseɪʃən"
+},
+"w1054": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈɪnsˌIt",
+"want": "/ˈɪnˌsaɪt/",
+"heard": "ɪnsaɪt"
+},
+"w1055": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɹɪfˈɜɹ tə",
+"want": "/rɪˈfɜːr tə/",
+"heard": "ɹᵻfɜːtə"
+},
+"w1056": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tɛknˈik",
+"want": "/tekˈniːk/",
+"heard": "tɛkniːk"
+},
+"w1057": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˌɑntəmplˈAʃən",
+"want": "/ˌkɑːntəmˈpleɪʃən/",
+"heard": "kɑːntɪmpleɪʃən"
+},
+"w1058": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈɑktɹən",
+"want": "/ˈdɑːktrən/",
+"heard": "dɑːktɹɪn"
+},
+"w1059": {
+"per": 0.067,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈʊl lˈOtəs pˈɑsʧəɹ",
+"want": "/fʊl ˈloʊtəs ˈpɑːstʃər/",
+"heard": "fʊlloʊɾɪspɑːstʃɚ"
+},
+"w1060": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈOtəs",
+"want": "/ˈloʊtəs/",
+"heard": "loʊtəs"
+},
+"w1061": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈɑsʧəɹ",
+"want": "/ˈpɑːstʃər/",
+"heard": "pɑːstʃɚ"
+},
+"w1062": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪnlˈItənmənt",
+"want": "/ɪnˈlaɪtənmənt/",
+"heard": "ɪnlaɪɾənmɛnt"
+},
+"w1063": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kəɹˈɛkt",
+"want": "/kəˈrekt/",
+"heard": "kɚɹɛkt"
+},
+"w1064": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "spˈIn",
+"want": "/spaɪn/",
+"heard": "sbaɪn"
+},
+"w1065": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈʌpɹIt",
+"want": "/ˈʌpraɪt/",
+"heard": "ʌpɹaɪt"
+},
+"w1066": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "ɡˈʊd. ….",
+"ps": "bˈɑdi",
+"want": "/ˈbɑːdi/",
+"heard": "bɑːdi"
+},
+"w1067": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɹɪlˈækst",
+"want": "/rɪˈlækst/",
+"heard": "ɹᵻlækst"
+},
+"w1068": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "wˈʌn. ….",
+"ps": "stˈɪl",
+"want": "/stɪl/",
+"heard": "stɪl"
+},
+"w1069": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "fˈɜɹm",
+"want": "/fɜːrm/",
+"heard": "fɚm"
+},
+"w1070": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ʤˈɛntəl",
+"want": "/ˈdʒentəl/",
+"heard": "dʒɛntəl"
+},
+"w1071": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹˈɛst",
+"want": "/rest/",
+"heard": "ɹɛst"
+},
+"w1072": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "lˈæp",
+"want": "/læp/",
+"heard": "əlæp"
+},
+"w1073": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "pˈɑlm",
+"want": "/pɑːlm/",
+"heard": "palm"
+},
+"w1074": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "fˈAs",
+"want": "/feɪs/",
+"heard": "feɪs"
+},
+"w1075": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈʌpwəɹd",
+"want": "/ˈʌpwərd/",
+"heard": "ʌpwɚd"
+},
+"w1076": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "slˈItli",
+"want": "/ˈslaɪtli/",
+"heard": "slaɪtli"
+},
+"w1077": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tˈɔɹsO",
+"want": "/ˈtɔːrsoʊ/",
+"heard": "toːɹsoʊ"
+},
+"w1078": {
+"per": 0.25,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈOəɹ",
+"want": "/ˈloʊər/",
+"heard": "loʊɚ"
+},
+"w1079": {
+"per": 0.333,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tˈʌŋ",
+"want": "/tʌŋ/",
+"heard": "taŋ"
+},
+"w1080": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈItli",
+"want": "/ˈlaɪtli/",
+"heard": "laɪtli"
+},
+"w1081": {
+"per": 0.25,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "tˈʌʧ",
+"want": "/tʌtʃ/",
+"heard": "tatʃ"
+},
+"w1082": {
+"per": 0.25,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈʌpəɹ",
+"want": "/ˈʌpər/",
+"heard": "ʌpɚ"
+},
+"w1083": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈælət",
+"want": "/ˈpælət/",
+"heard": "pælɪt"
+},
+"w1084": {
+"per": 0.071,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "bˈɑdi stˌAbələzˈAʃən",
+"want": "/ˈbɑːdi ˌsteɪbələˈzeɪʃən/",
+"heard": "bɑːdisteɪbəllɪzeɪʃən"
+},
+"w1085": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "stˌAbələzˈAʃən",
+"want": "/ˌsteɪbələˈzeɪʃən/",
+"heard": "steɪbəllɪzeɪʃən"
+},
+"w1086": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mAntˈAn",
+"want": "/meɪnˈteɪn/",
+"heard": "meɪnteɪn"
+},
+"w1087": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "əwˈɛɹ",
+"want": "/əˈwer/",
+"heard": "ɐweɪɹ"
+},
+"w1088": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "əlˈW",
+"want": "/əˈlaʊ/",
+"heard": "ɐlaʊ"
+},
+"w1089": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈInd",
+"want": "/maɪnd/",
+"heard": "maɪnd"
+},
+"w1090": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡɹˈO",
+"want": "/ɡroʊ/",
+"heard": "ɡɹoʊ"
+},
+"w1091": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈIndfəl",
+"want": "/ˈmaɪndfəl/",
+"heard": "maɪndfəll"
+},
+"w1092": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈæstəɹ",
+"want": "/ˈmæstər/",
+"heard": "mæstɚ"
+},
+"w1093": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑntəmplˌAt",
+"want": "/ˈkɑːntəmˌpleɪt/",
+"heard": "kɑːntəmpleɪt"
+},
+"w1094": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈɑbviəs",
+"want": "/ˈɑːbviəs/",
+"heard": "abviɐs"
+},
+"w1095": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪmpˈɜɹmənənt",
+"want": "/ɪmˈpɜːrmənənt/",
+"heard": "ɪmpɜːmɪnənt"
+},
+"w1096": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈAʤ",
+"want": "/eɪdʒ/",
+"heard": "eɪdʒ"
+},
+"w1097": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈɔl ˈɪl",
+"want": "/fɔːl ɪl/",
+"heard": "fɑːlɪl"
+},
+"w1098": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "ɪvˈɛnʧuəli",
+"want": "/ɪˈventʃuəli/",
+"heard": "ɪvɛntʃwəli"
+},
+"w1099": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈI",
+"want": "/daɪ/",
+"heard": "daɪ"
+},
+"w1100": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈɛθ",
+"want": "/deθ/",
+"heard": "dɛθ"
+},
+"w1101": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dɪkˈA",
+"want": "/dɪˈkeɪ/",
+"heard": "dɪkeɪ"
+},
+"w1102": {
+"per": 0.333,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bˈOn",
+"want": "/boʊn/",
+"heard": "bɑn"
+},
+"w1103": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tˈɜɹn tə dˈʌst",
+"want": "/tɜːrn tə dʌst/",
+"heard": "tɜːntədʌst"
+},
+"w1104": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tɹˈæŋkwəl",
+"want": "/ˈtræŋkwəl/",
+"heard": "tɹæŋkwɪl"
+},
+"w1105": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "əlˈɜɹt",
+"want": "/əˈlɜːrt/",
+"heard": "ɐlɜːt"
+},
+"w1106": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əbzˈɜɹv",
+"want": "/əbˈzɜːrv/",
+"heard": "ʌbzɜːv"
+},
+"w1107": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "bɹˈɛθ",
+"want": "/breθ/",
+"heard": "bɹɛθ"
+},
+"w1108": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "wˈɑndəɹ",
+"want": "/ˈwɑːndər/",
+"heard": "wɑːndɚ"
+},
+"w1109": {
+"per": 0.083,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wˈɑndəɹɪŋ θˈɔts",
+"want": "/ˈwɑːndərɪŋ θɔːts/",
+"heard": "wɑːndɚɹɪŋθɑːts"
+},
+"w1110": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "θˈɔt",
+"want": "/θɔːt/",
+"heard": "θɑːt"
+},
+"w1111": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "səbsˈId",
+"want": "/səbˈsaɪd/",
+"heard": "sʌbsaɪd"
+},
+"w1112": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "kənˈɛkt",
+"want": "/kəˈnekt/",
+"heard": "kənɛkt"
+},
+"w1113": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "nˈAm ənd fˈɔɹm",
+"want": "/neɪm ənd fɔːrm/",
+"heard": "əneɪmændfɔːɹm"
+},
+"w1114": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "fˈɔɹm",
+"want": "/fɔːrm/",
+"heard": "fɔːɹm"
+},
+"w1115": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡˈʌvəɹn",
+"want": "/ˈɡʌvərn/",
+"heard": "ɡʌvɚn"
+},
+"w1116": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡˈAn",
+"want": "/ɡeɪn/",
+"heard": "ɡeːn"
+},
+"w1117": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈæstəɹi",
+"want": "/ˈmæstəri/",
+"heard": "mæstɚɹi"
+},
+"w1118": {
+"per": 0.25,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈɪnəɹ",
+"want": "/ˈɪnər/",
+"heard": "ɪnɚ"
+},
+"w1119": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈOl",
+"want": "/soʊl/",
+"heard": "soʊl"
+},
+"w1120": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bɹˈið ɪn",
+"want": "/briːð ɪn/",
+"heard": "bɹiːðɪn"
+},
+"w1121": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "bɹˈið ˈWt",
+"want": "/briːð aʊt/",
+"heard": "bɹiːðaʊt"
+},
+"w1122": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "fˈɔɹs",
+"want": "/fɔːrs/",
+"heard": "fɔːɹs"
+},
+"w1123": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kəntɹˈOl",
+"want": "/kənˈtroʊl/",
+"heard": "kəntɹoʊl"
+},
+"w1124": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈip",
+"want": "/diːp/",
+"heard": "diːp"
+},
+"w1125": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "nˈæʧəɹəli",
+"want": "/ˈnætʃərəli/",
+"heard": "nætʃɹəli"
+},
+"w1126": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dɪskˈʌvəɹ",
+"want": "/dɪˈskʌvər/",
+"heard": "dɪskʌvɚ"
+},
+"w1127": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sˈɔɹs",
+"want": "/sɔːrs/",
+"heard": "sɔːɹs"
+},
+"w1128": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "ˈæbdəmən",
+"want": "/ˈæbdəmən/",
+"heard": "æbdəmɛn"
+},
+"w1129": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈOkəs ətˈɛnʃən ɑn",
+"want": "/ˈfoʊkəs əˈtenʃən ɑːn/",
+"heard": "foʊkɪsɐtɛnʃənɑːn"
+},
+"w1130": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɑn ðə kˈɑntɹɛɹi",
+"want": "/ɑːn ðə ˈkɑːntreri/",
+"heard": "ɑːnðəkɑːntɹɛɹi"
+},
+"w1131": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tˈɛns",
+"want": "/tens/",
+"heard": "tɛns"
+},
+"w1132": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "tˈIəɹd",
+"want": "/ˈtaɪərd/",
+"heard": "taɪɚd"
+},
+"w1133": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡɹˈæʤuəli",
+"want": "/ˈɡrædʒuəli/",
+"heard": "ɡɹædʒuːwəli"
+},
+"w1134": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "fˈɔls",
+"want": "/fɔːls/",
+"heard": "fɑːls"
+},
+"w1135": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ətˈæʧmənt",
+"want": "/əˈtætʃmənt/",
+"heard": "ɐtætʃmənt"
+},
+"w1136": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "fˈəɹ ˈɪnstəns",
+"want": "/fər ˈɪnstəns/",
+"heard": "fɔːɹɹɪnstəns"
+},
+"w1137": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹɪflˈɛkt",
+"want": "/rɪˈflekt/",
+"heard": "ɹɪflɛkt"
+},
+"w1138": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dɹˈim",
+"want": "/driːm/",
+"heard": "dɹiːm"
+},
+"w1139": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑnflˌɪkt",
+"want": "/ˈkɑːnˌflɪkt/",
+"heard": "kɑːnflɪkt"
+},
+"w1140": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈʌfəɹɪŋ",
+"want": "/ˈsʌfərɪŋ/",
+"heard": "sʌfɚɹɪŋ"
+},
+"w1141": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡɹˈid",
+"want": "/ɡriːd/",
+"heard": "ɡɹiːd"
+},
+"w1142": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈæŋɡəɹ",
+"want": "/ˈæŋɡər/",
+"heard": "æŋɡɚ"
+},
+"w1143": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ʤˈɛləsi",
+"want": "/ˈdʒeləsi/",
+"heard": "dʒɛləsi"
+},
+"w1144": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈæɹəɡəns",
+"want": "/ˈærəɡəns/",
+"heard": "æɹɪɡəns"
+},
+"w1145": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˌɪɹəspˌɑnsəbˈɪləti",
+"want": "/ˌɪrəˌspɑːnsəˈbɪləti/",
+"heard": "ɪɹɪspɑːnsəbɪlᵻɾi"
+},
+"w1146": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˌʌnhˈOlsəm",
+"want": "/ˌʌnˈhoʊlsəm/",
+"heard": "ʌnhoʊlsəm"
+},
+"w1147": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "wˈʌn. ….",
+"ps": "stˈAt",
+"want": "/steɪt/",
+"heard": "steɪt"
+},
+"w1148": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tɹˈæp",
+"want": "/træp/",
+"heard": "tɹæp"
+},
+"w1149": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bˈiɪŋ",
+"want": "/ˈbiːɪŋ/",
+"heard": "biːɪŋ"
+},
+"w1150": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈɛndləs",
+"want": "/ˈendləs/",
+"heard": "ɛndləs"
+},
+"w1151": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈɑɹknəs",
+"want": "/ˈdɑːrknəs/",
+"heard": "dɑːɹknəs"
+},
+"w1152": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɪmpli",
+"want": "/ˈsɪmpli/",
+"heard": "sɪmpli"
+},
+"w1153": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bˈɜɹn",
+"want": "/bɜːrn/",
+"heard": "bɚn"
+},
+"w1154": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˈId",
+"want": "/praɪd/",
+"heard": "pɹaɪd"
+},
+"w1155": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɛlfɪʃnəs",
+"want": "/ˈselfɪʃnəs/",
+"heard": "sɛlfɪʃnəs"
+},
+"w1156": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɔz",
+"want": "/kɔːz/",
+"heard": "kɑːz"
+},
+"w1157": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈAd əwˈA",
+"want": "/feɪd əˈweɪ/",
+"heard": "feɪdɐweɪ"
+},
+"w1158": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əwˈɛɹnəs",
+"want": "/əˈwernəs/",
+"heard": "ɐwɛnəs"
+},
+"w1159": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "stɹˈɛŋθən",
+"want": "/ˈstreŋθən/",
+"heard": "stɹɛŋkθən"
+},
+"w1160": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "skˈɪlfəli",
+"want": "/ˈskɪlfəli/",
+"heard": "skɪlfəli"
+},
+"w1161": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɡˈId",
+"want": "/ɡaɪd/",
+"heard": "ɡaɪd"
+},
+"w1162": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "əbˈʌndənt",
+"want": "/əˈbʌndənt/",
+"heard": "ɐbʌndənt"
+},
+"w1163": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɹˈæpɪd",
+"want": "/ˈræpɪd/",
+"heard": "ɹæpᵻd"
+},
+"w1164": {
+"per": 0.25,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. …,",
+"ps": "sˈʌtəl",
+"want": "/ˈsʌtəl/",
+"heard": "satəl"
+},
+"w1165": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑm",
+"want": "/kɑːm/",
+"heard": "kɑːm"
+},
+"w1166": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈOmənt",
+"want": "/ˈmoʊmənt/",
+"heard": "moʊmənt"
+},
+"w1167": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈʌdənli",
+"want": "/ˈsʌdənli/",
+"heard": "sʌdənli"
+},
+"w1168": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "vˈɑljˌum",
+"want": "/ˈvɑːlˌjuːm/",
+"heard": "vɑːljuːm"
+},
+"w1169": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈim",
+"want": "/siːm/",
+"heard": "siːm"
+},
+"w1170": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "stˈɪk tə",
+"want": "/stɪk tə/",
+"heard": "stɪktœ"
+},
+"w1171": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bˈInd",
+"want": "/baɪnd/",
+"heard": "baɪnd"
+},
+"w1172": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈæŋkəɹ",
+"want": "/ˈæŋkər/",
+"heard": "æŋkɚ"
+},
+"w1173": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "stˈɔɹm",
+"want": "/stɔːrm/",
+"heard": "stɔːɹm"
+},
+"w1174": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "hˈOld ˈɑntə",
+"want": "/hoʊld ɑːntə/",
+"heard": "hoːldantɛ"
+},
+"w1175": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɑlɪd",
+"want": "/ˈsɑːlɪd/",
+"heard": "sɑːlɪd"
+},
+"w1176": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pˈɪləɹ",
+"want": "/ˈpɪlər/",
+"heard": "pɪlɚ"
+},
+"w1177": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wˈɪndstˌɔɹm",
+"want": "/ˈwɪndˌstɔːrm/",
+"heard": "wɪndstɔːɹm"
+},
+"w1178": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹɪmˈAn",
+"want": "/rɪˈmeɪn/",
+"heard": "ɹᵻmeɪn"
+},
+"w1179": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "stˈɛdi",
+"want": "/ˈstedi/",
+"heard": "stɛdi"
+},
+"w1180": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˌʌnswˈɛpt",
+"want": "/ˌʌnˈswept/",
+"heard": "ʌnswɛpt"
+},
+"w1181": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈAnʧənt",
+"want": "/ˈeɪntʃənt/",
+"heard": "eɪnʃənt"
+},
+"w1182": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "skɹˈɪpʧəɹ",
+"want": "/ˈskrɪptʃər/",
+"heard": "skɹɪptʃɚ"
+},
+"w1183": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑndə",
+"want": "/ˈkɑːndə/",
+"heard": "kɑndɛ"
+},
+"w1184": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈOkˌAt",
+"want": "/ˈloʊˌkeɪt/",
+"heard": "loʊkeɪt"
+},
+"w1185": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɛntəmˌitəɹ",
+"want": "/ˈsentəˌmiːtər/",
+"heard": "sɛntəmiːɾɚ"
+},
+"w1186": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "nˈAvəl",
+"want": "/ˈneɪvəl/",
+"heard": "neɪvəl"
+},
+"w1187": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɜɹfəs",
+"want": "/ˈsɜːrfəs/",
+"heard": "sɜːfɪs"
+},
+"w1188": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "ɪnvˈɪzəbəl",
+"want": "/ɪnˈvɪzəbəl/",
+"heard": "ɪnvɪzᵻbəl"
+},
+"w1189": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "spəsˈɪfɪk",
+"want": "/spəˈsɪfɪk/",
+"heard": "spəsɪfɪk"
+},
+"w1190": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈɪzɪkəl",
+"want": "/ˈfɪzɪkəl/",
+"heard": "fɪzɪkəl"
+},
+"w1191": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sɛnsˈAʃən",
+"want": "/senˈseɪʃən/",
+"heard": "sɛnseɪʃən"
+},
+"w1192": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lOkˈAʃən",
+"want": "/loʊˈkeɪʃən/",
+"heard": "loʊkeɪʃən"
+},
+"w1193": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dɪsˈɜɹn",
+"want": "/dɪˈsɜːrn/",
+"heard": "dɪsɜːn"
+},
+"w1194": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "wˈɪzdəm",
+"want": "/ˈwɪzdəm/",
+"heard": "wɪzdəm"
+},
+"w1195": {
+"per": 0.091,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pəɹsˈɪstəntli",
+"want": "/pərˈsɪstəntli/",
+"heard": "pɚsɪstəntli"
+},
+"w1196": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡˈæðəɹ",
+"want": "/ˈɡæðər/",
+"heard": "ɡæðɚ"
+},
+"w1197": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "skˈætəɹd",
+"want": "/ˈskætərd/",
+"heard": "skæɾɚd"
+},
+"w1198": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dəbɹˈi",
+"want": "/dəˈbriː/",
+"heard": "dᵻbɹiː"
+},
+"w1199": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sˈɪŋɡəl",
+"want": "/ˈsɪŋɡəl/",
+"heard": "sɪŋɡəl"
+},
+"w1200": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈIl",
+"want": "/paɪl/",
+"heard": "paɪl"
+},
+"w1201": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "tˈɛðəɹ",
+"want": "/ˈteðər/",
+"heard": "tɛðɚ"
+},
+"w1202": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "swˈip əwˈA",
+"want": "/swiːp əˈweɪ/",
+"heard": "swiːpɐweɪ"
+},
+"w1203": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "wˈɪnd",
+"want": "/wɪnd/",
+"heard": "wɪnd"
+},
+"w1204": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wˈAv",
+"want": "/weɪv/",
+"heard": "weɪv"
+},
+"w1205": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈOst",
+"want": "/poʊst/",
+"heard": "poʊst"
+},
+"w1206": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. …,",
+"ps": "ʃˈɔɹ",
+"want": "/ʃɔːr/",
+"heard": "ʃɔːɹ"
+},
+"w1207": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əɹˈIz",
+"want": "/əˈraɪz/",
+"heard": "ɐɹaɪz"
+},
+"w1208": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹˈɛstləs",
+"want": "/ˈrestləs/",
+"heard": "ɹɛstləs"
+},
+"w1209": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. …,",
+"ps": "sˈɛtəl",
+"want": "/ˈsetəl/",
+"heard": "sɛɾəl"
+},
+"w1210": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "stˈɪlnəs",
+"want": "/ˈstɪlnəs/",
+"heard": "stɪlnəs"
+},
+"w1211": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɡˈAtwˌA",
+"want": "/ˈɡeɪtˌweɪ/",
+"heard": "ɡeɪtweɪ"
+},
+"w1212": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əbzˈɔɹpʃən",
+"want": "/əbˈzɔːrpʃən/",
+"heard": "ʌbzɔːɹpʃən"
+},
+"w1213": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈɛntəɹ",
+"want": "/ˈentər/",
+"heard": "ɛntɚ"
+},
+"w1214": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈɜɹst ʤˈɑnə",
+"want": "/fɜːrst ˈdʒɑːnə/",
+"heard": "fɜːstdʒɑːnə"
+},
+"w1215": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ʤˈɑnə",
+"want": "/ˈdʒɑːnə/",
+"heard": "dʒaːna"
+},
+"w1216": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹisˈIs",
+"want": "/priˈsaɪs/",
+"heard": "pɹiːsaɪs"
+},
+"w1217": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dɪɹˈɛktli",
+"want": "/dɪˈrektli/",
+"heard": "dɪɹɛktli"
+},
+"w1218": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "lˈid tə",
+"want": "/liːd tə/",
+"heard": "əliːdtɛ"
+},
+"w1219": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tˈɛnʃən",
+"want": "/ˈtenʃən/",
+"heard": "tɛnʃən"
+},
+"w1220": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "ˈɪlnəs",
+"want": "/ˈɪlnəs/",
+"heard": "ɪlnəs"
+},
+"w1221": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "ʤˈYfəl",
+"want": "/ˈdʒɔɪfəl/",
+"heard": "dʒɔɨfəl"
+},
+"w1222": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈilɪŋ",
+"want": "/ˈfiːlɪŋ/",
+"heard": "fiːlɪŋ"
+},
+"w1223": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˌɛlfpɹˈAz",
+"want": "/ˌselfˈpreɪz/",
+"heard": "sɛlfpɹeɪz"
+},
+"w1224": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɛlf",
+"want": "/self/",
+"heard": "sɛlf"
+},
+"w1225": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈAnʤəɹəs",
+"want": "/ˈdeɪndʒərəs/",
+"heard": "deɪndʒɚɹəs"
+},
+"w1226": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dwˈɛl ɪn",
+"want": "/dwel ɪn/",
+"heard": "dwɛlɪn"
+},
+"w1227": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈɛɹ wˈɪð",
+"want": "/per wɪð/",
+"heard": "pɛɹwɪð"
+},
+"w1228": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪmˈidiətli",
+"want": "/ɪˈmiːdiətli/",
+"heard": "ʌmiːdiətli"
+},
+"w1229": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɪmpˈɜɹmənəns",
+"want": "/ɪmˈpɜːrmənəns/",
+"heard": "ɪmpɜːmɪnəns"
+},
+"w1230": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ʌpɹˈut",
+"want": "/ʌpˈruːt/",
+"heard": "ɐpɹuːt"
+},
+"w1231": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˌipsˈitɪd",
+"want": "/ˌdiːpˈsiːtɪd/",
+"heard": "diːpsiːɾᵻd"
+},
+"w1232": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈɪɡnəɹəns",
+"want": "/ˈɪɡnərəns/",
+"heard": "ɪɡnɚɹəns"
+},
+"w1233": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈiɡOklˌɪŋɪŋ",
+"want": "/ˈiːɡoʊˌklɪŋɪŋ/",
+"heard": "iːɡoʊklɪŋɪŋ"
+},
+"w1234": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˈæbsəlˌut",
+"want": "/ˈæbsəˌluːt/",
+"heard": "æbsəluːt"
+},
+"w1235": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "bɹˈAv",
+"want": "/breɪv/",
+"heard": "bɹeɪv"
+},
+"w1236": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sˈɪknəs",
+"want": "/ˈsɪknəs/",
+"heard": "sɪknəs"
+},
+"w1237": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈɛt ɡˈO əv",
+"want": "/let ɡoʊ əv/",
+"heard": "lɛtɡoʊʌv"
+},
+"w1238": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "tɹˈɪviəl",
+"want": "/ˈtrɪviəl/",
+"heard": "tɹɪviəl"
+},
+"w1239": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "wˈɜɹldli",
+"want": "/ˈwɜːrldli/",
+"heard": "wɜːldli"
+},
+"w1240": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dɪzˈIəɹ",
+"want": "/dɪˈzaɪər/",
+"heard": "dᵻzaɪɚɹ"
+},
+"w1241": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əlˈIv",
+"want": "/əˈlaɪv/",
+"heard": "ɐlaɪv"
+},
+"w1242": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "hˈɛlθi",
+"want": "/ˈhelθi/",
+"heard": "hɛlθi"
+},
+"w1243": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tɹˈɛʒəɹ",
+"want": "/ˈtreʒər/",
+"heard": "tɹɛʒɚ"
+},
+"w1244": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈid",
+"want": "/diːd/",
+"heard": "diːd"
+},
+"w1245": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈɑɹmə",
+"want": "/ˈdɑːrmə/",
+"heard": "dɑːmə"
+},
+"w1246": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "wˈAst",
+"want": "/weɪst/",
+"heard": "weɪst"
+},
+"w1247": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˈɛʃəs",
+"want": "/ˈpreʃəs/",
+"heard": "pɹɛʃəs"
+},
+"w1248": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. …,",
+"ps": "hjˈumən",
+"want": "/ˈhjuːmən/",
+"heard": "huːmən"
+},
+"w1249": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈIf",
+"want": "/laɪf/",
+"heard": "laɪf"
+},
+"w1250": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈinɪŋləs",
+"want": "/ˈmiːnɪŋləs/",
+"heard": "miːnɪŋləs"
+},
+"w1251": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˌʌnklˈin",
+"want": "/ˌʌnˈkliːn/",
+"heard": "ʌnkliːn"
+},
+"w1252": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "nˈAʧəɹ",
+"want": "/ˈneɪtʃər/",
+"heard": "neɪtʃɚ"
+},
+"w1253": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹɪɡˈɑɹd",
+"want": "/rɪˈɡɑːrd/",
+"heard": "ɹɪɡɑːɹd"
+},
+"w1254": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tˈul",
+"want": "/tuːl/",
+"heard": "tuːl"
+},
+"w1255": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈɑbʤɪkt",
+"want": "/ˈɑːbdʒɪkt/",
+"heard": "ɑːbdʒɛkt"
+},
+"w1256": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pəɹsˈu",
+"want": "/pərˈsuː/",
+"heard": "pɜːsuː"
+},
+"w1257": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɛlfɪʃ",
+"want": "/ˈselfɪʃ/",
+"heard": "sɛlfɪʃ"
+},
+"w1258": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "plˈɛʒəɹ",
+"want": "/ˈpleʒər/",
+"heard": "plɛʒɚ"
+},
+"w1259": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑɹmə",
+"want": "/ˈkɑːrmə/",
+"heard": "kɑːmə"
+},
+"w1260": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈWntləs",
+"want": "/ˈkaʊntləs/",
+"heard": "kaʊntləs"
+},
+"w1261": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈIftˌIm",
+"want": "/ˈlaɪfˌtaɪm/",
+"heard": "laɪftaɪm"
+},
+"w1262": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈæs",
+"want": "/mæs/",
+"heard": "mæs"
+},
+"w1263": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɪn",
+"want": "/sɪn/",
+"heard": "sɪn"
+},
+"w1264": {
+"per": 0.1,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əkjˈumjəlˌAt",
+"want": "/əˈkjuːmjəˌleɪt/",
+"heard": "ɐkjuːmjʊleɪt"
+},
+"w1265": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈæst",
+"want": "/pæst/",
+"heard": "pæst"
+},
+"w1266": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "pˈWəɹfəl",
+"want": "/ˈpaʊərfəl/",
+"heard": "paʊɚfəl"
+},
+"w1267": {
+"per": 0.091,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "ɪnstˈɪŋkʧuəl",
+"want": "/ɪnˈstɪŋktʃuəl/",
+"heard": "ɪnstɪŋkʃuːəl"
+},
+"w1268": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "fˈɛtəɹ",
+"want": "/ˈfetər/",
+"heard": "fɛtɚ"
+},
+"w1269": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kɹˈAvɪŋ",
+"want": "/ˈkreɪvɪŋ/",
+"heard": "kɹeɪvɪŋ"
+},
+"w1270": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…!",
+"ps": "fˈɪɹ",
+"want": "/fɪr/",
+"heard": "fiːɚɹ"
+},
+"w1271": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bˈɜɹdən",
+"want": "/ˈbɜːrdən/",
+"heard": "bɜːdən"
+},
+"w1272": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈʌltəmət",
+"want": "/ˈʌltəmət/",
+"heard": "ʌltɪmɛt"
+},
+"w1273": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "wˈʌn. ….",
+"ps": "pˈisfᵊl",
+"want": "/ˈpiːsfəl/",
+"heard": "piːsfəl"
+},
+"w1274": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "θɹˈi nˈɑləʤɪz",
+"want": "/θriː ˈnɑːlədʒɪz/",
+"heard": "θɹiːnɑːlɪdʒɪz"
+},
+"w1275": {
+"per": 0.136,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "sˈɪks sˌupəɹnˈæʧəɹəl pˈWəɹz",
+"want": "/sɪks ˌsuːpərˈnætʃərəl ˈpaʊərz/",
+"heard": "sɪkssuːpɚnætʃɹəlpaʊɚz"
+},
+"w1276": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˌupəɹnˈæʧəɹəl",
+"want": "/ˌsuːpərˈnætʃərəl/",
+"heard": "suːpɚnætʃɚɹəl"
+},
+"w1277": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪnɡɹˈAv",
+"want": "/ɪnˈɡreɪv/",
+"heard": "ɪnɡɹeɪv"
+},
+"w1278": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "hˈɑɹt",
+"want": "/hɑːrt/",
+"heard": "hɑːɹt"
+},
+"w1279": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˌɪbəɹˈAʃən",
+"want": "/ˌlɪbəˈreɪʃən/",
+"heard": "lɪbɚɹeɪʃən"
+},
+"w1280": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹɪflˈɛkʃən",
+"want": "/rɪˈflekʃən/",
+"heard": "ɹᵻflɛkʃən"
+},
+"w1281": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹivˈɛnt",
+"want": "/priˈvent/",
+"heard": "pɹᵻvɛnt"
+},
+"w1282": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹətˈɛkt",
+"want": "/prəˈtekt/",
+"heard": "pɹətɛkt"
+},
+"w1283": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "vˈɜɹʧu",
+"want": "/ˈvɜːrtʃuː/",
+"heard": "vɜːtʃuː"
+},
+"w1284": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "hjumˈɪləti",
+"want": "/hjuːˈmɪləti/",
+"heard": "hjuːmɪlɪɾi"
+},
+"w1285": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "kəmplˈit",
+"want": "/kəmˈpliːt/",
+"heard": "kəmpliːt"
+},
+"w1286": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "nˌɑnsˈɛlf",
+"want": "/ˌnɑːnˈself/",
+"heard": "nɑːnsɛlf"
+},
+"w1287": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˌWtsˈId əv",
+"want": "/ˌaʊtˈsaɪd əv/",
+"heard": "aʊtsaɪdʌv"
+},
+"w1288": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dˈAli",
+"want": "/ˈdeɪli/",
+"heard": "deɪli"
+},
+"w1289": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑnstəntli",
+"want": "/ˈkɑːnstəntli/",
+"heard": "kɑːnstəntli"
+},
+"w1290": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɪnfəl",
+"want": "/ˈsɪnfəl/",
+"heard": "sɪnfəll"
+},
+"w1291": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əwˈAk",
+"want": "/əˈweɪk/",
+"heard": "ɐweɪk"
+},
+"w1292": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "əslˈip",
+"want": "/əˈsliːp/",
+"heard": "ɐsliːp"
+},
+"w1293": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pˈæs",
+"want": "/pæs/",
+"heard": "pæs"
+},
+"w1294": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈɑɹmɪk kəndˈɪʃənz",
+"want": "/ˈkɑːrmɪk kənˈdɪʃənz/",
+"heard": "kɑːɹmɪkkəndɪʃənz"
+},
+"w1295": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dˈɪfɪkəlt",
+"want": "/ˈdɪfɪkəlt/",
+"heard": "dɪfɪkəllt"
+},
+"w1296": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ʧˈælənʤ",
+"want": "/ˈtʃæləndʒ/",
+"heard": "tʃælɪndʒ"
+},
+"w1297": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "mˈɛɹɪt",
+"want": "/ˈmerɪt/",
+"heard": "mɛɹɪt"
+},
+"w1298": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "…",
+"ps": "ɪsˈɛnʃəl",
+"want": "/ɪˈsenʃəl/",
+"heard": "ɪsɛnʃəl"
+},
+"w1299": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fWndˈAʃən",
+"want": "/faʊnˈdeɪʃən/",
+"heard": "faʊndeɪʃən"
+},
+"w1300": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈɛfəɹt",
+"want": "/ˈefərt/",
+"heard": "ɛfɚt"
+},
+"w1301": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pɹˈɑpəɹ",
+"want": "/ˈprɑːpər/",
+"heard": "pɹɑːpɚ"
+},
+"w1302": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "səfˈɪʃənt",
+"want": "/səˈfɪʃənt/",
+"heard": "səfɪʃənt"
+},
+"w1303": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kˈInd",
+"want": "/kaɪnd/",
+"heard": "kaɪnd"
+},
+"w1304": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "kəntˈɪnjuəsli",
+"want": "/kənˈtɪnjuəsli/",
+"heard": "kəntɪnjuːəsli"
+},
+"w1305": {
+"per": 0.143,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɹˈɛvəɹəns",
+"want": "/ˈrevərəns/",
+"heard": "ɹɛvɚɹəns"
+},
+"w1306": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈɜɹfəktli",
+"want": "/ˈpɜːrfəktli/",
+"heard": "pɜːfɛktli"
+},
+"w1307": {
+"per": 0.05,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "pˈɜɹfəktli ɪnlˈItənd wˈʌnz",
+"want": "/ˈpɜːrfəktli ɪnˈlaɪtənd wʌnz/",
+"heard": "pɜːfɪktliɛnlaɪtəndwʌnz"
+},
+"w1308": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɪnlˈItənd",
+"want": "/ɪnˈlaɪtənd/",
+"heard": "ɛnlaɪɾənd"
+},
+"w1309": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈɛnʃənt bˈiɪŋz",
+"want": "/ˈsenʃənt ˈbiːɪŋz/",
+"heard": "sɛnʃəntbiːɪŋz"
+},
+"w1310": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈɜɹʤ",
+"want": "/ɜːrdʒ/",
+"heard": "ɜːdʒ"
+},
+"w1311": {
+"per": 0.111,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɪndˈɪfəɹəns",
+"want": "/ɪnˈdɪfərəns/",
+"heard": "ɪndɪfɚɹəns"
+},
+"w1312": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "vˈW",
+"want": "/vaʊ/",
+"heard": "vaʊ"
+},
+"w1313": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ˌʌnʃˈAkən",
+"want": "/ˌʌnˈʃeɪkən/",
+"heard": "ʌnʃeɪkən"
+},
+"w1314": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "sˈɛns əv ɹɪspˌɑnsəbˈɪləti",
+"want": "/sens əv rɪˌspɑːnsəˈbɪləti/",
+"heard": "sɛnsʌvɹɪspɑːnsəbɪlɪɾi"
+},
+"w1315": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɹɪmˈɛmbəɹ",
+"want": "/rɪˈmembər/",
+"heard": "ɹᵻmɛmbɚ"
+},
+"w1316": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fɹˈikwəntli",
+"want": "/ˈfriːkwəntli/",
+"heard": "fɹiːkwəntli"
+},
+"w1317": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "bˈW",
+"want": "/baʊ/",
+"heard": "baʊ"
+},
+"w1318": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˈɜɹnəstli",
+"want": "/ˈɜːrnəstli/",
+"heard": "ɜːnɪstli"
+},
+"w1319": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ɹɪpˈɛnt",
+"want": "/rɪˈpent/",
+"heard": "ɹᵻpɛnt"
+},
+"w1320": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "sɪnsˈɪɹ",
+"want": "/sɪnˈsɪr/",
+"heard": "ɐsɪnsiːɹ"
+},
+"w1321": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "lˈɔfti",
+"want": "/ˈlɔːfti/",
+"heard": "əlɑːfti"
+},
+"w1322": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ətˈAnmənt",
+"want": "/əˈteɪnmənt/",
+"heard": "ɐteɪnmənt"
+},
+"w1323": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "mˈɪɹli",
+"want": "/ˈmɪrli/",
+"heard": "mɪɹli"
+},
+"w1324": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "wˈɪʃ",
+"want": "/wɪʃ/",
+"heard": "wɪʃ"
+},
+"w1325": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "kəmpˈæʃənət",
+"want": "/kəmˈpæʃənət/",
+"heard": "kʌmpæʃənət"
+},
+"w1326": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "blˈɛs",
+"want": "/bles/",
+"heard": "blɛs"
+},
+"w1327": {
+"per": 0.286,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fəɹˈɛvəɹ",
+"want": "/fəˈrevər/",
+"heard": "fɚɹɛvɚ"
+},
+"w1328": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "sˈAkɹəd",
+"want": "/ˈseɪkrəd/",
+"heard": "seɪkɹᵻd"
+},
+"w1329": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹəklˈAm",
+"want": "/prəˈkleɪm/",
+"heard": "pɹəkleɪm"
+},
+"w1330": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ɡɹˈætətˌud",
+"want": "/ˈɡrætəˌtuːd/",
+"heard": "ɡɹæɾᵻtuːd"
+},
+"w1331": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "fˈɔɹmˌOst",
+"want": "/ˈfɔːrˌmoʊst/",
+"heard": "fɔːɹmoʊst"
+},
+"w1332": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "pɹəfˈWnd",
+"want": "/prəˈfaʊnd/",
+"heard": "pɹəfaʊnd"
+},
+"w1333": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "tˈiʧɪŋ",
+"want": "/ˈtiːtʃɪŋ/",
+"heard": "tiːtʃɪŋ"
+},
+"w1334": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "dɪvˈɛləp",
+"want": "/dɪˈveləp/",
+"heard": "dᵻvɛləp"
+},
+"w1335": {
+"per": 0.125,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "ˌʌnʃˈAkəbəl",
+"want": "/ˌʌnˈʃeɪkəbəl/",
+"heard": "ʌnʃeɪkəbəll"
+},
+"w1336": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "dɪtˌɜɹmənˈAʃən",
+"want": "/dɪˌtɜːrməˈneɪʃən/",
+"heard": "dɪtɜːmɪneɪʃən"
+},
+"w1337": {
+"per": 0.167,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. …,",
+"ps": "ˈɪnfənət",
+"want": "/ˈɪnfənət/",
+"heard": "ɪnfɪnət"
+},
+"w1338": {
+"per": 0.0,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. …,",
+"ps": "nˈɑmO",
+"want": "/ˈnɑːmoʊ/",
+"heard": "naːmo"
+},
+"w1339": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "sˈA. ….",
+"ps": "lˈidəɹ",
+"want": "/ˈliːdər/",
+"heard": "liːdɚ"
+},
+"w1340": {
+"per": 0.2,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "nˈW. ….",
+"ps": "sˈʌŋɡə",
+"want": "/ˈsʌŋɡə/",
+"heard": "saŋɡə"
+},
+"w1341": {
+"per": 0.231,
+"voice": "af_heart",
+"speed": 0.8,
+"cach": "….",
+"ps": "ʃˈɑkjə mˈuni bˈudə",
+"want": "/ˈʃɑːkjə ˈmuːni ˈbuːdə/",
+"heard": "ʃakemuːniːbuːda"
+}
+}

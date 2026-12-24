@@ -422,3 +422,11 @@ body.offline .yg-btn { opacity: .45; }
 }
 .yg-msg[hidden] { display: none !important; }
 .yg-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; }
+
+/* chọn khóa học + ghi chú từ nhiều nghĩa */
+.course-seg { display: flex; width: 100%; margin-bottom: 12px; }
+.course-seg button { flex: 1; min-height: 40px; }
+.sense { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--tint); font-size: 14px; line-height: 1.5; }
+.sense b { display: block; font-size: 12px; color: var(--brand); }
+.base-ex { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--tint-2); font-size: 13px; color: var(--muted); line-height: 1.45; }
+.base-ex .grow > b:first-child { display: block; font-size: 12px; }
